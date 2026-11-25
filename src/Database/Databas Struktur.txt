@@ -1,0 +1,103 @@
+﻿CREATE TABLE Customer (
+  Id     INT NOT NULL AUTO_INCREMENT,
+  FName  VARCHAR(128) NOT NULL,
+  LName  VARCHAR(128) NOT NULL,
+  Adress VARCHAR(128) NOT NULL,
+  Email  VARCHAR(128) NOT NULL,
+  Phone  VARCHAR(128) NOT NULL,
+  Member BOOL NOT NULL DEFAULT FALSE,
+  PRIMARY KEY (Id)
+);
+
+
+
+
+CREATE TABLE RoomType (
+  Id          INT NOT NULL AUTO_INCREMENT,
+  Name        VARCHAR(128) NOT NULL,
+  Description VARCHAR(128) NOT NULL,
+  PRIMARY KEY (Id)
+);
+
+
+
+
+CREATE TABLE RoomPrice (
+  Id         INT NOT NULL AUTO_INCREMENT,
+  RoomTypeId INT NOT NULL,
+  Price      DECIMAL(10,2) NOT NULL CHECK (Price >= 0),
+  StartDate  DATE NOT NULL,
+  PRIMARY KEY (Id),
+  CONSTRAINT FK_RoomPrice_RoomTypeId FOREIGN KEY (RoomTypeId) REFERENCES RoomType(Id)
+);
+
+
+
+
+CREATE TABLE Room (
+  Id                    INT NOT NULL AUTO_INCREMENT,
+  Number                INT NOT NULL UNIQUE,
+  RoomTypeId            INT NOT NULL,
+  IsAvailableForBooking BOOL NOT NULL DEFAULT TRUE,
+  PRIMARY KEY (Id),
+  CONSTRAINT FK_Room_RoomTypeId FOREIGN KEY (RoomTypeId) REFERENCES RoomType(Id)
+);
+
+
+
+
+CREATE TABLE Status (
+  Id   INT NOT NULL AUTO_INCREMENT,
+  Name VARCHAR(128) NOT NULL,
+  PRIMARY KEY (Id)
+);
+
+
+CREATE TABLE Booking (
+  Id         INT NOT NULL AUTO_INCREMENT,
+  CustomerId INT NOT NULL,
+  CheckIn    DATE NOT NULL,
+  Checkout   DATE NOT NULL,
+  OrderDate  DATE NOT NULL DEFAULT CURRENT_DATE,
+  TotalPrice DECIMAL(10,2) NULL CHECK (TotalPrice >= 0),
+  Paid       BOOL NOT NULL DEFAULT FALSE,
+  StatusId     INT NOT NULL,
+  CHECK ( Checkout > CheckIn),
+  PRIMARY KEY (Id),
+  CONSTRAINT FK_Booking_CustomerId FOREIGN KEY (CustomerId) REFERENCES Customer(Id),
+  CONSTRAINT FK_Booking_Status FOREIGN KEY (StatusId) REFERENCES Status(Id)
+);
+
+
+
+
+CREATE TABLE RoomToBooking (
+  BookingId INT NOT NULL,
+  RoomId    INT NOT NULL,
+  Price     DECIMAL(10,2) NOT NULL,
+  CHECK (Price >= 0),
+  PRIMARY KEY (BookingId, RoomId),
+  CONSTRAINT FK_RoomToBooking_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id),
+  CONSTRAINT FK_RoomToBooking_RoomId FOREIGN KEY (RoomId) REFERENCES Room(Id)
+);
+
+
+
+
+CREATE TABLE BreakFeast (
+  BookingId INT NOT NULL,
+  Quantity  INT NOT NULL CHECK (Quantity > 0),
+  Price     DECIMAL(10,2) NOT NULL CHECK (Price >= 0),
+  PRIMARY KEY (BookingId),
+  CONSTRAINT FK_BreakFeast_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id)
+);
+
+
+CREATE TABLE Reviews (
+  BookingId INT NOT NULL,
+  Review    VARCHAR(300) NOT NULL,
+  Rating    INT NOT NULL,
+  Date      DATE NOT NULL,
+  CHECK (Rating BETWEEN 1 AND 5),
+  PRIMARY KEY (BookingId),
+CONSTRAINT FK_Reviews_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id) );
