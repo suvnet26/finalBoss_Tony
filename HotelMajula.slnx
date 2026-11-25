@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Majula.Core/Majula.Core.csproj" />
+    <Project Path="src/Majula.Infrastructure/Majula.Infrastructure.csproj" />
+    <Project Path="src/Majula.Ui/Majula.Ui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Majula.Tests/Majula.Tests.csproj" />
+  </Folder>
+</Solution>
