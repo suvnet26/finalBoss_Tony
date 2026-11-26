@@ -108,5 +108,11 @@ public class Helper
         int randomNr = Random.Shared.Next(minvalue,maxValue+1);
         return randomNr;
     }
+
+    public static void PauseToRead()
+    {
+        Console.WriteLine("Tryck på valfri Tangent för att forsätta");
+        Console.ReadKey(true);
+    }
        
 }

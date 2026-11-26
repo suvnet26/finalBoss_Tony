@@ -25,7 +25,7 @@ public class MainMenu
         Console.Write("Välj alternativ: ");
     }
 
-    public void ShowBookingMenu()
+    public static void ShowBookingMenu()
     {
         Console.Clear();
         Console.WriteLine("================================");
@@ -43,7 +43,7 @@ public class MainMenu
         Console.Write("Välj alternativ: ");
     }
 
-    public void ShowCustomerMenu()
+    public static void ShowCustomerMenu()
     {
         Console.Clear();
         Console.WriteLine("================================");
@@ -61,7 +61,7 @@ public class MainMenu
         Console.Write("Välj alternativ: ");
     }
 
-    public void ShowRoomMenu()
+    public static void ShowRoomMenu()
     {
         Console.Clear();
         Console.WriteLine("================================");
@@ -82,6 +82,4 @@ public class MainMenu
         Console.WriteLine("================================");
         Console.Write("Välj alternativ: ");
     }
-
-
 }
