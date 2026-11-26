@@ -1,9 +1,15 @@
 ﻿
 using HelperLib;
+using Majula.Ui.Menus;
+using MySqlConnector.Logging;
 
 while (true)
 {
-    Console.WriteLine("Hotel Majula");
+    MainMenu.ShowReceptionMeny();
+
+    int choiceMeny = Helper.AskForIntInRange("Val:",0,7);
+
+    Console.ReadKey();
   
     //Boka Rum
 

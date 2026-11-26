@@ -26,10 +26,14 @@ Förslag på tester xUnit.
     Dubbelbokning	Incheckning samma dag som 
                     föregående gäst checkar ut      Godkänns
     	                                    
+///////////////
+Todo:
 
+1: skapa menyn, med alla submenyer (egna menyer ?)
 
-
+//////////////
 SideQuests:
 
 1:  Skapa en kalender för att kunna snabbt kunna 
     överblicka rumstillgänglighet. 
+    Kanske även en kalender för enskilda rum ?
