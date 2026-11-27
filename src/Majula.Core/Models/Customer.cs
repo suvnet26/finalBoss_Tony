@@ -1,6 +1,6 @@
 using System;
 
-namespace Majula.Core;
+namespace Majula.Core.Models;
 
 public class Customer
 {

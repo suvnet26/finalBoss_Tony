@@ -1,5 +1,5 @@
 ﻿namespace Majula.Infrastructure;
-using Majula.Core;
+using Majula.Core.Models;
 
 public class CustomerRepository : ICustomerRepository
 {
@@ -16,4 +16,5 @@ public class CustomerRepository : ICustomerRepository
 	{
 		return _customers;
 	}
+
 }

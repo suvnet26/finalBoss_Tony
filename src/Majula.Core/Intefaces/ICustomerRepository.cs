@@ -1,5 +1,5 @@
 using System;
-using Majula.Core;
+using Majula.Core.Models;
 
 namespace Majula.Infrastructure;
 

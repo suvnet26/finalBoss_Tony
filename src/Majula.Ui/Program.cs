@@ -1,22 +1,28 @@
 ﻿
+using System.Security.Cryptography.X509Certificates;
 using HelperLib;
+using Majula.Core;
 using Majula.Ui.Menus;
 using MySqlConnector.Logging;
 
 while (true)
 {
-    MainMenu.ShowReceptionMeny();
+    ReceptionMeny.ShowReceptionMeny();
 
     int choiceMeny = Helper.AskForIntInRange("Val:",0,7);
 
     if (choiceMeny == 1)
     {
-        Console.WriteLine("Här skall det gå direkt till en bokning");
+        //Ny Kund eller Existerande kund
+        //Ny kund följer
+
+    
+
     }
     
     else if(choiceMeny == 2)
     {
-        MainMenu.ShowBookingMenu();
+        BookingMenu.ShowBookingMenu();
     }
         
     else if(choiceMeny == 3)
@@ -36,12 +42,12 @@ while (true)
         
     else if(choiceMeny == 6)
     {
-        MainMenu.ShowCustomerMenu();
+        CustomerMenu.ShowCustomerMenu();
     }
         
     else if(choiceMeny == 7)
     {
-        MainMenu.ShowRoomMenu();
+        RoomMenu.ShowRoomMenu();
     }
         
     else
