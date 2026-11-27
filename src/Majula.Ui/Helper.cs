@@ -23,6 +23,26 @@ public class Helper
         }
     }
 
+    public static string AskForEmail(string questionHere)
+    {
+        while(true)
+        {
+            Console.WriteLine(questionHere);
+            string? answer = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(answer) || !answer.Contains('@'))
+            {
+                Console.WriteLine("Something went wrong");
+                Console.WriteLine($"Your answer: {answer}");
+                Console.WriteLine("Should be in format: name@name.com");
+            } 
+            else
+            {
+                string trimmed = answer.Trim();
+                return trimmed;
+            }  
+        }
+    }
+
     //Fråga om ett värde inom ett visst span.
     public static int AskForIntInRange(string questionHere,int minValue, int maxValue)
     {

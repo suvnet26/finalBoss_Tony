@@ -16,10 +16,9 @@ public class RoomMenu
         Console.WriteLine("3. Visa upptagna rum");
         Console.WriteLine("4. Lägg till rum");
         Console.WriteLine("5. Uppdatera rum");
-        Console.WriteLine("6. Ta rum ur drift");
-        Console.WriteLine("7. Återaktivera rum");
-        Console.WriteLine("8. Hantera rumstyper");
-        Console.WriteLine("9. Hantera rumspriser");
+        Console.WriteLine("6. Ta rum ur drift/Återaktivera rum");
+        Console.WriteLine("7. Hantera rumstyper");
+        Console.WriteLine("8. Hantera rumspriser");
         Console.WriteLine();
         Console.WriteLine("0. Tillbaka");
         Console.WriteLine("================================");

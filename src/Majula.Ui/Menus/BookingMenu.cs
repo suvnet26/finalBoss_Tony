@@ -1,4 +1,4 @@
-
+using Majula.Core.Models;
 namespace Majula.Ui.Menus;
 
 public class BookingMenu
@@ -19,5 +19,10 @@ public class BookingMenu
         Console.WriteLine("0. Tillbaka");
         Console.WriteLine("================================");
         Console.Write("Välj alternativ: ");
+    }
+
+    public void CreateABooking(Customer newC)
+    {
+        
     }
 }
