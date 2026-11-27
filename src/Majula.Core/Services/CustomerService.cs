@@ -15,4 +15,11 @@ public class CustomerService
     {
         return customerRepository.AddCustomer(customer);
     }
+
+    public List<Customer> GetAllCustomers()
+    {
+        return customerRepository.GetCustomers();
+    }
+
+
 }

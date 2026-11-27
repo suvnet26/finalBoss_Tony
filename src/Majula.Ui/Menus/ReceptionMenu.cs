@@ -1,13 +1,10 @@
-using System;
 
 namespace Majula.Ui.Menus;
 
 public class ReceptionMeny
 {
     public static void ShowReceptionMeny()
-    {
-
-        
+    {        
         Console.Clear();
 
         Console.WriteLine("================================");
@@ -27,15 +24,4 @@ public class ReceptionMeny
         Console.Write("Välj alternativ: ");
     }
 
-        // ConsoleKeyInfo choice  = Console.ReadKey(true);
-
-        // switch (choice.KeyChar)
-        // {
-        //     case '1':
-        //         
-        //         break;
-
-        //     default:
-        //         break;
-        // }
 }

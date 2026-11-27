@@ -32,7 +32,17 @@ public class CustomerRepository : ICustomerRepository
 
 	public List<Customer> GetCustomers()
 	{
-		return _customers;
+		using IDbConnection connection = db.CreateConnection();
+	
+		List<Customer> allC = connection.Query<Customer>(
+		"""
+		SELECT Id,FName,LName,Adress,Home,Email,Phone,Member
+		FROM Customer
+		ORDER BY Id Asc
+		"""
+		).ToList();
+
+        return allC;
 	}
 
 }

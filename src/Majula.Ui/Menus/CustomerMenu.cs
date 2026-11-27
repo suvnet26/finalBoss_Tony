@@ -1,7 +1,6 @@
 using HelperLib;
 using Majula.Core.Models;
 using Majula.Core.Service;
-using Majula.Infrastructure.Repositories;
 namespace Majula.Ui.Menus;
 
 public class CustomerMenu
@@ -15,7 +14,6 @@ public class CustomerMenu
 
     public void ShowCustomerMenu()
     {
-
         Console.Clear();
         Console.WriteLine("================================");
         Console.WriteLine("       HOTEL MAJULA - KUNDER");
@@ -35,18 +33,23 @@ public class CustomerMenu
 
         switch (choice.KeyChar)
         {
-            case '1':
-                Customer newC = CreateNewCustomer();
-                bool success = customerService.CreateCustomer(newC);
-                Console.WriteLine($"Customer added :{success}");
-                break;
+        case '1':
+            Customer newC = CreateNewCustomer();
+            bool success = customerService.CreateCustomer(newC);
+            Console.WriteLine($"Customer added :{success}");
+            break;
 
-            default:
-                break;
+        case '2':
+            List <Customer> allCustomer = customerService.GetAllCustomers();
+            DisplayCustomers(allCustomer);
+            break;
+
+        default:
+            break;
         }
     }
 
-    public Customer CreateNewCustomer()
+    private Customer CreateNewCustomer()
     {
         Customer c  = new();
         Console.WriteLine("Ange:");
@@ -58,5 +61,31 @@ public class CustomerMenu
         c.Phone     = Helper.AskForNonEmptyString("Telefon");
         c.Member    = Helper.AskForYesOrNo("Medlem");
         return c;
+    }
+
+    private void DisplayCustomers(List<Customer> customers)
+    {
+         Console.Clear();
+            Console.WriteLine("==============================================================");
+            Console.WriteLine("                  HOTEL MAJULA - KUNDREGISTER");
+            Console.WriteLine("==============================================================");
+            Console.WriteLine();
+
+            Console.WriteLine($"{"ID",-5} {"Förnamn",-15} {"Efternamn",-20} {"Hemort",-15} {"Medlem",-8}");
+            Console.WriteLine(new string('-', 67));
+
+            foreach (var customer in customers)
+            {
+                Console.WriteLine(
+                    $"{customer.Id,-5} " +
+                    $"{customer.FName,-15} " +
+                    $"{customer.LName,-20} " +
+                    $"{customer.Home,-15} " +
+                    $"{(customer.Member ? "Ja" : "Nej"),-8}");
+            }
+
+            Console.WriteLine(new string('-', 67));
+            Console.WriteLine($"Totalt antal registrerade kunder: {customers.Count}");
+            Console.WriteLine();
     }
 }
