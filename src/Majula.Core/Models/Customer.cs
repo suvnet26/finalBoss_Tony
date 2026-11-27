@@ -8,6 +8,7 @@ public class Customer
     public string FName { get; set; }
     public string LName { get; set; }
     public string  Adress { get; set; }
+    public string Home { get; set; }
     public string Email { get; set; }
     public string Phone { get; set; }
     public bool Member { get; set; }

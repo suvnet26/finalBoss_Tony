@@ -1,16 +1,20 @@
 using HelperLib;
 using Majula.Core.Models;
-using Majula.Infrastructure;
+using Majula.Core.Service;
+using Majula.Infrastructure.Repositories;
 namespace Majula.Ui.Menus;
 
-
 public class CustomerMenu
-{
-    
-    public static void ShowCustomerMenu()
+{   
+    private readonly CustomerService customerService;
+
+    public CustomerMenu(CustomerService customerRepository)
     {
-        CustomerMenu cMenu = new();
-        CustomerRepository addCdB = new();
+        this.customerService = customerRepository;
+    }
+
+    public void ShowCustomerMenu()
+    {
 
         Console.Clear();
         Console.WriteLine("================================");
@@ -32,10 +36,9 @@ public class CustomerMenu
         switch (choice.KeyChar)
         {
             case '1':
-                Customer newC = cMenu.CreateNewCustomer();
-                bool hej = addCdB.AddCustomer(newC);
-                Console.WriteLine(hej);
-                Helper.PauseToRead();
+                Customer newC = CreateNewCustomer();
+                bool success = customerService.CreateCustomer(newC);
+                Console.WriteLine($"Customer added :{success}");
                 break;
 
             default:
@@ -45,11 +48,12 @@ public class CustomerMenu
 
     public Customer CreateNewCustomer()
     {
+        Customer c  = new();
         Console.WriteLine("Ange:");
-        Customer c = new();
         c.FName     = Helper.AskForNonEmptyString("Förnamn:");
         c.LName     = Helper.AskForNonEmptyString("Efternamn:");
         c.Adress    = Helper.AskForNonEmptyString("Adress");
+        c.Home      = Helper.AskForNonEmptyString("Hemstad");
         c.Email     = Helper.AskForEmail("Email");
         c.Phone     = Helper.AskForNonEmptyString("Telefon");
         c.Member    = Helper.AskForYesOrNo("Medlem");

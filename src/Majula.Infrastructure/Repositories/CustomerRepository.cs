@@ -1,8 +1,10 @@
-﻿namespace Majula.Infrastructure;
-using Majula.Core.Models;
+﻿using Majula.Core.Models;
 using System.Data;
 using Dapper;
 using Majula.Infrastructure.DbConnection;
+using Majula.Core.Interface;
+
+namespace Majula.Infrastructure.Repositories;
 
 public class CustomerRepository : ICustomerRepository
 {
@@ -15,10 +17,10 @@ public class CustomerRepository : ICustomerRepository
 	public bool AddCustomer(Customer newC)
 	{	
 		using IDbConnection connection = db.CreateConnection();
-        // var newCInfo = new { newC.FName, newC.LName, newC.Adress, newC.Email, newC.Phone,newC.Member };
+        // var newCInfo = new { newC.FName, newC.LName, newC.Adress, newC.Home,newC.Email, newC.Phone,newC.Member };
         string sqlQuery = """
-        INSERT INTO Customer (FName,LName,Adress,Email,Phone,Member)
-        VALUES (@FName,@LName,@Adress,@Email,@Phone,@Member)
+        INSERT INTO Customer (FName,LName,Adress,Home,Email,Phone,Member)
+        VALUES (@FName,@LName,@Adress,@Home,@Email,@Phone,@Member)
         """;
         int row = connection.Execute(sqlQuery, newC);
 

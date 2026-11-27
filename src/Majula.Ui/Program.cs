@@ -1,23 +1,23 @@
 ﻿
-using System.Security.Cryptography.X509Certificates;
 using HelperLib;
-using Majula.Core;
 using Majula.Ui.Menus;
-using MySqlConnector.Logging;
+using Majula.Infrastructure.Repositories;
+using Majula.Core.Service;
+
+CustomerRepository customerRepository = new();
+CustomerService customerService = new(customerRepository);
+CustomerMenu CMenu = new(customerService);
 
 while (true)
 {
     ReceptionMeny.ShowReceptionMeny();
-
+    
     int choiceMeny = Helper.AskForIntInRange("Val:",0,7);
 
     if (choiceMeny == 1)
     {
         //Ny Kund eller Existerande kund
         //Ny kund följer
-
-    
-
     }
     
     else if(choiceMeny == 2)
@@ -42,7 +42,7 @@ while (true)
         
     else if(choiceMeny == 6)
     {
-        CustomerMenu.ShowCustomerMenu();
+        CMenu.ShowCustomerMenu();
     }
         
     else if(choiceMeny == 7)

@@ -1,6 +1,6 @@
 using System;
 
-namespace Majula.Core;
+namespace Majula.Core.Service;
 
 public class BookingService
 {

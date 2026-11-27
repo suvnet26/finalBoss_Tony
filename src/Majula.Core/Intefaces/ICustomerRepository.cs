@@ -1,7 +1,6 @@
-using System;
 using Majula.Core.Models;
 
-namespace Majula.Infrastructure;
+namespace Majula.Core.Interface; 
 
 public interface ICustomerRepository
 {
