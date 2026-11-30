@@ -2,11 +2,11 @@
 using System.Data;
 using Dapper;
 using Majula.Infrastructure.DbConnection;
-using Majula.Core.Interface;
+using Majula.Core.Interfaces;
 
 namespace Majula.Infrastructure.Repositories;
 
-public class CustomerRepository : IGuestRepository
+public class GuestRepository : IGuestRepository
 {
 	
 	private DbConnectionCentral db = new();
@@ -17,9 +17,8 @@ public class CustomerRepository : IGuestRepository
 	public bool AddGuest(Guest newG)
 	{	
 		using IDbConnection connection = db.CreateConnection();
-        // var newCInfo = new { newC.FName, newC.LName, newC.Adress, newC.Home,newC.Email, newC.Phone,newC.Member };
         string sqlQuery = """
-        INSERT INTO Customer (FName,LName,Adress,Home,Email,Phone,Member)
+        INSERT INTO Guest (FName,LName,Adress,Home,Email,Phone,Member)
         VALUES (@FName,@LName,@Adress,@Home,@Email,@Phone,@Member)
         """;
         int row = connection.Execute(sqlQuery, newG);
@@ -34,15 +33,14 @@ public class CustomerRepository : IGuestRepository
 	{
 		using IDbConnection connection = db.CreateConnection();
 	
-		List<Guest> allC = connection.Query<Guest>(
+		List<Guest> allG = connection.Query<Guest>(
 		"""
 		SELECT Id,FName,LName,Adress,Home,Email,Phone,Member
-		FROM Customer
+		FROM Guest
 		ORDER BY Id Asc
 		"""
 		).ToList();
 
-        return allC;
+        return allG;
 	}
-
 }

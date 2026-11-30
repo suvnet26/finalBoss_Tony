@@ -1,6 +1,6 @@
 using Majula.Core.Models;
-using Majula.Core.Interface;
-namespace Majula.Core.Service;
+using Majula.Core.Interfaces;
+namespace Majula.Core.Services;
 
 public class GuestService
 {

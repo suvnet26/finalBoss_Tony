@@ -16,7 +16,7 @@ public class ReceptionMeny
         Console.WriteLine("3. Checka in gäst");
         Console.WriteLine("4. Checka ut gäst");
         Console.WriteLine("5. Visa lediga rum");
-        Console.WriteLine("6. Hantera kunder");
+        Console.WriteLine("6. Hantera gäster");
         Console.WriteLine("7. Hantera rum");
         Console.WriteLine();
         Console.WriteLine("0. Avsluta");

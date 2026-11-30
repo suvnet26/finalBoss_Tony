@@ -1,6 +1,6 @@
 using Majula.Core.Models;
 
-namespace Majula.Core.Interface; 
+namespace Majula.Core.Interfaces; 
 
 public interface IGuestRepository
 {

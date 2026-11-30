@@ -1,18 +1,18 @@
 using HelperLib;
 using Majula.Core.Models;
-using Majula.Core.Service;
+using Majula.Core.Services;
 namespace Majula.Ui.Menus;
 
-public class CustomerMenu
+public class GuestMenu
 {   
     private readonly GuestService guestService;
 
-    public CustomerMenu(GuestService guestRepository)
+    public GuestMenu(GuestService guestRepository)
     {
         this.guestService = guestRepository;
     }
 
-    public void ShowCustomerMenu()
+    public void ShowGuestMenu()
     {
         Console.Clear();
         Console.WriteLine("================================");
@@ -21,7 +21,7 @@ public class CustomerMenu
         Console.WriteLine();
         Console.WriteLine("1. Registrera ny gäst");
         Console.WriteLine("2. Visa alla gäster");
-        Console.WriteLine("3. Sök kund");
+        Console.WriteLine("3. Sök gäst");
         Console.WriteLine("4. Uppdatera kunduppgifter");
         Console.WriteLine("5. Ta bort gäst");
         Console.WriteLine();

@@ -2,11 +2,15 @@
 using HelperLib;
 using Majula.Ui.Menus;
 using Majula.Infrastructure.Repositories;
-using Majula.Core.Service;
+using Majula.Core.Services;
 
-CustomerRepository customerRepository = new();
-GuestService customerService = new(customerRepository);
-CustomerMenu CMenu = new(customerService);
+GuestRepository guestRepository = new();
+GuestService customerService = new(guestRepository);
+GuestMenu guestMenu = new(customerService);
+
+RoomRepository roomRepository = new();
+RoomService roomService = new(roomRepository);
+RoomMenu roomMenu = new(roomService);
 
 while (true)
 {
@@ -42,12 +46,12 @@ while (true)
         
     else if(choiceMeny == 6)
     {
-        CMenu.ShowCustomerMenu();
+        guestMenu.ShowGuestMenu();
     }
         
     else if(choiceMeny == 7)
     {
-        RoomMenu.ShowRoomMenu();
+        roomMenu.ShowRoomMenu();
     }
         
     else
