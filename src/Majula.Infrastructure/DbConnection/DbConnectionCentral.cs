@@ -5,7 +5,7 @@ namespace Majula.Infrastructure.DbConnection;
 
 public class DbConnectionCentral
 {
-    static string connectionString = File.ReadLines("../../connectionstring.txt").First();
+    private static string connectionString = File.ReadLines("../../connectionstring.txt").First();
 
     public IDbConnection CreateConnection()
     {

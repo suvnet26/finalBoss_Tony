@@ -14,6 +14,8 @@ public class BookingRepository : IBookingRepository
     {
         //lite sql kod kod här då för en bokning 
         //Behöver egentligen bara guest.id här för bokningen
+        //med guest.Id skapa en booking för att få fram nästa Id i kedjan
+        //med booking id kan man sen skapa RTB 
         throw new NotImplementedException();
     }
 }
