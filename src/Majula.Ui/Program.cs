@@ -16,46 +16,41 @@ while (true)
 {
     ReceptionMeny.ShowReceptionMeny();
     
-    int choiceMeny = Helper.AskForIntInRange("Val:",0,7);
+    ConsoleKeyInfo choice  = Console.ReadKey(true);
 
-    if (choiceMeny == 1)
-    {
-        //Ny Kund eller Existerande kund
-        //Ny kund följer
-    }
-    
-    else if(choiceMeny == 2)
-    {
-        BookingMenu.ShowBookingMenu();
-    }
+        switch (choice.KeyChar)
+        {
+        case '1':
+             //Ny Kund eller Existerande kund
+            //Ny kund följer
+            break;
+
+        case '2':
+            BookingMenu.ShowBookingMenu();
+            break;
         
-    else if(choiceMeny == 3)
-    {
-        Console.WriteLine("Checka In Gäst");
-    }
+         case '3':
+            Console.WriteLine("Checka In Gäst");
+            break;
         
-    else if(choiceMeny == 4)
-    {
-        Console.WriteLine("Checka Ut Gäst");
-    }
+         case '4':
+            Console.WriteLine("Checka Ut Gäst");
+            break;
         
-    else if(choiceMeny == 5)
-    {
-        Console.WriteLine("Visa Lediga Rum");
-    }
-        
-    else if(choiceMeny == 6)
-    {
-        guestMenu.ShowGuestMenu();
-    }
-        
-    else if(choiceMeny == 7)
-    {
-        roomMenu.ShowRoomMenu();
-    }
-        
-    else
-        continue;
+         case '5':
+            Console.WriteLine("Visa Lediga Rum");
+            break;
+
+        case '6':
+            guestMenu.ShowGuestMenu();
+            break;
+        case '7':
+            roomMenu.ShowRoomMenu();
+            break;
+
+        default:
+            break;
+        }
 
     Helper.PauseToRead();
 
