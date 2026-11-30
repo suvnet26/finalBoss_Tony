@@ -76,13 +76,14 @@ public class Helper
     }
 
 
-    public static DateOnly AskForDate()
+    public static DateTime AskForDate(string question)
     {
         while (true)
         {
+            Console.WriteLine(question);
             Console.WriteLine("Enter date: Year-Month-Day");
             string dateStr = Console.ReadLine();
-            if(DateOnly.TryParse(dateStr, out DateOnly date))
+            if(DateTime.TryParse(dateStr, out DateTime date))
                 return date;
             else
                 Console.WriteLine($"Try again - Entered text {dateStr}");

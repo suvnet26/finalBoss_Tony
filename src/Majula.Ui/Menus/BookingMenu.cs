@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using HelperLib;
 using Majula.Core.Models;
 using Majula.Core.Services;
@@ -6,13 +7,17 @@ namespace Majula.Ui.Menus;
 public class BookingMenu
 {
     private readonly BookingService bookingService;
+    private readonly GuestService guestService;
+    private readonly RoomService roomService;
 
-    public BookingMenu(BookingService bookingRepository)
+    public BookingMenu(BookingService bookingService,GuestService guestService,RoomService roomService)
     {
-        this.bookingService = bookingRepository;
+        this.bookingService = bookingService;
+        this.guestService = guestService;
+        this.roomService = roomService;
     }
 
-    public static void ShowBookingMenu()
+    public void ShowBookingMenu()
     {
         Console.Clear();
         Console.WriteLine("================================");
@@ -38,6 +43,41 @@ public class BookingMenu
             //Behov Ny eller Existerande kund yes or no metod
             //plocka id nummeret ifrån kunden
             //nästa steg skapa bokning
+            
+            Console.WriteLine("Ny Bokning");
+            bool existingGuest = Helper.AskForYesOrNo("[ Y / N ] -- Har du varit gäst hos oss innan?");
+
+            int guestId;
+
+            if(existingGuest == true)
+            {
+                List <Guest> allGuests = guestService.GetAllGuests();
+                GuestMenu.DisplayCustomers(allGuests);
+                //Behöver ett mer precis metod här för att bara 
+                //välja existerendae kunder om det finns luckor
+                guestId = Helper.AskForIntInRange("Välj KundId",1, allGuests.Count);  
+            }
+            else
+            {
+                Guest newGuest = GuestMenu.CreateNewGuest();
+                bool success = guestService.CreateGuest(newGuest);
+                Console.WriteLine($"Customer added :{success}");
+                //Hämta hem lastid här i en query!!!!
+                //guestId = Lastid tjofräs
+            }
+
+            DateTime checkIn = Helper.AskForDate("Ange önskat InCheckningsDatum");
+            DateTime checkOut = Helper.AskForDate("Ange önskat UtCheckningsDatum");
+
+            //Query för att hämta alla lediga rum för perioden....med priser rumstyp och dylikt
+            int roomdId;
+
+            //Bekräfta bokningen med en utskrift av all info Bekräfta Yes/No...
+
+            //Här körs master Query för allt först en Booking , 
+            //spara bookin.id till nästa steg RTB där läggs datum in vilket rum och ev bekräfta pris.
+
+
             break;
 
         case '2':

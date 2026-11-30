@@ -5,12 +5,16 @@ using Majula.Infrastructure.Repositories;
 using Majula.Core.Services;
 
 GuestRepository guestRepository = new();
-GuestService customerService = new(guestRepository);
-GuestMenu guestMenu = new(customerService);
+GuestService guestService = new(guestRepository);
+GuestMenu guestMenu = new(guestService);
 
 RoomRepository roomRepository = new();
 RoomService roomService = new(roomRepository);
 RoomMenu roomMenu = new(roomService);
+
+BookingRepository bookingRepository = new();
+BookingService bookingService =new(bookingRepository);
+BookingMenu bookingMenu = new(bookingService,guestService,roomService);
 
 while (true)
 {
@@ -26,7 +30,7 @@ while (true)
             break;
 
         case '2':
-            BookingMenu.ShowBookingMenu();
+            bookingMenu.ShowBookingMenu();
             break;
         
          case '3':

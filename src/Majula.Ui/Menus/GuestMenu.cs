@@ -49,7 +49,7 @@ public class GuestMenu
         }
     }
 
-    private Guest CreateNewGuest()
+    internal static Guest CreateNewGuest()
     {
         Guest g  = new();
         Console.WriteLine("Ange:");
@@ -63,7 +63,7 @@ public class GuestMenu
         return g;
     }
 
-    private void DisplayCustomers(List<Guest> guests)
+    internal static void DisplayCustomers(List<Guest> guests)
     {
          Console.Clear();
             Console.WriteLine("==============================================================");
