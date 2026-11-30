@@ -2,7 +2,7 @@ using System;
 
 namespace Majula.Core.Models;
 
-public class Customer
+public class Guest
 {
     public int Id { get; private set; }
     public string FName { get; set; }

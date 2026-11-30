@@ -21,7 +21,7 @@ public class BookingMenu
         Console.Write("Välj alternativ: ");
     }
 
-    public void CreateABooking(Customer newC)
+    public void CreateABooking(Guest newG)
     {
         
     }

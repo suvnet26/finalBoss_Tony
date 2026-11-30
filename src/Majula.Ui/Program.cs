@@ -5,7 +5,7 @@ using Majula.Infrastructure.Repositories;
 using Majula.Core.Service;
 
 CustomerRepository customerRepository = new();
-CustomerService customerService = new(customerRepository);
+GuestService customerService = new(customerRepository);
 CustomerMenu CMenu = new(customerService);
 
 while (true)

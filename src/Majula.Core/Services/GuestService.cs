@@ -1,0 +1,25 @@
+using Majula.Core.Models;
+using Majula.Core.Interface;
+namespace Majula.Core.Service;
+
+public class GuestService
+{
+    private readonly IGuestRepository guestRepository;
+
+    public GuestService(IGuestRepository guestRepository)
+    {
+        this.guestRepository = guestRepository;
+    }
+
+    public bool CreateGuest(Guest guest)
+    {
+        return guestRepository.AddGuest(guest);
+    }
+
+    public List<Guest> GetAllGuests()
+    {
+        return guestRepository.GetGuests();
+    }
+
+
+}

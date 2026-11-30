@@ -5,11 +5,11 @@ namespace Majula.Ui.Menus;
 
 public class CustomerMenu
 {   
-    private readonly CustomerService customerService;
+    private readonly GuestService guestService;
 
-    public CustomerMenu(CustomerService customerRepository)
+    public CustomerMenu(GuestService guestRepository)
     {
-        this.customerService = customerRepository;
+        this.guestService = guestRepository;
     }
 
     public void ShowCustomerMenu()
@@ -34,14 +34,14 @@ public class CustomerMenu
         switch (choice.KeyChar)
         {
         case '1':
-            Customer newC = CreateNewCustomer();
-            bool success = customerService.CreateCustomer(newC);
+            Guest newG = CreateNewGuest();
+            bool success = guestService.CreateGuest(newG);
             Console.WriteLine($"Customer added :{success}");
             break;
 
         case '2':
-            List <Customer> allCustomer = customerService.GetAllCustomers();
-            DisplayCustomers(allCustomer);
+            List <Guest> allGuests = guestService.GetAllGuests();
+            DisplayCustomers(allGuests);
             break;
 
         default:
@@ -49,43 +49,43 @@ public class CustomerMenu
         }
     }
 
-    private Customer CreateNewCustomer()
+    private Guest CreateNewGuest()
     {
-        Customer c  = new();
+        Guest g  = new();
         Console.WriteLine("Ange:");
-        c.FName     = Helper.AskForNonEmptyString("Förnamn:");
-        c.LName     = Helper.AskForNonEmptyString("Efternamn:");
-        c.Adress    = Helper.AskForNonEmptyString("Adress");
-        c.Home      = Helper.AskForNonEmptyString("Hemstad");
-        c.Email     = Helper.AskForEmail("Email");
-        c.Phone     = Helper.AskForNonEmptyString("Telefon");
-        c.Member    = Helper.AskForYesOrNo("Medlem");
-        return c;
+        g.FName     = Helper.AskForNonEmptyString("Förnamn:");
+        g.LName     = Helper.AskForNonEmptyString("Efternamn:");
+        g.Adress    = Helper.AskForNonEmptyString("Adress");
+        g.Home      = Helper.AskForNonEmptyString("Hemstad");
+        g.Email     = Helper.AskForEmail("Email");
+        g.Phone     = Helper.AskForNonEmptyString("Telefon");
+        g.Member    = Helper.AskForYesOrNo("Medlem");
+        return g;
     }
 
-    private void DisplayCustomers(List<Customer> customers)
+    private void DisplayCustomers(List<Guest> guests)
     {
          Console.Clear();
             Console.WriteLine("==============================================================");
-            Console.WriteLine("                  HOTEL MAJULA - KUNDREGISTER");
+            Console.WriteLine("                  HOTEL MAJULA - GÄSTREGISTER");
             Console.WriteLine("==============================================================");
             Console.WriteLine();
 
             Console.WriteLine($"{"ID",-5} {"Förnamn",-15} {"Efternamn",-20} {"Hemort",-15} {"Medlem",-8}");
             Console.WriteLine(new string('-', 67));
 
-            foreach (var customer in customers)
+            foreach (var guest in guests)
             {
                 Console.WriteLine(
-                    $"{customer.Id,-5} " +
-                    $"{customer.FName,-15} " +
-                    $"{customer.LName,-20} " +
-                    $"{customer.Home,-15} " +
-                    $"{(customer.Member ? "Ja" : "Nej"),-8}");
+                    $"{guest.Id,-5} " +
+                    $"{guest.FName,-15} " +
+                    $"{guest.LName,-20} " +
+                    $"{guest.Home,-15} " +
+                    $"{(guest.Member ? "Ja" : "Nej"),-8}");
             }
 
             Console.WriteLine(new string('-', 67));
-            Console.WriteLine($"Totalt antal registrerade kunder: {customers.Count}");
+            Console.WriteLine($"Totalt antal registrerade kunder: {guests.Count}");
             Console.WriteLine();
     }
 }

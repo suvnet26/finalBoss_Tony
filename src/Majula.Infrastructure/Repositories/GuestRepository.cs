@@ -6,15 +6,15 @@ using Majula.Core.Interface;
 
 namespace Majula.Infrastructure.Repositories;
 
-public class CustomerRepository : ICustomerRepository
+public class CustomerRepository : IGuestRepository
 {
 	
 	private DbConnectionCentral db = new();
 	
     //skall lösas .......
-	private readonly List<Customer> _customers = new();
+	private readonly List<Guest> _guests = new();
 
-	public bool AddCustomer(Customer newC)
+	public bool AddGuest(Guest newG)
 	{	
 		using IDbConnection connection = db.CreateConnection();
         // var newCInfo = new { newC.FName, newC.LName, newC.Adress, newC.Home,newC.Email, newC.Phone,newC.Member };
@@ -22,7 +22,7 @@ public class CustomerRepository : ICustomerRepository
         INSERT INTO Customer (FName,LName,Adress,Home,Email,Phone,Member)
         VALUES (@FName,@LName,@Adress,@Home,@Email,@Phone,@Member)
         """;
-        int row = connection.Execute(sqlQuery, newC);
+        int row = connection.Execute(sqlQuery, newG);
 
 		if (row == 1)
 			return true;
@@ -30,11 +30,11 @@ public class CustomerRepository : ICustomerRepository
 			return false;
 	}
 
-	public List<Customer> GetCustomers()
+	public List<Guest> GetGuests()
 	{
 		using IDbConnection connection = db.CreateConnection();
 	
-		List<Customer> allC = connection.Query<Customer>(
+		List<Guest> allC = connection.Query<Guest>(
 		"""
 		SELECT Id,FName,LName,Adress,Home,Email,Phone,Member
 		FROM Customer
