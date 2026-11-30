@@ -16,14 +16,14 @@ public class CustomerMenu
     {
         Console.Clear();
         Console.WriteLine("================================");
-        Console.WriteLine("       HOTEL MAJULA - KUNDER");
+        Console.WriteLine("       HOTEL MAJULA - GÄSTER");
         Console.WriteLine("================================");
         Console.WriteLine();
-        Console.WriteLine("1. Registrera ny kund");
-        Console.WriteLine("2. Visa alla kunder");
+        Console.WriteLine("1. Registrera ny gäst");
+        Console.WriteLine("2. Visa alla gäster");
         Console.WriteLine("3. Sök kund");
         Console.WriteLine("4. Uppdatera kunduppgifter");
-        Console.WriteLine("5. Ta bort kund");
+        Console.WriteLine("5. Ta bort gäst");
         Console.WriteLine();
         Console.WriteLine("0. Tillbaka");
         Console.WriteLine("================================");
