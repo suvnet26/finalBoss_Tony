@@ -18,4 +18,11 @@ public class BookingService
         else
             return false;
     }
+
+    public int NumberOfNights(DateTime checkIn, DateTime checkOut)
+    {
+        TimeSpan nights = checkOut - checkIn;
+
+        return nights.Days;
+    }
 }

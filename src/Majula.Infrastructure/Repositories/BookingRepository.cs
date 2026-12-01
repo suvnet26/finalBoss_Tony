@@ -18,4 +18,19 @@ public class BookingRepository : IBookingRepository
         //med booking id kan man sen skapa RTB 
         throw new NotImplementedException();
     }
+
+    public decimal GetRoomPricePerNight(int bookingId,int roomNumber)
+    {
+        //Skall ändra denna just nu hårdkodad med korrekta uppgifter
+        using IDbConnection connection = db.CreateConnection();
+        decimal price = connection.QuerySingle<decimal>(
+        """
+        SELECT RoomToBooking.Price
+        FROM RoomToBooking
+        WHERE RoomToBooking.BookingId = 1 AND Room.Number = 303;
+        """);
+
+        return price;
+    }
+
 }

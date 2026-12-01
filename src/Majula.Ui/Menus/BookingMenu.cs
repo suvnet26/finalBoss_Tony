@@ -66,6 +66,7 @@ public class BookingMenu
                 //guestId = Lastid tjofräs
             }
 
+            //Skall skriva ut gästen här så det är tydligt att man jobbar med rätt kund.
 
             while (true)
             {
@@ -73,12 +74,16 @@ public class BookingMenu
                 DateTime checkOut = Helper.AskForDate("Ange önskat UtCheckningsDatum");
                 bool validDate = bookingService.ValidDateCheck(checkIn,checkOut);
                 if (validDate == true)
+                {
+                    int nightsBooked = bookingService.NumberOfNights(checkIn,checkOut);
+                    Console.WriteLine($"Du har bokat {nightsBooked} nätter");
                     break;
+                }  
                 else
                     Console.WriteLine("datum stämmer ej");
             }
         
-
+           
             
             //Query för att hämta alla lediga rum för perioden....med priser rumstyp och dylikt
             int roomdId;

@@ -37,3 +37,5 @@ SideQuests:
 1:  Skapa en kalender för att kunna snabbt kunna 
     överblicka rumstillgänglighet. 
     Kanske även en kalender för enskilda rum ?
+
+2: Anonyminserings tjänst för Gäster GDPR.
