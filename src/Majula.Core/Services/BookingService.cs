@@ -10,4 +10,12 @@ public class BookingService
     {
         this.bookingRepository = bookingRepository;
     }
+
+    public bool ValidDateCheck(DateTime checkIn, DateTime checkOut)
+    {
+        if(checkIn < checkOut)
+            return true;
+        else
+            return false;
+    }
 }

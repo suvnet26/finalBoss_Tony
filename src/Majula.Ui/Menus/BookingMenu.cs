@@ -66,9 +66,20 @@ public class BookingMenu
                 //guestId = Lastid tjofräs
             }
 
-            DateTime checkIn = Helper.AskForDate("Ange önskat InCheckningsDatum");
-            DateTime checkOut = Helper.AskForDate("Ange önskat UtCheckningsDatum");
 
+            while (true)
+            {
+                DateTime checkIn = Helper.AskForDate("Ange önskat InCheckningsDatum");
+                DateTime checkOut = Helper.AskForDate("Ange önskat UtCheckningsDatum");
+                bool validDate = bookingService.ValidDateCheck(checkIn,checkOut);
+                if (validDate == true)
+                    break;
+                else
+                    Console.WriteLine("datum stämmer ej");
+            }
+        
+
+            
             //Query för att hämta alla lediga rum för perioden....med priser rumstyp och dylikt
             int roomdId;
 
