@@ -16,4 +16,9 @@ public class RoomService
         return roomRepository.GetAllRooms();
     }
 
+    public List<QueryRecords.GetBookedRoomsForPeriod>GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    {
+        return roomRepository.GetBookedRoomsForPeriod(checkIn, checkOut);
+    }
+
 }

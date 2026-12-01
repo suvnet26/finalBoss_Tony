@@ -26,4 +26,27 @@ public class RoomRepository : IRoomRepository
 
         return allRooms;
 	}
+
+    public List<QueryRecords.GetBookedRoomsForPeriod> GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        List<QueryRecords.GetBookedRoomsForPeriod> bookedRooms = connection.Query<QueryRecords.GetBookedRoomsForPeriod>(
+            """
+            SELECT Room.Number AS RoomNumber,RoomType.Name AS RoomType,Booking.Id AS BookingId, Guest.FName,Guest.LName,
+            Guest.Id AS GuestId, RoomToBooking.BookedCheckIn, RoomToBooking.BookedCheckout,
+            Status.Name AS StatusName, RoomToBooking.Price AS PricePerNight 
+            FROM RoomToBooking
+            JOIN Room ON RoomToBooking.RoomId = Room.Id
+            JOIN Status On RoomToBooking.StatusId = Status.Id
+            JOIN RoomType On RoomType.Id = Room.RoomTypeId
+            JOIN Booking ON RoomToBooking.BookingId = Booking.Id
+            JOIN Guest ON Booking.GuestId = Guest.Id
+            WHERE RoomToBooking.BookedCheckIn < @checkOut AND RoomToBooking.BookedCheckout > @checkIn
+            """,
+            new {checkIn,checkOut}
+        ).ToList();
+
+        return bookedRooms;
+    }
 }
