@@ -70,8 +70,8 @@ public class BookingMenu
 
             while (true)
             {
-                DateTime checkIn = Helper.AskForDate("Ange önskat InCheckningsDatum");
-                DateTime checkOut = Helper.AskForDate("Ange önskat UtCheckningsDatum");
+                DateTime checkIn = Helper.AskForDate("Ange InCheckningsDatum");
+                DateTime checkOut = Helper.AskForDate("Ange UtCheckningsDatum");
                 bool validDate = bookingService.ValidDateCheck(checkIn,checkOut);
                 if (validDate == true)
                 {
@@ -84,12 +84,12 @@ public class BookingMenu
             }
         
            
-            
             //Query för att hämta alla lediga rum för perioden....med priser rumstyp och dylikt
             int roomdId;
 
             //Bekräfta bokningen med en utskrift av all info Bekräfta Yes/No...
-
+            
+            
             //Här körs master Query för allt först en Booking , 
             //spara bookin.id till nästa steg RTB där läggs datum in vilket rum och ev bekräfta pris.
 

@@ -25,4 +25,12 @@ public class BookingService
 
         return nights.Days;
     }
+
+    internal decimal CalculateTotalCost(int nights, decimal bookedPrice)
+    {
+        decimal totalCost = nights * bookedPrice;
+        return totalCost;
+    }
+
+    
 }
