@@ -36,11 +36,18 @@ public class RoomMenu
 
         ConsoleKeyInfo choice  = Console.ReadKey(true);
 
-         switch (choice.KeyChar)
+        switch (choice.KeyChar)
         {
         case '1':
             List <QueryRecords.AllRooms> allRooms = roomService.GetAllRooms();
             DisplayAllRooms(allRooms);
+            break;
+
+        case '3':
+            DateTime checkIn = Helper.AskForDate("Datum Från");
+            DateTime checkOut = Helper.AskForDate("Datum Till");
+            List<QueryRecords.GetBookedRoomsForPeriod> bookedRoomsForPeriod = roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
+            DisplayBookedRooms(bookedRoomsForPeriod);
             break;
 
         default:
@@ -50,37 +57,85 @@ public class RoomMenu
     }
     
 
-   private void DisplayAllRooms(List<QueryRecords.AllRooms> allRooms)
+    private void DisplayAllRooms(List<QueryRecords.AllRooms> allRooms)
     {
-    Console.Clear();
-    Console.WriteLine("============================================================");
-    Console.WriteLine("                  HOTEL MAJULA - RUMSÖVERSIKT");
-    Console.WriteLine("============================================================");
+        Console.Clear();
+        Console.WriteLine("============================================================");
+        Console.WriteLine("                  HOTEL MAJULA - RUMSÖVERSIKT");
+        Console.WriteLine("============================================================");
 
-    Console.WriteLine($"{"Rum",-8} {"Typ",-15} {"Pris/natt",-15} {"Status"}");
-    Console.WriteLine("------------------------------------------------------------");
+        Console.WriteLine($"{"Rum",-8} {"Typ",-15} {"Pris/natt",-15} {"Status"}");
+        Console.WriteLine("------------------------------------------------------------");
 
-    foreach (var room in allRooms)
-    {
-        Console.Write($"{room.Number,-8} {room.Name,-15} {room.Price,-12:0} kr ");
-
-        if (room.IsOperational)
+        foreach (var room in allRooms)
         {
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine("I drift");
-        }
-        else
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Ur drift");
+            Console.Write($"{room.Number,-8} {room.Name,-15} {room.Price,-12:0} kr ");
+
+            if (room.IsOperational)
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("I drift");
+            }
+            else
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Ur drift");
+            }
+
+            Console.ResetColor();
         }
 
-        Console.ResetColor();
+        Console.WriteLine("------------------------------------------------------------");
+        Console.WriteLine($"Totalt antal rum: {allRooms.Count}");
+
     }
 
-    Console.WriteLine("------------------------------------------------------------");
-    Console.WriteLine($"Totalt antal rum: {allRooms.Count}");
+    private void DisplayBookedRooms(List<QueryRecords.GetBookedRoomsForPeriod> bookedRooms)
+    {
+        Console.Clear();
+        Console.WriteLine("==============================================================================================================");
+        Console.WriteLine("                                  HOTEL MAJULA - BOKADE RUM");
+        Console.WriteLine("==============================================================================================================");
 
+        Console.WriteLine($"{"Rum",-6} {"Typ",-12} {"Bok.ID",-7} {"Gäst.ID",-8} {"Gästnamn",-22} {"Incheckning",-12} {"Utcheckning",-12} {"Pris/natt",-12} {"Status"}");
+        Console.WriteLine("--------------------------------------------------------------------------------------------------------------");
+
+        foreach (var room in bookedRooms)
+        {
+            string guestName = $"{room.FName} {room.LName}";
+
+            Console.Write($"{room.RoomNumber,-6} {room.RoomType,-12} ");
+            Console.Write($"{room.BookingId,-7} {room.GuestId,-8} ");
+            Console.Write($"{guestName,-22} ");
+            Console.Write($"{room.BookedCheckIn,-12:yyyy-MM-dd} ");
+            Console.Write($"{room.BookedCheckout,-12:yyyy-MM-dd} ");
+            Console.Write($"{room.PricePerNight,-8:0} kr  ");
+
+            switch (room.StatusName)
+            {
+                case "Reserved":
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    break;
+
+                case "CheckedIn":
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    break;
+
+                case "CheckedOut":
+                    Console.ForegroundColor = ConsoleColor.DarkGray;
+                    break;
+
+                case "Cancelled":
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
+            }
+
+            Console.WriteLine(room.StatusName);
+            Console.ResetColor();
+        }
+
+        Console.WriteLine("--------------------------------------------------------------------------------------------------------------");
+        Console.WriteLine($"Totalt antal bokade rumsposter: {bookedRooms.Count}");
     }
 
 }
