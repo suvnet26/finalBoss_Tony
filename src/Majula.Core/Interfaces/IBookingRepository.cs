@@ -5,4 +5,10 @@ namespace Majula.Core.Interfaces;
 public interface IBookingRepository
 {
     int MakeBookingOnDb(int guestId, DateTime orderDate);
+
+    int AddRoomToBooking(int bookingId, 
+    int roomId, DateTime checkIn, DateTime checkOut,
+    decimal PricePerNight);
 }
+
+

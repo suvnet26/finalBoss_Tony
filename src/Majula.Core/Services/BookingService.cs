@@ -44,5 +44,12 @@ public class BookingService
         else
             return false;
     }
+
+    public int AddRoomToBooking(int bookingId, 
+    int roomId, DateTime checkIn, DateTime checkOut,
+    decimal pricePerNight)
+    {
+        return bookingRepository.AddRoomToBooking(bookingId,roomId,checkIn,checkOut,pricePerNight);
+    }
     
 }

@@ -17,7 +17,7 @@ public class BookingRepository : IBookingRepository
         int booking = connection.Execute
         ("""
         INSERT INTO Booking (GuestId,OrderDate,Paid)
-        VALUES (@guestId,@orderDate,'0');
+        VALUES (@guestId,@orderDate,0);
         """, new {guestId,orderDate }
         );
 
@@ -42,6 +42,24 @@ public class BookingRepository : IBookingRepository
 
         return price;
     }
+
+    public int AddRoomToBooking(int bookingId, 
+    int roomId, DateTime checkIn, DateTime checkOut,
+    decimal pricePerNight)
+    {
+        using IDbConnection connection = db.CreateConnection();
+        int roomAdded = connection.Execute(
+        """  
+        INSERT INTO RoomToBooking (BookingId,RoomId,
+        BookedCheckIn,BookedCheckout,price,StatusId)
+        VALUES (@bookingId,@roomId,@checkIn,@checkOut,@pricePerNight,1);
+        """,new {bookingId,roomId,checkIn,checkOut,pricePerNight}  
+        );
+
+        return roomAdded;
+    }
+
+
 
     
 

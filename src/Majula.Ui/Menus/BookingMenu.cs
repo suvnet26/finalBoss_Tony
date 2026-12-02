@@ -118,17 +118,22 @@ public class BookingMenu
                         DisplayBookingSummary(guest, selectedRoom, checkIn,
                         checkOut, orderDate, nightsBooked, roomPrice, totalCost);
                         bool confirmBooking = Helper.AskForYesOrNo("Bekräfta bokningen?");
-                        break;
+                        if (confirmBooking == true)
+                        {
+                            int bookingId = bookingService.MakeBookingOnDb(guestId,orderDate);
+                            int bonfire = bookingService.AddRoomToBooking(bookingId,selectedRoom.RoomId,checkIn,checkOut,roomPrice); 
+                            if(bonfire != 0)
+                                {
+                                    Console.WriteLine("🔥");
+                                    Helper.PauseToRead();
+                                }
+                                
+                            break;
+                        }
+                        
                     }
                 }    
             }
-            
-            int bookingId = bookingService.MakeBookingOnDb(guestId,orderDate);
-                          
-            //Bekräfta bokningen med en utskrift av all info Bekräfta Yes/No...
-
-            //Här körs master Query för allt först en Booking , 
-            //spara bookin.id till nästa steg RTB där läggs datum in vilket rum och ev bekräfta pris.
             break;
 
 
