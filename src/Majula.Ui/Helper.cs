@@ -135,5 +135,21 @@ public class Helper
         Console.WriteLine("Tryck på valfri Tangent för att forsätta");
         Console.ReadKey(true);
     }
+
+    public static decimal AskForDecimal(string questionHere)
+    {
+        while(true)
+        {
+            Console.WriteLine(questionHere);
+            string inputStr = Console.ReadLine();
+            if(decimal.TryParse(inputStr, out decimal valueDecimal))
+                return valueDecimal;
+            else
+            {
+                Console.WriteLine("Enter a value");
+            }       
+        } 
+    }
+
        
 }
