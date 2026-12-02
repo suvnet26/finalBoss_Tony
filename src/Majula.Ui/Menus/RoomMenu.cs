@@ -43,6 +43,12 @@ public class RoomMenu
             DisplayAllRooms(allRooms);
             break;
 
+        case '2':
+            DateTime checkIn1 = Helper.AskForDate("Datum Från");
+            DateTime checkOut1 = Helper.AskForDate("Datum Till");
+            List<QueryRecords.GetFreeRoomsForPeriod> freeRooms = roomService.GetFreeRoomsForPeriod(checkIn1,checkOut1);
+            DisplayFreeRooms(freeRooms);
+            break;
         case '3':
             DateTime checkIn = Helper.AskForDate("Datum Från");
             DateTime checkOut = Helper.AskForDate("Datum Till");
@@ -136,6 +142,37 @@ public class RoomMenu
 
         Console.WriteLine("--------------------------------------------------------------------------------------------------------------");
         Console.WriteLine($"Totalt antal bokade rumsposter: {bookedRooms.Count}");
+    }
+
+    private void DisplayFreeRooms(List<QueryRecords.GetFreeRoomsForPeriod> freeRooms)
+    {
+        Console.Clear();
+        Console.WriteLine("================================================================================");
+        Console.WriteLine("                        HOTEL MAJULA - LEDIGA RUM");
+        Console.WriteLine("================================================================================");
+
+        Console.WriteLine($"{"ID",-5} {"Rum",-8} {"Typ",-15} {"Beskrivning",-30} {"Pris/natt"}");
+        Console.WriteLine("--------------------------------------------------------------------------------");
+
+        foreach (var room in freeRooms)
+        {
+            Console.Write($"{room.RoomId,-5} ");
+            Console.Write($"{room.RoomNumber,-8} ");
+            Console.Write($"{room.RoomType,-15} ");
+            Console.Write($"{room.Description,-30} ");
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine($"{room.ListPrice:0.00} kr");
+            Console.ResetColor();
+        }
+
+        Console.WriteLine("--------------------------------------------------------------------------------");
+        Console.WriteLine($"Totalt antal lediga rumsposter: {freeRooms.Count}");
+
+        if (freeRooms.Count == 0)
+        {
+            Console.WriteLine("Inga lediga rum under vald period.");
+        }
     }
 
 }

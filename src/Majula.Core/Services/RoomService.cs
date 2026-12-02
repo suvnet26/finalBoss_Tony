@@ -21,4 +21,9 @@ public class RoomService
         return roomRepository.GetBookedRoomsForPeriod(checkIn, checkOut);
     }
 
+    public List<QueryRecords.GetFreeRoomsForPeriod>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    {
+        return roomRepository.GetFreeRoomsForPeriod(checkIn, checkOut);
+    }
+
 }
