@@ -46,13 +46,13 @@ public class RoomMenu
         case '2':
             DateTime checkIn1 = Helper.AskForDate("Datum Från");
             DateTime checkOut1 = Helper.AskForDate("Datum Till");
-            List<QueryRecords.GetFreeRoomsForPeriod> freeRooms = roomService.GetFreeRoomsForPeriod(checkIn1,checkOut1);
+            List<QueryRecords.FreeRooms> freeRooms = roomService.GetFreeRoomsForPeriod(checkIn1,checkOut1);
             DisplayFreeRooms(freeRooms);
             break;
         case '3':
             DateTime checkIn = Helper.AskForDate("Datum Från");
             DateTime checkOut = Helper.AskForDate("Datum Till");
-            List<QueryRecords.GetBookedRoomsForPeriod> bookedRoomsForPeriod = roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
+            List<QueryRecords.BookedRooms> bookedRoomsForPeriod = roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
             DisplayBookedRooms(bookedRoomsForPeriod);
             break;
 
@@ -96,7 +96,7 @@ public class RoomMenu
 
     }
 
-    private void DisplayBookedRooms(List<QueryRecords.GetBookedRoomsForPeriod> bookedRooms)
+    private void DisplayBookedRooms(List<QueryRecords.BookedRooms> bookedRooms)
     {
         Console.Clear();
         Console.WriteLine("==============================================================================================================");
@@ -144,7 +144,7 @@ public class RoomMenu
         Console.WriteLine($"Totalt antal bokade rumsposter: {bookedRooms.Count}");
     }
 
-    private void DisplayFreeRooms(List<QueryRecords.GetFreeRoomsForPeriod> freeRooms)
+    internal static  void DisplayFreeRooms(List<QueryRecords.FreeRooms> freeRooms)
     {
         Console.Clear();
         Console.WriteLine("================================================================================");

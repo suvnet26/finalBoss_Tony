@@ -8,13 +8,13 @@ public class QueryRecords
     int Number, string Name,string Description, 
     decimal Price, bool IsOperational);
 
-    public record GetBookedRoomsForPeriod(
+    public record BookedRooms(
     int RoomNumber, string RoomType, int BookingId, 
     string FName, string LName, int GuestId,
     DateTime BookedCheckIn, DateTime BookedCheckout,
     string StatusName, decimal PricePerNight);
 
-    public record GetFreeRoomsForPeriod(
+    public record FreeRooms(
         int RoomId,int RoomNumber, 
         string RoomType,
         string Description,

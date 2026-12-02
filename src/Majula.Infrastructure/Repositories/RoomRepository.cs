@@ -27,11 +27,11 @@ public class RoomRepository : IRoomRepository
         return allRooms;
 	}
 
-    public List<QueryRecords.GetBookedRoomsForPeriod> GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    public List<QueryRecords.BookedRooms> GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QueryRecords.GetBookedRoomsForPeriod> bookedRooms = connection.Query<QueryRecords.GetBookedRoomsForPeriod>(
+        List<QueryRecords.BookedRooms> bookedRooms = connection.Query<QueryRecords.BookedRooms>(
             """
             SELECT Room.Number AS RoomNumber,RoomType.Name AS RoomType,Booking.Id AS BookingId, Guest.FName,Guest.LName,
             Guest.Id AS GuestId, RoomToBooking.BookedCheckIn, RoomToBooking.BookedCheckout,
@@ -50,11 +50,11 @@ public class RoomRepository : IRoomRepository
         return bookedRooms;
     }
 
-    public List<QueryRecords.GetFreeRoomsForPeriod>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    public List<QueryRecords.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QueryRecords.GetFreeRoomsForPeriod> freeRooms = connection.Query<QueryRecords.GetFreeRoomsForPeriod>(
+        List<QueryRecords.FreeRooms> freeRooms = connection.Query<QueryRecords.FreeRooms>(
         """
         SELECT Room.Id AS RoomId, Room.Number AS RoomNumber,RoomType.Name AS RoomType,RoomType.Description,RoomPrice.Price AS ListPrice
         FROM Room

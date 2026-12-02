@@ -16,12 +16,12 @@ public class RoomService
         return roomRepository.GetAllRooms();
     }
 
-    public List<QueryRecords.GetBookedRoomsForPeriod>GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    public List<QueryRecords.BookedRooms>GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
     {
         return roomRepository.GetBookedRoomsForPeriod(checkIn, checkOut);
     }
 
-    public List<QueryRecords.GetFreeRoomsForPeriod>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    public List<QueryRecords.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
     {
         return roomRepository.GetFreeRoomsForPeriod(checkIn, checkOut);
     }
