@@ -8,4 +8,5 @@ public interface IGuestRepository
 
     List<Guest> GetGuests();
     
+    Guest GetSingleGuest(int guestId);
 }

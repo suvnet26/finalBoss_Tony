@@ -43,4 +43,16 @@ public class GuestRepository : IGuestRepository
 
         return allG;
 	}
+
+	public Guest GetSingleGuest(int guestId)
+	{
+		using IDbConnection connection = db.CreateConnection();
+		Guest guest = connection.QuerySingle<Guest>(
+		"""
+		SELECT * 
+		FROM Guest
+		WHERE Id = @guestId;
+		""", new {guestId});
+		return guest;
+	}
 }

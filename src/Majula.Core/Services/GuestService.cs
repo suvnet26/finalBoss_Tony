@@ -21,5 +21,10 @@ public class GuestService
         return guestRepository.GetGuests();
     }
 
+    public Guest GetSingleGuest(int guestId)
+    {
+        return guestRepository.GetSingleGuest(guestId);
+    }
+
 
 }
