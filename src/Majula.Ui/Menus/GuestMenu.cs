@@ -88,4 +88,36 @@ public class GuestMenu
             Console.WriteLine($"Totalt antal registrerade kunder: {guests.Count}");
             Console.WriteLine();
     }
+
+    internal static void DisplayGuest(Guest guest)
+    {
+        Console.Clear();
+        Console.WriteLine("============================================================");
+        Console.WriteLine("                  HOTEL MAJULA - GÄSTINFORMATION");
+        Console.WriteLine("============================================================");
+
+        Console.WriteLine($"{"Gäst-ID:",-18} {guest.Id}");
+        Console.WriteLine($"{"Förnamn:",-18} {guest.FName}");
+        Console.WriteLine($"{"Efternamn:",-18} {guest.LName}");
+        Console.WriteLine($"{"Adress:",-18} {guest.Adress}");
+        Console.WriteLine($"{"Ort:",-18} {guest.Home}");
+        Console.WriteLine($"{"E-post:",-18} {guest.Email}");
+        Console.WriteLine($"{"Telefon:",-18} {guest.Phone}");
+
+        Console.Write($"{"Medlemskap:",-18} ");
+
+        if (guest.Member)
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Medlem");
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Ej medlem");
+        }
+
+        Console.ResetColor();
+        Console.WriteLine("------------------------------------------------------------");
+    }
 }
