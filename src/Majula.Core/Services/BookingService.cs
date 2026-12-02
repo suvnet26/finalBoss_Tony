@@ -26,7 +26,7 @@ public class BookingService
         return nights.Days;
     }
 
-    internal decimal CalculateTotalCost(int nights, decimal bookedPrice)
+    public decimal CalculateTotalCost(int nights, decimal bookedPrice)
     {
         decimal totalCost = nights * bookedPrice;
         return totalCost;
@@ -37,5 +37,12 @@ public class BookingService
         return bookingRepository.MakeBookingOnDb(guestId,orderDate);
     }
 
+    public bool CheckPrice(decimal roomPrice)
+    {
+        if(roomPrice >= 0)
+            return true;
+        else
+            return false;
+    }
     
 }

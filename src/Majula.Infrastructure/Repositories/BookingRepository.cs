@@ -13,6 +13,7 @@ public class BookingRepository : IBookingRepository
     public int MakeBookingOnDb(int guestId,DateTime orderDate)
     {
         using IDbConnection connection = db.CreateConnection();
+        connection.Open();
         int booking = connection.Execute
         ("""
         INSERT INTO Booking (GuestId,OrderDate,Paid)
@@ -20,9 +21,13 @@ public class BookingRepository : IBookingRepository
         """, new {guestId,orderDate }
         );
 
-        int bookingId = connection.QuerySingle<int>("SELECT LAST_INSERT_ID();");
-         
-        return bookingId;
+        if(booking == 1)
+        {
+            int bookingId = connection.QuerySingle<int>("SELECT LAST_INSERT_ID();");
+            return bookingId;
+        } 
+        else
+            return 0;
     }
 
     public decimal GetRoomPricePerNight(int bookingId,int roomNumber)
@@ -37,5 +42,7 @@ public class BookingRepository : IBookingRepository
 
         return price;
     }
+
+    
 
 }
