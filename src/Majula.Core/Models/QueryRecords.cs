@@ -13,4 +13,10 @@ public class QueryRecords
     string FName, string LName, int GuestId,
     DateTime BookedCheckIn, DateTime BookedCheckout,
     string StatusName, decimal PricePerNight);
+
+    public record GetFreeRoomsForPeriod(
+        int RoomId,int RoomNumber, 
+        string RoomType,
+        string Description,
+        decimal ListPrice);
 }

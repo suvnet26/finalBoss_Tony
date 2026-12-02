@@ -49,4 +49,23 @@ public class RoomRepository : IRoomRepository
 
         return bookedRooms;
     }
+
+    public List<QueryRecords.GetFreeRoomsForPeriod>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        List<QueryRecords.GetFreeRoomsForPeriod> freeRooms = connection.Query<QueryRecords.GetFreeRoomsForPeriod>(
+        """
+        SELECT Room.Id AS RoomId, Room.Number AS RoomNumber,RoomType.Name AS RoomType,RoomType.Description,RoomPrice.Price AS ListPrice
+        FROM Room
+        LEFT JOIN RoomToBooking ON RoomToBooking.RoomId = Room.Id AND RoomToBooking.BookedCheckIn < @checkOut AND RoomToBooking.BookedCheckout > @checkIn 
+        JOIN RoomType ON Room.RoomTypeId = RoomType.Id
+        JOIN RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
+        WHERE RoomToBooking.RoomId IS NULL AND Room.IsOperational = 1
+        Order BY Room.Number ASC;
+        """, new{checkIn,checkOut}
+        ).ToList();
+      
+        return freeRooms;
+    }
 }
