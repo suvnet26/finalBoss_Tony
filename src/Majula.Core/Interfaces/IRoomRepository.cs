@@ -7,4 +7,5 @@ public interface IRoomRepository
    List<QueryRecords.AllRooms> GetAllRooms();
    List<QueryRecords.GetBookedRoomsForPeriod>GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut);
 
+   
 }

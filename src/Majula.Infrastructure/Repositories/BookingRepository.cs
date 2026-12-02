@@ -21,14 +21,13 @@ public class BookingRepository : IBookingRepository
 
     public decimal GetRoomPricePerNight(int bookingId,int roomNumber)
     {
-        //Skall ändra denna just nu hårdkodad med korrekta uppgifter
         using IDbConnection connection = db.CreateConnection();
         decimal price = connection.QuerySingle<decimal>(
         """
         SELECT RoomToBooking.Price
         FROM RoomToBooking
-        WHERE RoomToBooking.BookingId = 1 AND Room.Number = 303;
-        """);
+        WHERE RoomToBooking.BookingId = @bookingId AND Room.Number = @roomNumber;
+        """,new {bookingId,roomNumber});
 
         return price;
     }
