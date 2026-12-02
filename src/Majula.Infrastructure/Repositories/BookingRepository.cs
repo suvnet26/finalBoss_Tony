@@ -10,13 +10,19 @@ public class BookingRepository : IBookingRepository
 {
     private DbConnectionCentral db = new();
 
-    public bool MakeBooking(Guest guest)
+    public int MakeBookingOnDb(int guestId,DateTime orderDate)
     {
-        //lite sql kod kod här då för en bokning 
-        //Behöver egentligen bara guest.id här för bokningen
-        //med guest.Id skapa en booking för att få fram nästa Id i kedjan
-        //med booking id kan man sen skapa RTB 
-        throw new NotImplementedException();
+        using IDbConnection connection = db.CreateConnection();
+        int booking = connection.Execute
+        ("""
+        INSERT INTO Booking (GuestId,OrderDate,Paid)
+        VALUES (@guestId,@orderDate,'0');
+        """, new {guestId,orderDate }
+        );
+
+        int bookingId = connection.QuerySingle<int>("SELECT LAST_INSERT_ID();");
+         
+        return bookingId;
     }
 
     public decimal GetRoomPricePerNight(int bookingId,int roomNumber)

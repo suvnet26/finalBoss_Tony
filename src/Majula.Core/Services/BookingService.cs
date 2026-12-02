@@ -32,5 +32,10 @@ public class BookingService
         return totalCost;
     }
 
+    public int MakeBookingOnDb(int guestId,DateTime orderDate)
+    {
+        return bookingRepository.MakeBookingOnDb(guestId,orderDate);
+    }
+
     
 }
