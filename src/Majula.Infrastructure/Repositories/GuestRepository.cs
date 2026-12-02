@@ -55,4 +55,20 @@ public class GuestRepository : IGuestRepository
 		""", new {guestId});
 		return guest;
 	}
+
+	public bool GuestExist(int guestId)
+	{
+		using IDbConnection connection = db.CreateConnection();
+		int isThereAGuest = connection.QuerySingle<int>(
+		"""
+		SELECT Count(*)
+		FROM Guest
+		WHERE Id = @guestId
+		""",new {guestId}
+		);
+		if(isThereAGuest == 1)
+			return true;
+		else
+			return false;
+	}
 }

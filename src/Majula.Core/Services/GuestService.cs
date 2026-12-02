@@ -26,5 +26,10 @@ public class GuestService
         return guestRepository.GetSingleGuest(guestId);
     }
 
+    public bool GuestExist(int guestId)
+    {
+        return guestRepository.GuestExist(guestId);
+    }
+
 
 }
