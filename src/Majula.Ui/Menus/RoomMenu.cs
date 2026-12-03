@@ -5,11 +5,11 @@ namespace Majula.Ui.Menus;
 
 public class RoomMenu
 {   
-    private readonly RoomService roomService;
+    private readonly RoomService _roomService;
 
-    public RoomMenu(RoomService roomService)
+    public RoomMenu(RoomService incomingRoomService)
     {
-        this.roomService = roomService;
+        _roomService = incomingRoomService;
     }
 
 
@@ -39,20 +39,20 @@ public class RoomMenu
         switch (choice.KeyChar)
         {
         case '1':
-            List <QueryRecords.AllRooms> allRooms = roomService.GetAllRooms();
+            List <QueryRecords.AllRooms> allRooms = _roomService.GetAllRooms();
             DisplayAllRooms(allRooms);
             break;
 
         case '2':
             DateTime checkIn1 = Helper.AskForDate("Datum Från");
             DateTime checkOut1 = Helper.AskForDate("Datum Till");
-            List<QueryRecords.FreeRooms> freeRooms = roomService.GetFreeRoomsForPeriod(checkIn1,checkOut1);
+            List<QueryRecords.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn1,checkOut1);
             DisplayFreeRooms(freeRooms);
             break;
         case '3':
             DateTime checkIn = Helper.AskForDate("Datum Från");
             DateTime checkOut = Helper.AskForDate("Datum Till");
-            List<QueryRecords.BookedRooms> bookedRoomsForPeriod = roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
+            List<QueryRecords.BookedRooms> bookedRoomsForPeriod = _roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
             DisplayBookedRooms(bookedRoomsForPeriod);
             break;
 

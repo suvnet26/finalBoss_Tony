@@ -3,16 +3,18 @@ using HelperLib;
 using Majula.Ui.Menus;
 using Majula.Infrastructure.Repositories;
 using Majula.Core.Services;
+using Majula.Core.Interfaces;
 
-GuestRepository guestRepository = new();
+//Kontraktet                    = Val av implementation 
+IGuestRepository guestRepository = new GuestRepository();
 GuestService guestService = new(guestRepository);
 GuestMenu guestMenu = new(guestService);
 
-RoomRepository roomRepository = new();
+IRoomRepository roomRepository = new RoomRepository();
 RoomService roomService = new(roomRepository);
 RoomMenu roomMenu = new(roomService);
 
-BookingRepository bookingRepository = new();
+IBookingRepository bookingRepository = new BookingRepository();
 BookingService bookingService =new(bookingRepository);
 BookingMenu bookingMenu = new(bookingService,guestService,roomService);
 

@@ -5,11 +5,11 @@ namespace Majula.Ui.Menus;
 
 public class GuestMenu
 {   
-    private readonly GuestService guestService;
+    private readonly GuestService _guestService;
 
-    public GuestMenu(GuestService guestRepository)
+    public GuestMenu(GuestService incomingGuestService)
     {
-        this.guestService = guestRepository;
+        _guestService = incomingGuestService;
     }
 
     public void ShowGuestMenu()
@@ -35,12 +35,12 @@ public class GuestMenu
         {
         case '1':
             Guest newG = CreateNewGuest();
-            bool success = guestService.CreateGuest(newG);
+            bool success = _guestService.CreateGuest(newG);
             Console.WriteLine($"Customer added :{success}");
             break;
 
         case '2':
-            List <Guest> allGuests = guestService.GetAllGuests();
+            List <Guest> allGuests = _guestService.GetAllGuests();
             DisplayCustomers(allGuests);
             break;
 

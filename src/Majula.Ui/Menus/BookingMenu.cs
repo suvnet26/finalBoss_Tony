@@ -6,15 +6,18 @@ namespace Majula.Ui.Menus;
 
 public class BookingMenu
 {
-    private readonly BookingService bookingService;
-    private readonly GuestService guestService;
-    private readonly RoomService roomService;
+    private readonly BookingService _bookingService;
+    private readonly GuestService _guestService;
+    private readonly RoomService _roomService;
 
-    public BookingMenu(BookingService bookingService,GuestService guestService,RoomService roomService)
+    public BookingMenu(
+        BookingService incomingBookingService,
+        GuestService incomingGuestService,
+        RoomService incomingRoomService)
     {
-        this.bookingService = bookingService;
-        this.guestService = guestService;
-        this.roomService = roomService;
+        _bookingService = incomingBookingService;
+        _guestService = incomingGuestService;
+        _roomService = incomingRoomService;
     }
 
     public void ShowBookingMenu()
@@ -50,10 +53,10 @@ public class BookingMenu
             {
                 while (true)
                 {
-                    List <Guest> allGuests = guestService.GetAllGuests();
+                    List <Guest> allGuests = _guestService.GetAllGuests();
                     GuestMenu.DisplayCustomers(allGuests);
                     guestId = Helper.AskForInt("Välj Gäst Id:"); 
-                    bool checkGuestId = guestService.GuestExist(guestId);
+                    bool checkGuestId = _guestService.GuestExist(guestId);
                     if(checkGuestId == true)
                         break;
                     else
@@ -66,22 +69,22 @@ public class BookingMenu
             else
             {
                 Guest newGuest = GuestMenu.CreateNewGuest();
-                bool success = guestService.CreateGuest(newGuest);
+                bool success = _guestService.CreateGuest(newGuest);
                 Console.WriteLine($"Customer added :{success}");
                 guestId = newGuest.Id;
             }
 
-            Guest guest = guestService.GetSingleGuest(guestId);
+            Guest guest = _guestService.GetSingleGuest(guestId);
             GuestMenu.DisplayGuest(guest);
             bool correct = Helper.AskForYesOrNo("Korrekt Gäst?");
             if(correct == true)
             {
                 checkIn = Helper.AskForDate("Ange InCheckningsDatum");
                 checkOut = Helper.AskForDate("Ange UtCheckningsDatum");
-                bool validDate = bookingService.ValidDateCheck(checkIn,checkOut);
+                bool validDate = _bookingService.ValidDateCheck(checkIn,checkOut);
                 if (validDate == true)
                 {
-                    nightsBooked = bookingService.NumberOfNights(checkIn,checkOut);
+                    nightsBooked = _bookingService.NumberOfNights(checkIn,checkOut);
                     Console.WriteLine($"Du har valt {nightsBooked} nätter");
                     Helper.PauseToRead();
                 }  
@@ -96,7 +99,7 @@ public class BookingMenu
             while (true)
             {
                 //Query för att hämta alla lediga rum för perioden....med priser rumstyp och dylikt
-                List<QueryRecords.FreeRooms> freeRooms = roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
+                List<QueryRecords.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
                 RoomMenu.DisplayFreeRooms(freeRooms);
                 int roomId = Helper.AskForInt("Val av RumsId");
 
@@ -111,21 +114,21 @@ public class BookingMenu
                         roomPrice = Helper.AskForDecimal("Ange Nytt Pris:");
                     }
 
-                    bool checkPrice = bookingService.CheckPrice(roomPrice);
+                    bool checkPrice = _bookingService.CheckPrice(roomPrice);
                     if(checkPrice == true)
                     {
-                        decimal totalCost = bookingService.CalculateTotalCost(nightsBooked, roomPrice);
+                        decimal totalCost = _bookingService.CalculateTotalCost(nightsBooked, roomPrice);
                         DisplayBookingSummary(guest, selectedRoom, checkIn,
                         checkOut, orderDate, nightsBooked, roomPrice, totalCost);
                         bool confirmBooking = Helper.AskForYesOrNo("Bekräfta bokningen?");
                         if (confirmBooking == true)
                         {
-                            int bookingId = bookingService.MakeBookingOnDb(guestId,orderDate);
-                            int bonfire = bookingService.AddRoomToBooking(bookingId,selectedRoom.RoomId,checkIn,checkOut,roomPrice); 
+                            int bookingId = _bookingService.MakeBookingOnDb(guestId,orderDate);
+                            int bonfire = _bookingService.AddRoomToBooking(bookingId,selectedRoom.RoomId,checkIn,checkOut,roomPrice); 
                             if(bonfire != 0)
                                 {
                                     Console.WriteLine("🔥");
-                                    Helper.PauseToRead();
+                                    
                                 }
                                 
                             break;
