@@ -14,19 +14,18 @@ public class GuestRepository : IGuestRepository
     //skall lösas .......
 	private readonly List<Guest> _guests = new();
 
-	public bool AddGuest(Guest newG)
+	public int AddGuest(Guest newG)
 	{	
 		using IDbConnection connection = db.CreateConnection();
+		connection.Open();
         string sqlQuery = """
         INSERT INTO Guest (FName,LName,Adress,Home,Email,Phone,Member)
         VALUES (@FName,@LName,@Adress,@Home,@Email,@Phone,@Member)
         """;
-        int row = connection.Execute(sqlQuery, newG);
+        connection.Execute(sqlQuery, newG);
 
-		if (row == 1)
-			return true;
-		else
-			return false;
+		int guestId = connection.QuerySingle<int>("SELECT LAST_INSERT_ID();");
+        return guestId;
 	}
 
 	public List<Guest> GetGuests()

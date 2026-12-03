@@ -11,7 +11,7 @@ public class GuestService
         _guestRepo = incomingRepo;
     }
 
-    public bool CreateGuest(Guest guest)
+    public int AddGuest(Guest guest)
     {
         return _guestRepo.AddGuest(guest);
     }

@@ -34,9 +34,8 @@ public class GuestMenu
         switch (choice.KeyChar)
         {
         case '1':
-            Guest newG = CreateNewGuest();
-            bool success = _guestService.CreateGuest(newG);
-            Console.WriteLine($"Customer added :{success}");
+            Guest newG = AddNewGuest();
+            int success = _guestService.AddGuest(newG);
             break;
 
         case '2':
@@ -49,7 +48,7 @@ public class GuestMenu
         }
     }
 
-    internal static Guest CreateNewGuest()
+    internal static Guest AddNewGuest()
     {
         Guest g  = new();
         Console.WriteLine("Ange:");

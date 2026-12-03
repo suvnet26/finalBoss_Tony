@@ -4,7 +4,7 @@ namespace Majula.Core.Interfaces;
 
 public interface IGuestRepository
 {
-    bool AddGuest(Guest guest);
+    int AddGuest(Guest guest);
 
     List<Guest> GetGuests();
     
