@@ -15,11 +15,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Using Include="Xunit" />
+    <ProjectReference Include="../../src/Majula.Core/Majula.Core.csproj" />
+    <ProjectReference Include="../../src/Majula.Infrastructure/Majula.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Majula.Ui/Majula.Ui.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Majula.Core\Majula.Core.csproj" />
+    <Using Include="Xunit" />
   </ItemGroup>
 
 </Project>
