@@ -4,26 +4,26 @@ namespace Majula.Core.Services;
 
 public class RoomService
 {
-    private readonly IRoomRepository roomRepository;
+    private readonly IRoomRepository _roomRepo;
 
-    public RoomService(IRoomRepository roomRepository)
+    public RoomService(IRoomRepository incomingRepo)
     {
-        this.roomRepository = roomRepository;
+        _roomRepo = incomingRepo;
     }
 
     public List<QueryRecords.AllRooms> GetAllRooms()
     {
-        return roomRepository.GetAllRooms();
+        return _roomRepo.GetAllRooms();
     }
 
     public List<QueryRecords.BookedRooms>GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
     {
-        return roomRepository.GetBookedRoomsForPeriod(checkIn, checkOut);
+        return _roomRepo.GetBookedRoomsForPeriod(checkIn, checkOut);
     }
 
     public List<QueryRecords.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
     {
-        return roomRepository.GetFreeRoomsForPeriod(checkIn, checkOut);
+        return _roomRepo.GetFreeRoomsForPeriod(checkIn, checkOut);
     }
 
 }

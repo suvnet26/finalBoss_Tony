@@ -4,31 +4,31 @@ namespace Majula.Core.Services;
 
 public class GuestService
 {
-    private readonly IGuestRepository guestRepository;
+    private readonly IGuestRepository _guestRepo;
 
-    public GuestService(IGuestRepository guestRepository)
+    public GuestService(IGuestRepository incomingRepo)
     {
-        this.guestRepository = guestRepository;
+        _guestRepo = incomingRepo;
     }
 
     public bool CreateGuest(Guest guest)
     {
-        return guestRepository.AddGuest(guest);
+        return _guestRepo.AddGuest(guest);
     }
 
     public List<Guest> GetAllGuests()
     {
-        return guestRepository.GetGuests();
+        return _guestRepo.GetGuests();
     }
 
     public Guest GetSingleGuest(int guestId)
     {
-        return guestRepository.GetSingleGuest(guestId);
+        return _guestRepo.GetSingleGuest(guestId);
     }
 
     public bool GuestExist(int guestId)
     {
-        return guestRepository.GuestExist(guestId);
+        return _guestRepo.GuestExist(guestId);
     }
 
 

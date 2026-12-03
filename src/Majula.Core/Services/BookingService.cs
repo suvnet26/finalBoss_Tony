@@ -4,11 +4,11 @@ namespace Majula.Core.Services;
 
 public class BookingService
 {
-    private readonly IBookingRepository bookingRepository;
+    private readonly IBookingRepository _bookingRepo;
 
-    public BookingService(IBookingRepository bookingRepository)
+    public BookingService(IBookingRepository incomingRepo)
     {
-        this.bookingRepository = bookingRepository;
+        _bookingRepo = incomingRepo;
     }
 
     public bool ValidDateCheck(DateTime checkIn, DateTime checkOut)
@@ -34,7 +34,7 @@ public class BookingService
 
     public int MakeBookingOnDb(int guestId,DateTime orderDate)
     {
-        return bookingRepository.MakeBookingOnDb(guestId,orderDate);
+        return _bookingRepo.MakeBookingOnDb(guestId,orderDate);
     }
 
     public bool CheckPrice(decimal roomPrice)
@@ -49,7 +49,7 @@ public class BookingService
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal pricePerNight)
     {
-        return bookingRepository.AddRoomToBooking(bookingId,roomId,checkIn,checkOut,pricePerNight);
+        return _bookingRepo.AddRoomToBooking(bookingId,roomId,checkIn,checkOut,pricePerNight);
     }
     
 }
