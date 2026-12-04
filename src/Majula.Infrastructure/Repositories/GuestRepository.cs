@@ -66,4 +66,19 @@ public class GuestRepository : IGuestRepository
 		else
 			return false;
 	}
+
+	public List<Guest> SearchGuestByLastOrFirstName(string search)
+	{
+		using IDbConnection connection = db.CreateConnection();
+
+		List<Guest> foundGuests = connection.Query<Guest>(
+		"""
+		SELECT *
+		FROM Guest
+		WHERE Guest.FName LIKE @search OR Guest.LName LIKE @search;
+		""", new {search = $"%{search}%"}
+		).ToList();
+
+		return foundGuests;
+	}
 }

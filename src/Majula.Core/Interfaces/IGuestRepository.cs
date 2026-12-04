@@ -11,4 +11,6 @@ public interface IGuestRepository
     Guest GetSingleGuest(int guestId);
 
     bool GuestExist(int guestId);
+
+    public List<Guest> SearchGuestByLastOrFirstName(string search);
 }

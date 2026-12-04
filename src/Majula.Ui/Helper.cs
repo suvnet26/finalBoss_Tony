@@ -54,7 +54,7 @@ public class Helper
                 return valueInt;
             else
             {
-                Console.WriteLine($"Enter a number in range {minValue} - {maxValue}");
+                Console.WriteLine($"Options are {minValue} - {maxValue}");
             }       
         } 
     }

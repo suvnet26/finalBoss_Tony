@@ -31,5 +31,9 @@ public class GuestService
         return _guestRepo.GuestExist(guestId);
     }
 
+    public List<Guest> SearchGuestByLastOrFirstName(string search)
+    {
+        return _guestRepo.SearchGuestByLastOrFirstName(search);
+    }
 
 }

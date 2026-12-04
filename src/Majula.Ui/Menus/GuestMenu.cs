@@ -42,7 +42,28 @@ public class GuestMenu
             List <Guest> allGuests = _guestService.GetAllGuests();
             DisplayCustomers(allGuests);
             break;
+        
+        case '3':
+            while (true)
+            {
+                string search = Helper.AskForNonEmptyString("Ange Förnamn eller Efternamn på Gästen");
+                List<Guest> foundGuests = _guestService.SearchGuestByLastOrFirstName(search);
+                int foundGuestCount = foundGuests.Count;
 
+                DisplayFoundGuests(foundGuests);
+                int selctedGuest = Helper.AskForIntInRange("Välj Gäst",0,foundGuestCount);
+                selctedGuest--;
+
+                if (selctedGuest == -1)
+                    break;
+                else
+                {       
+                    DisplayGuest(foundGuests[selctedGuest]);
+                    bool correctGuest = Helper.AskForYesOrNo("Är detta rätt Gäst");
+                    Helper.PauseToRead();
+                }
+            }
+            break;
         default:
             break;
         }
@@ -86,6 +107,7 @@ public class GuestMenu
             Console.WriteLine(new string('-', 67));
             Console.WriteLine($"Totalt antal registrerade kunder: {guests.Count}");
             Console.WriteLine();
+            Helper.PauseToRead();
     }
 
     internal static void DisplayGuest(Guest guest)
@@ -118,5 +140,23 @@ public class GuestMenu
 
         Console.ResetColor();
         Console.WriteLine("------------------------------------------------------------");
+    }
+
+
+    private void DisplayFoundGuests(List<Guest> foundGuests)
+    {
+        Console.WriteLine("\n====== SÖKRESULTAT ======");
+        Console.WriteLine($"Antal gäster: {foundGuests.Count}\n");
+
+        for (int i = 0; i < foundGuests.Count; i++)
+        {
+            Guest guest = foundGuests[i];
+
+            Console.WriteLine(
+                $"[{i + 1}] {guest.FName} {guest.LName} | {guest.Phone}");
+        }
+
+        Console.WriteLine("\n[0] Avbryt");
+        Console.WriteLine("========================");
     }
 }
