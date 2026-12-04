@@ -144,33 +144,31 @@ public class BookingMenu
         }
     }
 
-    private DateTime[] SelectBookingDates()
+    private (DateTime checkIn, DateTime checkOut)SelectBookingDates()
     {
         while (true)
         {
-            DateTime[] bookedDates = new DateTime[2];
-            DateTime checkIn = Helper.AskForDate("Ange InCheckningsDatum");
-            bookedDates[0] = checkIn;
-            DateTime checkOut = Helper.AskForDate("Ange UtCheckningsDatum");
-            bookedDates[1] = checkOut;
+            DateTime checkIn = Helper.AskForDate("Ange: InCheckningsDatum");
+            DateTime checkOut = Helper.AskForDate("Ange: UtCheckningsDatum");
+              
             bool validDate = _bookingService.ValidDateCheck(checkIn,checkOut);
             if (validDate == true)
             {
                 int nightsBooked = _bookingService.NumberOfNights(checkIn,checkOut);
                 Console.WriteLine($"Du har valt {nightsBooked} nätter");
                 Helper.PauseToRead();
-                return bookedDates;
+                return (checkIn,checkOut);
             }  
             else
                 Console.WriteLine("datum stämmer ej");
         } 
     }
 
-    private QueryRecords.FreeRooms SelectRoom(DateTime[] bookingDates)
+    private QueryRecords.FreeRooms SelectRoom(DateTime checkIn, DateTime checkOut)
     {
         while (true)
         {
-            List<QueryRecords.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(bookingDates[0],bookingDates[1]);
+            List<QueryRecords.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
             RoomMenu.DisplayFreeRooms(freeRooms);
             int roomId = Helper.AskForInt("Val av RumsId");
             QueryRecords.FreeRooms? selectedRoom = freeRooms.FirstOrDefault(room => room.RoomId == roomId);
@@ -207,11 +205,11 @@ public class BookingMenu
             Guest guest = _guestService.GetSingleGuest(guestId);
 
             //Steg 2: Välj Datum för vistelse.
-            DateTime[] bookingDates = SelectBookingDates();
+            (DateTime checkIn, DateTime checkOut) = SelectBookingDates();
 
             //Steg 3: Välj ett ledigt rum för vistelsen.
-            QueryRecords.FreeRooms selectedRoom = SelectRoom(bookingDates);
-            int numberOfNights = _bookingService.NumberOfNights(bookingDates[0],bookingDates[1]);
+            QueryRecords.FreeRooms selectedRoom = SelectRoom(checkIn, checkOut);
+            int numberOfNights = _bookingService.NumberOfNights(checkIn,checkOut);
 
             //Steg 4: Ange Bokingsdatum.
             DateTime orderDate = Helper.AskForDate("Ange BokningsDatum:");
@@ -221,14 +219,14 @@ public class BookingMenu
             decimal totalCost = _bookingService.CalculateTotalCost(numberOfNights,roomPrice);
 
             //Steg 6: Lista all Info Bekräfta om det är korrekt 
-            DisplayBookingSummary(guest,selectedRoom,bookingDates[0],bookingDates[1],orderDate,numberOfNights,roomPrice,totalCost);
+            DisplayBookingSummary(guest,selectedRoom,checkIn,checkOut,orderDate,numberOfNights,roomPrice,totalCost);
             bool confirmBooking = Helper.AskForYesOrNo("Bekräfta bokningen?");
 
             //Steg 7: Om allt var OK så körs två querys mot dbn !
             if (confirmBooking == true)
             {
                 int bookingId = _bookingService.MakeBookingOnDb(guestId,orderDate);
-                int bonfire = _bookingService.AddRoomToBooking(bookingId,selectedRoom.RoomId,bookingDates[0],bookingDates[1],roomPrice);
+                int bonfire = _bookingService.AddRoomToBooking(bookingId,selectedRoom.RoomId,checkIn,checkOut,roomPrice);
                 if(bonfire != 0)
                 {
                     Console.WriteLine("🔥");
