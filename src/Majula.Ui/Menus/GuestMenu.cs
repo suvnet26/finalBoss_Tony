@@ -46,27 +46,51 @@ public class GuestMenu
         case '3':
             while (true)
             {
-                string search = Helper.AskForNonEmptyString("Ange Förnamn eller Efternamn på Gästen");
-                List<Guest> foundGuests = _guestService.SearchGuestByLastOrFirstName(search);
-                int foundGuestCount = foundGuests.Count;
+                Guest selectedGuest = SearchAndSelectGuest();
 
-                DisplayFoundGuests(foundGuests);
-                int selctedGuest = Helper.AskForIntInRange("Välj Gäst",0,foundGuestCount);
-                selctedGuest--;
-
-                if (selctedGuest == -1)
+                if (selectedGuest == null)
                     break;
                 else
                 {       
-                    DisplayGuest(foundGuests[selctedGuest]);
-                    bool correctGuest = Helper.AskForYesOrNo("Är detta rätt Gäst");
+                    DisplayGuest(selectedGuest);
+                    //bool correctGuest = Helper.AskForYesOrNo("Är detta rätt Gäst");
                     Helper.PauseToRead();
+                    break;
                 }
             }
             break;
         default:
             break;
         }
+    }
+
+    internal Guest? SearchAndSelectGuest()
+    {
+        while (true)
+        {
+            string search = Helper.AskForNonEmptyString("Ange Förnamn eller Efternamn på Gästen");
+            List<Guest> foundGuests = _guestService.SearchGuestByLastOrFirstName(search);
+            int foundGuestCount = foundGuests.Count;
+            if(foundGuestCount == 0)
+            {
+                Console.WriteLine("Inga Gäster funna");
+                bool newSearch = Helper.AskForYesOrNo("Ny Sökning ?");
+                if( newSearch == true)
+                    continue;
+                else
+                    return null;
+            }
+            else
+            {
+                DisplayFoundGuests(foundGuests);
+                int selctedGuest = Helper.AskForIntInRange("Välj Gäst",0,foundGuestCount);
+                selctedGuest--;
+                if(selctedGuest == -1)
+                    return null;
+                else
+                    return foundGuests[selctedGuest];
+            }   
+        } 
     }
 
     internal static Guest AddNewGuest()
@@ -141,7 +165,6 @@ public class GuestMenu
         Console.ResetColor();
         Console.WriteLine("------------------------------------------------------------");
     }
-
 
     private void DisplayFoundGuests(List<Guest> foundGuests)
     {
