@@ -59,6 +59,23 @@ public class BookingRepository : IBookingRepository
         return roomAdded;
     }
 
+    public List<QueryRecords.BookingsForSingleGuest> GetBookingsByGuestId(int guestId)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        List<QueryRecords.BookingsForSingleGuest> bookingsForSingleGuests = connection.Query<QueryRecords.BookingsForSingleGuest>(
+        """
+        SELECT Booking.Id AS BookingId, COUNT(RoomToBooking.Id) AS BokadeRum, MIN(RoomToBooking.BookedCheckIn) AS FirstCheckIn 
+        FROM Booking
+        JOIN RoomToBooking ON RoomToBooking.BookingId = Booking.Id
+        WHERE Booking.GuestId = @guestId
+        GROUP BY Booking.Id;
+        """, new {guestId}    
+        ).ToList();
+
+        return bookingsForSingleGuests;
+    }
+
 
 
     

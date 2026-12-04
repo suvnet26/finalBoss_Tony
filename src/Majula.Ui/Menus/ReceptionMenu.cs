@@ -2,6 +2,7 @@ using HelperLib;
 using Majula.Core.Models;
 namespace Majula.Ui.Menus;
 
+
 public class ReceptionMeny
 {
     private readonly BookingMenu    _bookingMenu;
@@ -53,7 +54,20 @@ public class ReceptionMeny
                 break;
             
             case '3':
+                //Välj Gäst..
                 Console.WriteLine("Checka In Gäst");
+                Guest selectedGuest = _guestMenu.SearchAndSelectGuest();
+                if (selectedGuest.Id == null)
+                    return;
+
+                //Använd gästen id för att söka dess bokningar
+                int guestId = selectedGuest.Id;
+                int? selectedBooking = _bookingMenu.SelectBookingIdForGuest(guestId);
+                if (selectedBooking == null)
+                    return;
+
+                Console.WriteLine("snart öppet för Checkin 🔥");
+                Helper.PauseToRead();
                 break;
             
             case '4':

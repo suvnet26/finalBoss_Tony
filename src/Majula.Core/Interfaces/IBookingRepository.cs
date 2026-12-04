@@ -9,6 +9,8 @@ public interface IBookingRepository
     int AddRoomToBooking(int bookingId, 
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal PricePerNight);
+
+    List<QueryRecords.BookingsForSingleGuest> GetBookingsByGuestId(int guestId);
 }
 
 

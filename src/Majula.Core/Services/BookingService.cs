@@ -70,6 +70,11 @@ public class BookingService
             return false;
     }
 
+    public List<QueryRecords.BookingsForSingleGuest> GetBookingsByGuestId(int guestId)
+    {
+        return _bookingRepo.GetBookingsByGuestId(guestId);
+    }
+
 
   
 }

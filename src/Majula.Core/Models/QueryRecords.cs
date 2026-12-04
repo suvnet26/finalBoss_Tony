@@ -19,4 +19,7 @@ public class QueryRecords
         string RoomType,
         string Description,
         decimal ListPrice);
+
+    public record BookingsForSingleGuest(
+        int BookingId, long BokadeRum, DateTime FirstCheckIn);
 }

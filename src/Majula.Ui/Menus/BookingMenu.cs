@@ -236,4 +236,43 @@ public class BookingMenu
             }
         } 
     }
+
+    public int? SelectBookingIdForGuest(int guestId)
+    {
+       
+        List<QueryRecords.BookingsForSingleGuest> bookings = _bookingService.GetBookingsByGuestId(guestId);
+        if(bookings.Count == 0)
+        {
+            Console.WriteLine("Inga bokningar funna"!);
+            Helper.PauseToRead();
+            return null;
+        }
+        
+        DisplayFoundBookings(bookings);
+        int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
+        selectedBooking--;
+        if(selectedBooking == -1)
+            return null;
+        else
+            return bookings[selectedBooking].BookingId;  
+    }
+
+    private void DisplayFoundBookings(List<QueryRecords.BookingsForSingleGuest> bookings)
+    {
+        Console.WriteLine("\n====== GÄSTENS BOKNINGAR ======");
+        Console.WriteLine($"Antal bokningar: {bookings.Count}\n");
+
+        for (int i = 0; i < bookings.Count; i++)
+        {
+            var booking = bookings[i];
+
+            Console.WriteLine(
+                $"[{i + 1}] Bokning: {booking.BookingId} | " +
+                $"Antal rum: {booking.BokadeRum} | " +
+                $"Ankomst: {booking.FirstCheckIn:yyyy-MM-dd}");
+        }
+
+        Console.WriteLine("\n[0] Avbryt");
+        Console.WriteLine("==============================");
+    }
 }
