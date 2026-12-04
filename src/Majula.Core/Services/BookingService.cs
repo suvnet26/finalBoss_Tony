@@ -1,6 +1,8 @@
 using Majula.Core.Models;
+using Majula.Core.Enums;
 using Majula.Core.Interfaces;
 namespace Majula.Core.Services;
+
 
 public class BookingService
 {
@@ -51,5 +53,23 @@ public class BookingService
     {
         return _bookingRepo.AddRoomToBooking(bookingId,roomId,checkIn,checkOut,pricePerNight);
     }
-    
+
+    public bool IsStatusValidToChange(BookingStatus currentStatus, BookingStatus newStatus)
+    {
+        //Ny status här..
+        BookingStatus InputStatus = newStatus;
+
+        
+        if (currentStatus == BookingStatus.Reserved && InputStatus == BookingStatus.CheckedIn)
+            return true;
+        else if (currentStatus == BookingStatus.Reserved && InputStatus == BookingStatus.Cancelled)
+            return true;
+        else if (currentStatus == BookingStatus.CheckedIn && InputStatus == BookingStatus.CheckedOut)
+            return true;
+        else
+            return false;
+    }
+
+
+  
 }

@@ -8,11 +8,7 @@ namespace Majula.Infrastructure.Repositories;
 
 public class GuestRepository : IGuestRepository
 {
-	
 	private DbConnectionCentral db = new();
-	
-    //skall lösas .......
-	private readonly List<Guest> _guests = new();
 
 	public int AddGuest(Guest newG)
 	{	
