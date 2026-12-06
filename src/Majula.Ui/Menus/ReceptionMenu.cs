@@ -1,5 +1,7 @@
 using HelperLib;
 using Majula.Core.Models;
+using Majula.Core.Services;
+using Majula.Core.Enums;
 namespace Majula.Ui.Menus;
 
 
@@ -8,16 +10,19 @@ public class ReceptionMeny
     private readonly BookingMenu    _bookingMenu;
     private readonly GuestMenu      _guestMenu;
     private readonly RoomMenu       _roomMeny;
+    private readonly BookingService    _bookingService;
 
     public ReceptionMeny(
         BookingMenu incomingBookingMenu,
         GuestMenu incomingGuestMenu,
-        RoomMenu incomingRoomMenu)
+        RoomMenu incomingRoomMenu,
+        BookingService incomingBookingService)
 
     {
         _bookingMenu = incomingBookingMenu;
         _guestMenu = incomingGuestMenu;
         _roomMeny = incomingRoomMenu;
+        _bookingService = incomingBookingService;
     }
 
     public void ShowReceptionMeny()
@@ -65,8 +70,28 @@ public class ReceptionMeny
                 int? selectedBooking = _bookingMenu.SelectBookingIdForGuest(guestId);
                 if (selectedBooking == null)
                     return;
+                
+                QueryRecords.SingleRoomsInRoomToBooking? selectedRoom = 
+                _bookingMenu.SelectSingleRoomInRTB(selectedBooking.Value);
 
-                Console.WriteLine("snart öppet för Checkin 🔥");
+                int rTBId = selectedRoom.RTBId;
+                BookingStatus currentStatus = (BookingStatus)selectedRoom.StatusId;
+                BookingStatus checkIn = BookingStatus.CheckedIn;
+                bool checkedIn = _bookingService.IsStatusValidToChange(currentStatus,checkIn);
+                if (checkedIn == true)
+                {
+                    //Kontroll för att checkin på rätt dag
+                    bool checkInDate = Helper.AskForYesOrNo($"Checkin Datum Bokat: {selectedRoom.BookedCheckIn:YYYY-MM-dd}");
+                    if(checkInDate == true)
+                        {   
+                            DisplayCheckInSummary(selectedGuest,selectedRoom);
+                            int check = _bookingService.CheckInSingleRoom(rTBId,selectedRoom.BookedCheckIn,(int)checkIn);
+                            if (check == 1)
+                                Console.WriteLine("🔥");
+                        }
+                }
+                
+               
                 Helper.PauseToRead();
                 break;
             
@@ -94,5 +119,25 @@ public class ReceptionMeny
                 return;
             }
         }  
+    }
+
+    private void DisplayCheckInSummary(
+    Guest guest,
+        QueryRecords.SingleRoomsInRoomToBooking room)
+    {
+        Console.WriteLine("\n================================");
+        Console.WriteLine("         HOTEL MAJULA");
+        Console.WriteLine("       BEKRÄFTA INCHECKNING");
+        Console.WriteLine("================================");
+        Console.WriteLine($"Gäst:     {guest.FName} {guest.LName}");
+        Console.WriteLine($"Rum:      {room.RoomNumber}");
+        Console.WriteLine($"Rumstyp:  {room.Description}");
+        Console.WriteLine($"Ankomst:  {room.BookedCheckIn:yyyy-MM-dd}");
+        Console.WriteLine($"Avresa:   {room.BookedCheckout:yyyy-MM-dd}");
+        Console.WriteLine($"Pris:     {room.PricePerNight:F2} kr/natt");
+        Console.WriteLine("--------------------------------");
+        Console.WriteLine($"Nuvarande status: {room.Status}");
+        Console.WriteLine("Ny status:        CheckedIn");
+        Console.WriteLine("================================");
     }
 }

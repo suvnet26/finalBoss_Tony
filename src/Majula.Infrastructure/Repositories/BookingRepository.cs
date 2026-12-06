@@ -98,6 +98,21 @@ public class BookingRepository : IBookingRepository
         return allRoomsInSinleBooking;
     }
 
+    public int CheckInSingleRoom(int rTBId, DateTime actualCheckin, int statusId)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        int checkinRows = connection.Execute
+        ("""
+        UPDATE RoomToBooking
+        SET RoomToBooking.ActualCheckIn = @actualCheckin , RoomToBooking.StatusId = @statusId
+        WHERE  RoomToBooking.Id = @rTBId;
+        """, new {rTBId, actualCheckin, statusId}
+        );
+
+        return checkinRows;
+    }
+
 
 
 

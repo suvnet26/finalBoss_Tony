@@ -18,6 +18,6 @@ IBookingRepository bookingRepository = new BookingRepository();
 BookingService bookingService = new(bookingRepository);
 BookingMenu bookingMenu = new(bookingService,guestService,roomService);
 
-ReceptionMeny receptionMeny = new(bookingMenu,guestMenu,roomMenu);
+ReceptionMeny receptionMeny = new(bookingMenu,guestMenu,roomMenu,bookingService);
 
 receptionMeny.ShowReceptionMeny();

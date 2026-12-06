@@ -80,6 +80,10 @@ public class BookingService
         return _bookingRepo.GetAllRoomsInSingleBooking(bookingId);
     }
 
+    public int CheckInSingleRoom(int rTBId, DateTime actualCheckin, int statusId)
+    {
+        return _bookingRepo.CheckInSingleRoom(rTBId,actualCheckin,statusId);
+    }
 
   
 }
