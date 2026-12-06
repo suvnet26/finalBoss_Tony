@@ -75,6 +75,11 @@ public class BookingService
         return _bookingRepo.GetBookingsByGuestId(guestId);
     }
 
+    public List<QueryRecords.SingleRoomsInRoomToBooking> GetAllRoomsInSingleBooking(int bookingId)
+    {
+        return _bookingRepo.GetAllRoomsInSingleBooking(bookingId);
+    }
+
 
   
 }

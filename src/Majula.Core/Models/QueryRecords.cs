@@ -22,4 +22,11 @@ public class QueryRecords
 
     public record BookingsForSingleGuest(
         int BookingId, long BokadeRum, DateTime FirstCheckIn);
+
+    public record SingleRoomsInRoomToBooking(
+        int RoomNumber, string Description, string Status,
+        DateTime BookedCheckIn, DateTime BookedCheckout,
+        decimal PricePerNight,
+        int RTBId, int StatusId
+    );
 }

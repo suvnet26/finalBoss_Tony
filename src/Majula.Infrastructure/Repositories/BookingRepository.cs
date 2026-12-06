@@ -76,6 +76,30 @@ public class BookingRepository : IBookingRepository
         return bookingsForSingleGuests;
     }
 
+    public List<QueryRecords.SingleRoomsInRoomToBooking> GetAllRoomsInSingleBooking(int bookingId)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        List<QueryRecords.SingleRoomsInRoomToBooking> allRoomsInSinleBooking = connection.Query<QueryRecords.SingleRoomsInRoomToBooking>
+        (
+        """
+        SELECT Room.Number AS RoomNumber,RoomType.Description,Status.Name AS Status,
+        RoomToBooking.BookedCheckIn, RoomToBooking.BookedCheckout, 
+        RoomToBooking.Price AS PricePerNight,
+        RoomToBooking.Id AS RTBId, RoomToBooking.StatusId
+        FROM RoomToBooking
+        JOIN Status ON Status.Id = RoomToBooking.StatusId
+        JOIN Room ON Room.Id = RoomToBooking.RoomId
+        JOIN RoomType ON RoomType.Id = Room.RoomTypeId
+        WHERE RoomToBooking.BookingId = 11;
+        """, new {bookingId}
+        ).ToList();
+
+        return allRoomsInSinleBooking;
+    }
+
+
+
 
 
     

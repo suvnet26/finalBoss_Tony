@@ -11,6 +11,8 @@ public interface IBookingRepository
     decimal PricePerNight);
 
     List<QueryRecords.BookingsForSingleGuest> GetBookingsByGuestId(int guestId);
+
+    List<QueryRecords.SingleRoomsInRoomToBooking> GetAllRoomsInSingleBooking(int bookingId);
 }
 
 
