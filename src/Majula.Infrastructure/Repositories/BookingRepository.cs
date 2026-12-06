@@ -76,11 +76,11 @@ public class BookingRepository : IBookingRepository
         return bookingsForSingleGuests;
     }
 
-    public List<QueryRecords.BookedRoom> GetAllRoomsInSingleBooking(int bookingId)
+    public List<QueryRecords.BookedRoom> GetBookedRooms(int bookingId)
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QueryRecords.BookedRoom> allRoomsInSinleBooking = connection.Query<QueryRecords.BookedRoom>
+        List<QueryRecords.BookedRoom> allRoomsInSingleBooking = connection.Query<QueryRecords.BookedRoom>
         (
         """
         SELECT Room.Number AS RoomNumber,RoomType.Description,Status.Name AS Status,
@@ -91,11 +91,11 @@ public class BookingRepository : IBookingRepository
         JOIN Status ON Status.Id = RoomToBooking.StatusId
         JOIN Room ON Room.Id = RoomToBooking.RoomId
         JOIN RoomType ON RoomType.Id = Room.RoomTypeId
-        WHERE RoomToBooking.BookingId = 11;
+        WHERE RoomToBooking.BookingId = @bookingId;
         """, new {bookingId}
         ).ToList();
 
-        return allRoomsInSinleBooking;
+        return allRoomsInSingleBooking;
     }
 
     public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId)

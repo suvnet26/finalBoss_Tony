@@ -12,7 +12,7 @@ public interface IBookingRepository
 
     List<QueryRecords.GuestBooking> GetGuestBookings(int guestId);
 
-    List<QueryRecords.BookedRoom> GetAllRoomsInSingleBooking(int bookingId);
+    List<QueryRecords.BookedRoom> GetBookedRooms(int bookingId);
 
     public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId);
 }
