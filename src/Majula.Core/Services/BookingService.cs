@@ -54,7 +54,7 @@ public class BookingService
         return _bookingRepo.AddRoomToBooking(bookingId,roomId,checkIn,checkOut,pricePerNight);
     }
 
-    public bool IsStatusValidToChange(BookingStatus currentStatus, BookingStatus newStatus)
+    public bool CanChangeStatus(BookingStatus currentStatus, BookingStatus newStatus)
     {
         //Ny status här..
         BookingStatus InputStatus = newStatus;
@@ -70,19 +70,19 @@ public class BookingService
             return false;
     }
 
-    public List<QueryRecords.BookingsForSingleGuest> GetBookingsByGuestId(int guestId)
+    public List<QueryRecords.GuestBooking> GetGuestBookings(int guestId)
     {
-        return _bookingRepo.GetBookingsByGuestId(guestId);
+        return _bookingRepo.GetGuestBookings(guestId);
     }
 
-    public List<QueryRecords.SingleRoomsInRoomToBooking> GetAllRoomsInSingleBooking(int bookingId)
+    public List<QueryRecords.BookedRoom> GetAllRoomsInSingleBooking(int bookingId)
     {
         return _bookingRepo.GetAllRoomsInSingleBooking(bookingId);
     }
 
-    public int CheckInSingleRoom(int rTBId, DateTime actualCheckin, int statusId)
+    public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId)
     {
-        return _bookingRepo.CheckInSingleRoom(rTBId,actualCheckin,statusId);
+        return _bookingRepo.CheckInRoom(rTBId,actualCheckin,statusId);
     }
 
   

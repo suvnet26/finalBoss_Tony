@@ -20,10 +20,10 @@ public class QueryRecords
         string Description,
         decimal ListPrice);
 
-    public record BookingsForSingleGuest(
+    public record 	GuestBooking(
         int BookingId, long BokadeRum, DateTime FirstCheckIn);
 
-    public record SingleRoomsInRoomToBooking(
+    public record BookedRoom(
         int RoomNumber, string Description, string Status,
         DateTime BookedCheckIn, DateTime BookedCheckout,
         decimal PricePerNight,

@@ -67,17 +67,17 @@ public class ReceptionMeny
 
                 //Använd gästen id för att söka dess bokningar
                 int guestId = selectedGuest.Id;
-                int? selectedBooking = _bookingMenu.SelectBookingIdForGuest(guestId);
+                int? selectedBooking = _bookingMenu.SelectBooking(guestId);
                 if (selectedBooking == null)
                     return;
                 
-                QueryRecords.SingleRoomsInRoomToBooking? selectedRoom = 
-                _bookingMenu.SelectSingleRoomInRTB(selectedBooking.Value);
+                QueryRecords.BookedRoom? selectedRoom = 
+                _bookingMenu.SelectBookedRoom(selectedBooking.Value);
 
                 int rTBId = selectedRoom.RTBId;
                 BookingStatus currentStatus = (BookingStatus)selectedRoom.StatusId;
                 BookingStatus checkIn = BookingStatus.CheckedIn;
-                bool checkedIn = _bookingService.IsStatusValidToChange(currentStatus,checkIn);
+                bool checkedIn = _bookingService.CanChangeStatus(currentStatus,checkIn);
                 if (checkedIn == true)
                 {
                     //Kontroll för att checkin på rätt dag
@@ -85,7 +85,7 @@ public class ReceptionMeny
                     if(checkInDate == true)
                         {   
                             DisplayCheckInSummary(selectedGuest,selectedRoom);
-                            int check = _bookingService.CheckInSingleRoom(rTBId,selectedRoom.BookedCheckIn,(int)checkIn);
+                            int check = _bookingService.CheckInRoom(rTBId,selectedRoom.BookedCheckIn,(int)checkIn);
                             if (check == 1)
                                 Console.WriteLine("🔥");
                         }
@@ -123,7 +123,7 @@ public class ReceptionMeny
 
     private void DisplayCheckInSummary(
     Guest guest,
-        QueryRecords.SingleRoomsInRoomToBooking room)
+        QueryRecords.BookedRoom room)
     {
         Console.WriteLine("\n================================");
         Console.WriteLine("         HOTEL MAJULA");

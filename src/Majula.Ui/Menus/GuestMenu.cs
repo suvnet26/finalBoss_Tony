@@ -53,7 +53,6 @@ public class GuestMenu
                 else
                 {       
                     DisplayGuest(selectedGuest);
-                    //bool correctGuest = Helper.AskForYesOrNo("Är detta rätt Gäst");
                     Helper.PauseToRead();
                     break;
                 }
@@ -69,7 +68,7 @@ public class GuestMenu
         while (true)
         {
             string search = Helper.AskForNonEmptyString("Ange Förnamn eller Efternamn på Gästen");
-            List<Guest> foundGuests = _guestService.SearchGuestByLastOrFirstName(search);
+            List<Guest> foundGuests = _guestService.SearchGuests(search);
             int foundGuestCount = foundGuests.Count;
             if(foundGuestCount == 0)
             {
@@ -167,6 +166,7 @@ public class GuestMenu
     }
 
     private void DisplayFoundGuests(List<Guest> foundGuests)
+
     {
         Console.WriteLine("\n====== SÖKRESULTAT ======");
         Console.WriteLine($"Antal gäster: {foundGuests.Count}\n");
@@ -182,4 +182,5 @@ public class GuestMenu
         Console.WriteLine("\n[0] Avbryt");
         Console.WriteLine("========================");
     }
+
 }

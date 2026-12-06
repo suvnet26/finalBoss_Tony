@@ -178,7 +178,6 @@ public class BookingMenu
     }
 
     private decimal SelectRoomPrice(QueryRecords.FreeRooms selectedRoom)
-
     {
         decimal roomPrice = selectedRoom.ListPrice;
         bool acceptPrice = Helper.AskForYesOrNo($"Accepetera Pris: {selectedRoom.ListPrice}");
@@ -237,10 +236,10 @@ public class BookingMenu
         } 
     }
 
-    public int? SelectBookingIdForGuest(int guestId)
+    public int? SelectBooking(int guestId)
     {
        
-        List<QueryRecords.BookingsForSingleGuest> bookings = _bookingService.GetBookingsByGuestId(guestId);
+        List<QueryRecords.GuestBooking> bookings = _bookingService.GetGuestBookings(guestId);
         if(bookings.Count == 0)
         {
             Console.WriteLine("Inga bokningar funna"!);
@@ -257,7 +256,21 @@ public class BookingMenu
             return bookings[selectedBooking].BookingId;  
     }
 
-    private void DisplayFoundBookings(List<QueryRecords.BookingsForSingleGuest> bookings)
+    public QueryRecords.BookedRoom? SelectBookedRoom(int bookingId)
+    {
+        List<QueryRecords.BookedRoom> rooms = _bookingService.GetAllRoomsInSingleBooking(bookingId);
+
+        DisplayBookedRooms(rooms);
+        int selectedRoom = Helper.AskForIntInRange("Välj Rum För Incheckning:",0,rooms.Count);
+        selectedRoom--;
+        if(selectedRoom == -1)
+            return null;
+        else
+            return rooms[selectedRoom];
+    }
+
+    private void DisplayFoundBookings(List<QueryRecords.GuestBooking> bookings)
+
     {
         Console.WriteLine("\n====== GÄSTENS BOKNINGAR ======");
         Console.WriteLine($"Antal bokningar: {bookings.Count}\n");
@@ -274,5 +287,28 @@ public class BookingMenu
 
         Console.WriteLine("\n[0] Avbryt");
         Console.WriteLine("==============================");
+    }
+
+    private void DisplayBookedRooms(
+    List<QueryRecords.BookedRoom> rooms)
+    {
+        Console.WriteLine("\n====== BOKADE RUM ======");
+        Console.WriteLine($"Antal rum: {rooms.Count}\n");
+
+        for (int i = 0; i < rooms.Count; i++)
+        {
+            var room = rooms[i];
+
+            Console.WriteLine($"[{i + 1}] Rum {room.RoomNumber}");
+            Console.WriteLine($"    {room.Description}");
+            Console.WriteLine($"    Status: {room.Status}");
+            Console.WriteLine($"    Ankomst: {room.BookedCheckIn:yyyy-MM-dd}");
+            Console.WriteLine($"    Avresa:  {room.BookedCheckout:yyyy-MM-dd}");
+            Console.WriteLine($"    Pris:    {room.PricePerNight:F2} kr/natt");
+            Console.WriteLine();
+        }
+
+        Console.WriteLine("[0] Avbryt");
+        Console.WriteLine("========================");
     }
 }

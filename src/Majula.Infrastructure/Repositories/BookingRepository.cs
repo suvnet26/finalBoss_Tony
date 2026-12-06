@@ -59,11 +59,11 @@ public class BookingRepository : IBookingRepository
         return roomAdded;
     }
 
-    public List<QueryRecords.BookingsForSingleGuest> GetBookingsByGuestId(int guestId)
+    public List<QueryRecords.GuestBooking> GetGuestBookings(int guestId)
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QueryRecords.BookingsForSingleGuest> bookingsForSingleGuests = connection.Query<QueryRecords.BookingsForSingleGuest>(
+        List<QueryRecords.GuestBooking> bookingsForSingleGuests = connection.Query<QueryRecords.GuestBooking>(
         """
         SELECT Booking.Id AS BookingId, COUNT(RoomToBooking.Id) AS BokadeRum, MIN(RoomToBooking.BookedCheckIn) AS FirstCheckIn 
         FROM Booking
@@ -76,11 +76,11 @@ public class BookingRepository : IBookingRepository
         return bookingsForSingleGuests;
     }
 
-    public List<QueryRecords.SingleRoomsInRoomToBooking> GetAllRoomsInSingleBooking(int bookingId)
+    public List<QueryRecords.BookedRoom> GetAllRoomsInSingleBooking(int bookingId)
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QueryRecords.SingleRoomsInRoomToBooking> allRoomsInSinleBooking = connection.Query<QueryRecords.SingleRoomsInRoomToBooking>
+        List<QueryRecords.BookedRoom> allRoomsInSinleBooking = connection.Query<QueryRecords.BookedRoom>
         (
         """
         SELECT Room.Number AS RoomNumber,RoomType.Description,Status.Name AS Status,
@@ -98,7 +98,7 @@ public class BookingRepository : IBookingRepository
         return allRoomsInSinleBooking;
     }
 
-    public int CheckInSingleRoom(int rTBId, DateTime actualCheckin, int statusId)
+    public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId)
     {
         using IDbConnection connection = db.CreateConnection();
 

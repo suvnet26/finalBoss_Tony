@@ -10,11 +10,11 @@ public interface IBookingRepository
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal PricePerNight);
 
-    List<QueryRecords.BookingsForSingleGuest> GetBookingsByGuestId(int guestId);
+    List<QueryRecords.GuestBooking> GetGuestBookings(int guestId);
 
-    List<QueryRecords.SingleRoomsInRoomToBooking> GetAllRoomsInSingleBooking(int bookingId);
+    List<QueryRecords.BookedRoom> GetAllRoomsInSingleBooking(int bookingId);
 
-    public int CheckInSingleRoom(int rTBId, DateTime actualCheckin, int statusId);
+    public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId);
 }
 
 

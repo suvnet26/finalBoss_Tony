@@ -67,7 +67,7 @@ public class GuestRepository : IGuestRepository
 			return false;
 	}
 
-	public List<Guest> SearchGuestByLastOrFirstName(string search)
+	public List<Guest> SearchGuests(string search)
 	{
 		using IDbConnection connection = db.CreateConnection();
 
