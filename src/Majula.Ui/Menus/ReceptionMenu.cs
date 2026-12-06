@@ -59,39 +59,7 @@ public class ReceptionMeny
                 break;
             
             case '3':
-                //Välj Gäst..
-                Console.WriteLine("Checka In Gäst");
-                Guest selectedGuest = _guestMenu.SearchAndSelectGuest();
-                if (selectedGuest.Id == null)
-                    return;
-
-                //Använd gästen id för att söka dess bokningar
-                int guestId = selectedGuest.Id;
-                int? selectedBooking = _bookingMenu.SelectBooking(guestId);
-                if (selectedBooking == null)
-                    return;
-                
-                QueryRecords.BookedRoom? selectedRoom = 
-                _bookingMenu.SelectBookedRoom(selectedBooking.Value);
-
-                int rTBId = selectedRoom.RTBId;
-                BookingStatus currentStatus = (BookingStatus)selectedRoom.StatusId;
-                BookingStatus checkIn = BookingStatus.CheckedIn;
-                bool checkedIn = _bookingService.CanChangeStatus(currentStatus,checkIn);
-                if (checkedIn == true)
-                {
-                    //Kontroll för att checkin på rätt dag
-                    bool checkInDate = Helper.AskForYesOrNo($"Checkin Datum Bokat: {selectedRoom.BookedCheckIn:YYYY-MM-dd}");
-                    if(checkInDate == true)
-                        {   
-                            DisplayCheckInSummary(selectedGuest,selectedRoom);
-                            int check = _bookingService.CheckInRoom(rTBId,selectedRoom.BookedCheckIn,(int)checkIn);
-                            if (check == 1)
-                                Console.WriteLine("🔥");
-                        }
-                }
-                
-               
+                CheckInFlow();
                 Helper.PauseToRead();
                 break;
             
@@ -121,23 +89,30 @@ public class ReceptionMeny
         }  
     }
 
-    private void DisplayCheckInSummary(
-    Guest guest,
-        QueryRecords.BookedRoom room)
+    private void CheckInFlow()
     {
-        Console.WriteLine("\n================================");
-        Console.WriteLine("         HOTEL MAJULA");
-        Console.WriteLine("       BEKRÄFTA INCHECKNING");
-        Console.WriteLine("================================");
-        Console.WriteLine($"Gäst:     {guest.FName} {guest.LName}");
-        Console.WriteLine($"Rum:      {room.RoomNumber}");
-        Console.WriteLine($"Rumstyp:  {room.Description}");
-        Console.WriteLine($"Ankomst:  {room.BookedCheckIn:yyyy-MM-dd}");
-        Console.WriteLine($"Avresa:   {room.BookedCheckout:yyyy-MM-dd}");
-        Console.WriteLine($"Pris:     {room.PricePerNight:F2} kr/natt");
-        Console.WriteLine("--------------------------------");
-        Console.WriteLine($"Nuvarande status: {room.Status}");
-        Console.WriteLine("Ny status:        CheckedIn");
-        Console.WriteLine("================================");
+        //Välj Gäst..
+        Console.WriteLine("Checka In Gäst");
+        Guest? selectedGuest = _guestMenu.SelectGuest();
+        if (selectedGuest == null)
+            return;
+
+        //Använd gästen id för att söka dess bokningar
+        int guestId = selectedGuest.Id;
+        int? selectedBooking = _bookingMenu.SelectBooking(guestId);
+        if (selectedBooking == null)
+            return;
+        
+        //Välj rum för att checka in här visas en meny med alla rum 
+        //som tillhör bokningen
+        QueryRecords.BookedRoom? selectedRoom = 
+        _bookingMenu.SelectBookedRoom(selectedBooking.Value);
+        if(selectedRoom ==null)
+            return;
+
+        bool checkIn = _bookingMenu.CheckInRoom(selectedGuest,selectedRoom);
+        if (checkIn == true)
+            Console.WriteLine($"Välkommen {selectedGuest.FName}");
+        
     }
 }
