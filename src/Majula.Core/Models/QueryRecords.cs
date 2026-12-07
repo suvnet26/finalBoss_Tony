@@ -20,7 +20,7 @@ public class QueryRecords
         string Description,
         decimal ListPrice);
 
-    public record 	GuestBooking(
+    public record GuestBooking(
         int BookingId, long BokadeRum, DateTime FirstCheckIn);
 
     public record BookedRoom(
@@ -29,4 +29,15 @@ public class QueryRecords
         decimal PricePerNight,
         int RTBId, int StatusId
     );
+
+    public record CheckedInRoom(
+        int RTBId, 
+        int BookingId, 
+        int RoomId,
+        string FName, string LName,
+        int RoomNumber,
+        DateTime BookedCheckIn, DateTime BookedCheckout,
+        DateTime ActualCheckIn,
+        decimal PricePerNight,
+        int StatusId);
 }

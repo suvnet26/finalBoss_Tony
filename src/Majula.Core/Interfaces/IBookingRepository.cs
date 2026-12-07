@@ -15,6 +15,8 @@ public interface IBookingRepository
     List<QueryRecords.BookedRoom> GetBookedRooms(int bookingId);
 
     public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId);
+
+    List<QueryRecords.CheckedInRoom> GetCheckedInRooms();
 }
 
 

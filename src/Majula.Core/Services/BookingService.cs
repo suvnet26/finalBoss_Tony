@@ -85,5 +85,10 @@ public class BookingService
         return _bookingRepo.CheckInRoom(rTBId,actualCheckin,statusId);
     }
 
+    public List<QueryRecords.CheckedInRoom> GetCheckedInRooms()
+    {
+        return _bookingRepo.GetCheckedInRooms();
+    }
+
   
 }

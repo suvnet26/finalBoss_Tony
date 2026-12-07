@@ -114,7 +114,34 @@ public class BookingRepository : IBookingRepository
     }
 
 
+    public List<QueryRecords.CheckedInRoom> GetCheckedInRooms()
+    {
+        using IDbConnection connection = db.CreateConnection();
 
+        List<QueryRecords.CheckedInRoom> allCheckedInRooms = connection.Query<QueryRecords.CheckedInRoom>
+        (
+            """
+            SELECT RoomToBooking.Id AS RTBId, 
+            RoomToBooking.BookingId, 
+            RoomToBooking.RoomId, 
+            Guest.FName, Guest.LName, 
+            Room.Number AS RoomNumber, 
+            RoomToBooking.BookedCheckIn, 
+            RoomToBooking.BookedCheckout, 
+            RoomToBooking.ActualCheckIn, 
+            RoomToBooking.Price AS PricePerNight,
+            RoomToBooking.StatusId
+            FROM RoomToBooking
+            JOIN Booking On Booking.Id = RoomToBooking.BookingId
+            JOIN Guest ON Guest.Id = Booking.GuestId
+            JOIN Room ON Room.Id = RoomToBooking.RoomId
+            WHERE StatusId = 2
+            ORDER BY BookedCheckout ASC;
+            """
+        ).ToList();
+
+        return allCheckedInRooms;
+    }
 
 
     
