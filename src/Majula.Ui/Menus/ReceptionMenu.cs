@@ -64,46 +64,8 @@ public class ReceptionMeny
                 break;
             
             case '4':
-                QueryRecords.CheckedInRoom? room = SelectRoomForCheckOut();
-                if ( room == null)
-                    break;
-                    else
-                    {
-                        bool validCheck = _bookingService.CanChangeStatus((BookingStatus)room.StatusId, BookingStatus.CheckedOut);
-                        if (validCheck == true)
-                        {
-                            bool checkedOut = _bookingService.CheckoutRoom(room);
-                            if (checkedOut == true)
-                            {
-                                int nights = _bookingService.NumberOfNights(room.BookedCheckIn, room.BookedCheckout);
-                                decimal totalCost = _bookingService.CalculateTotalCost(nights,room.PricePerNight);
-                                DisplayReceipt(room,nights,totalCost);
-                                bool reviewBool = Helper.AskForYesOrNo("Vill du lämna en Recension för din vistelse");
-                                if (reviewBool == false)
-                                    Helper.PauseToRead();
-                                else
-                                {
-                                    while (true)
-                                    {
-                                        string reviewStr = Helper.AskForNonEmptyString("Vad vill du säga om dit besök hos oss?");
-                                        int reviewRating = Helper.AskForIntInRange("Betyg 1-5",1,5);
-                                        Console.WriteLine($"Du har skrivit: {reviewStr}\nDitt satta Betyg: {reviewRating}");
-                                        bool correcReview = Helper.AskForYesOrNo("Är du nöj med ditt svar?");
-                                        if ( correcReview == true)
-                                        {
-                                            bool reviewMade = _bookingService.LeaveReview(room, reviewStr, reviewRating);
-                                            if(reviewMade == true)
-                                            Console.WriteLine("Tack !");
-                                            Helper.PauseToRead();
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                
-                
+                CheckOutFlow();
+                Helper.PauseToRead();
                 break;
             
             case '5':
@@ -153,7 +115,31 @@ public class ReceptionMeny
         bool checkIn = _bookingMenu.CheckInRoom(selectedGuest,selectedRoom);
         if (checkIn == true)
             Console.WriteLine($"Välkommen {selectedGuest.FName}\n");
-        
+    }
+
+    private void CheckOutFlow()
+    {
+        QueryRecords.CheckedInRoom? room = SelectRoomForCheckOut();
+        if ( room == null)
+            return;
+        else
+        {
+            bool validCheck = _bookingService.CanChangeStatus((BookingStatus)room.StatusId, BookingStatus.CheckedOut);
+            if (validCheck == true)
+            {
+                bool checkedOut = _bookingService.CheckoutRoom(room);
+                if (checkedOut == true)
+                {
+                    bool reviewBool = _bookingMenu.PresentReceipt(room);
+                    if (reviewBool == true)
+                        _bookingMenu.MakeReview(room);
+                }
+                else
+                    Console.WriteLine("Rummet kunde ej checkas ut, kontakta IT-Supporten 🚧");
+            }
+            else 
+                Console.WriteLine($"Det gick ej att checka ut {(BookingStatus)room.StatusId}");
+        }
     }
 
     private QueryRecords.CheckedInRoom? SelectRoomForCheckOut()
@@ -181,26 +167,5 @@ public class ReceptionMeny
         }
     }
 
-    private void DisplayReceipt(QueryRecords.CheckedInRoom room, int nights, decimal totalPrice)
-    {
-        Console.Clear();
-        Console.WriteLine("\n========================================");
-        Console.WriteLine("              HOTEL MAJULA");
-        Console.WriteLine("                 KVITTO");
-        Console.WriteLine("========================================");
-        Console.WriteLine($"Bokningsnummer:  {room.BookingId}");
-        Console.WriteLine($"Gäst:            {room.FName} {room.LName}");
-        Console.WriteLine($"Rum:             {room.RoomNumber}");
-        Console.WriteLine("----------------------------------------");
-        Console.WriteLine($"Incheckning:     {room.ActualCheckIn:yyyy-MM-dd}");
-        Console.WriteLine($"Utcheckning:     {room.BookedCheckout:yyyy-MM-dd}");
-        Console.WriteLine($"Antal nätter:    {nights}");
-        Console.WriteLine($"Pris per natt:   {room.PricePerNight:F2} kr");
-        Console.WriteLine("----------------------------------------");
-        Console.WriteLine($"TOTALT:          {totalPrice:F2} kr");
-        Console.WriteLine("========================================");
-        Console.WriteLine("       Tack för ditt besök hos oss!");
-        Console.WriteLine("          Varmt välkommen åter!");
-        Console.WriteLine("========================================");
-    }
+
 }
