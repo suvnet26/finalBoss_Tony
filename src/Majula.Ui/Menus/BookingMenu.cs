@@ -69,7 +69,7 @@ public class BookingMenu
                 while (true)
                 {
                     List <Guest> allGuests = _guestService.GetAllGuests();
-                    GuestMenu.DisplayCustomers(allGuests);
+                    GuestDisplay.DisplayCustomers(allGuests);
                     guestId = Helper.AskForInt("Välj Gäst Id:"); 
                     bool checkGuestId = _guestService.GuestExist(guestId);
                     if(checkGuestId == true)
@@ -88,7 +88,7 @@ public class BookingMenu
             }
 
             Guest guest = _guestService.GetSingleGuest(guestId);
-            GuestMenu.DisplayGuest(guest);
+            GuestDisplay.DisplayGuest(guest);
             bool correct = Helper.AskForYesOrNo("Korrekt Gäst?");
             if (correct == true)
                     return guestId;  
@@ -121,7 +121,7 @@ public class BookingMenu
         while (true)
         {
             List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
-            RoomMenu.DisplayFreeRooms(freeRooms);
+            RoomDisplay.DisplayFreeRooms(freeRooms);
             int roomId = Helper.AskForInt("Val av RumsId");
             QR.FreeRooms? selectedRoom = freeRooms.FirstOrDefault(room => room.RoomId == roomId);
             if( selectedRoom != null)

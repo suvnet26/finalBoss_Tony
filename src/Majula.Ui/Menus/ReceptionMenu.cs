@@ -3,6 +3,7 @@ using Majula.Core.Models;
 using Majula.Core.Services;
 using Majula.Core.Enums;
 using QR = Majula.Core.Models.QueryRecords;
+using Majula.Ui.Presentation;
 namespace Majula.Ui.Menus;
 
 
@@ -71,7 +72,7 @@ public class ReceptionMeny
             
             case '5':
                 List<QR.FreeRooms> freeRooms = _roomMeny.ShowFreeRooms();
-                RoomMenu.DisplayFreeRooms(freeRooms);
+                RoomDisplay.DisplayFreeRooms(freeRooms);
                 Helper.PauseToRead();
                 break;
 
@@ -108,7 +109,7 @@ public class ReceptionMeny
         
         //Välj rum för att checka in här visas en meny med alla rum 
         //som tillhör bokningen
-        QueryRecords.BookedRoom? selectedRoom = 
+        QR.BookedRoom? selectedRoom = 
         _bookingMenu.SelectBookedRoom(selectedBooking.Value);
         if(selectedRoom ==null)
             return;
@@ -148,13 +149,13 @@ public class ReceptionMeny
         while (true)
         {
             List<QR.CheckedInRoom> rooms = _bookingService.GetCheckedInRooms();
-            _bookingMenu.DisplayCheckedInRooms(rooms);
+            BookingDisplay.DisplayCheckedInRooms(rooms);
             int selectedRoom = Helper.AskForIntInRange("Välj rum att Checka Ut[]",0,rooms.Count);
             if (selectedRoom == 0)
                 return null;
             else
             {
-                _bookingMenu.DisplayCheckOutSummary(rooms[selectedRoom-1]);
+                BookingDisplay.DisplayCheckOutSummary(rooms[selectedRoom-1]);
                 bool correctRoom = Helper.AskForYesOrNo("Korrekt rum ?");
                 if( correctRoom == true)
                 {

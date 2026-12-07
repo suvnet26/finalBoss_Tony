@@ -40,18 +40,18 @@ public class RoomMenu
         {
         case '1':
             List <QR.AllRooms> allRooms = _roomService.GetAllRooms();
-            DisplayAllRooms(allRooms);
+            RoomDisplay.DisplayAllRooms(allRooms);
             break;
 
         case '2':
             List<QR.FreeRooms> freeRooms = ShowFreeRooms();
-            DisplayFreeRooms(freeRooms);
+            RoomDisplay.DisplayFreeRooms(freeRooms);
             break;
         case '3':
             DateTime checkIn = Helper.AskForDate("Datum Från");
             DateTime checkOut = Helper.AskForDate("Datum Till");
             List<QR.BookedRooms> bookedRoomsForPeriod = _roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
-            DisplayBookedRooms(bookedRoomsForPeriod);
+            RoomDisplay.DisplayBookedRooms(bookedRoomsForPeriod);
             break;
 
         default:
@@ -65,120 +65,8 @@ public class RoomMenu
     {
         DateTime checkIn = Helper.AskForDate("Datum Från");
         DateTime checkOut = Helper.AskForDate("Datum Till");
-        List<QueryRecords.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
+        List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
         return freeRoomsForPeriod;
     }
-
-    private void DisplayAllRooms(List<QR.AllRooms> allRooms)
-    {
-        Console.Clear();
-        Console.WriteLine("============================================================");
-        Console.WriteLine("                  HOTEL MAJULA - RUMSÖVERSIKT");
-        Console.WriteLine("============================================================");
-
-        Console.WriteLine($"{"Rum",-8} {"Typ",-15} {"Pris/natt",-15} {"Status"}");
-        Console.WriteLine("------------------------------------------------------------");
-
-        foreach (var room in allRooms)
-        {
-            Console.Write($"{room.Number,-8} {room.Name,-15} {room.Price,-12:0} kr ");
-
-            if (room.IsOperational)
-            {
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("I drift");
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Ur drift");
-            }
-
-            Console.ResetColor();
-        }
-
-        Console.WriteLine("------------------------------------------------------------");
-        Console.WriteLine($"Totalt antal rum: {allRooms.Count}");
-
-    }
-
-    internal void DisplayBookedRooms(List<QR.BookedRooms> bookedRooms)
-    {
-        Console.Clear();
-        Console.WriteLine("==============================================================================================================");
-        Console.WriteLine("                                  HOTEL MAJULA - BOKADE RUM");
-        Console.WriteLine("==============================================================================================================");
-
-        Console.WriteLine($"{"Rum",-6} {"Typ",-12} {"Bok.ID",-7} {"Gäst.ID",-8} {"Gästnamn",-22} {"Incheckning",-12} {"Utcheckning",-12} {"Pris/natt",-12} {"Status"}");
-        Console.WriteLine("--------------------------------------------------------------------------------------------------------------");
-
-        foreach (var room in bookedRooms)
-        {
-            string guestName = $"{room.FName} {room.LName}";
-
-            Console.Write($"{room.RoomNumber,-6} {room.RoomType,-12} ");
-            Console.Write($"{room.BookingId,-7} {room.GuestId,-8} ");
-            Console.Write($"{guestName,-22} ");
-            Console.Write($"{room.BookedCheckIn,-12:yyyy-MM-dd} ");
-            Console.Write($"{room.BookedCheckout,-12:yyyy-MM-dd} ");
-            Console.Write($"{room.PricePerNight,-8:0} kr  ");
-
-            switch (room.StatusName)
-            {
-                case "Reserved":
-                    Console.ForegroundColor = ConsoleColor.Yellow;
-                    break;
-
-                case "CheckedIn":
-                    Console.ForegroundColor = ConsoleColor.Green;
-                    break;
-
-                case "CheckedOut":
-                    Console.ForegroundColor = ConsoleColor.DarkGray;
-                    break;
-
-                case "Cancelled":
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
-
-            Console.WriteLine(room.StatusName);
-            Console.ResetColor();
-        }
-
-        Console.WriteLine("--------------------------------------------------------------------------------------------------------------");
-        Console.WriteLine($"Totalt antal bokade rumsposter: {bookedRooms.Count}");
-    }
-
-    internal static void DisplayFreeRooms(List<QR.FreeRooms> freeRooms)
-    {
-        Console.Clear();
-        Console.WriteLine("================================================================================");
-        Console.WriteLine("                        HOTEL MAJULA - LEDIGA RUM");
-        Console.WriteLine("================================================================================");
-
-        Console.WriteLine($"{"ID",-5} {"Rum",-8} {"Typ",-15} {"Beskrivning",-30} {"Pris/natt"}");
-        Console.WriteLine("--------------------------------------------------------------------------------");
-
-        foreach (var room in freeRooms)
-        {
-            Console.Write($"{room.RoomId,-5} ");
-            Console.Write($"{room.RoomNumber,-8} ");
-            Console.Write($"{room.RoomType,-15} ");
-            Console.Write($"{room.Description,-30} ");
-
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"{room.ListPrice:0.00} kr");
-            Console.ResetColor();
-        }
-
-        Console.WriteLine("--------------------------------------------------------------------------------");
-        Console.WriteLine($"Totalt antal lediga rumsposter: {freeRooms.Count}");
-
-        if (freeRooms.Count == 0)
-        {
-            Console.WriteLine("Inga lediga rum under vald period.");
-        }
-    }
-
+ 
 }
