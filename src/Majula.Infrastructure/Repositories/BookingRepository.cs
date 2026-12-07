@@ -65,10 +65,12 @@ public class BookingRepository : IBookingRepository
 
         List<QR.GuestBooking> bookingsForSingleGuests = connection.Query<QR.GuestBooking>(
         """
-        SELECT Booking.Id AS BookingId, COUNT(RoomToBooking.Id) AS BokadeRum, MIN(RoomToBooking.BookedCheckIn) AS FirstCheckIn 
+        SELECT  Booking.Id AS BookingId, 
+                COUNT(RoomToBooking.Id) AS BokadeRum, 
+                MIN(RoomToBooking.BookedCheckIn) AS FirstCheckIn 
         FROM Booking
         JOIN RoomToBooking ON RoomToBooking.BookingId = Booking.Id
-        WHERE Booking.GuestId = @guestId
+        WHERE Booking.GuestId = @guestId AND RoomToBooking.StatusId = 1
         GROUP BY Booking.Id;
         """, new {guestId}    
         ).ToList();
@@ -83,10 +85,14 @@ public class BookingRepository : IBookingRepository
         List<QR.BookedRoom> allRoomsInSingleBooking = connection.Query<QR.BookedRoom>
         (
         """
-        SELECT Room.Number AS RoomNumber,RoomType.Description,Status.Name AS Status,
-        RoomToBooking.BookedCheckIn, RoomToBooking.BookedCheckout, 
-        RoomToBooking.Price AS PricePerNight,
-        RoomToBooking.Id AS RTBId, RoomToBooking.StatusId
+        SELECT  Room.Number AS RoomNumber,
+                RoomType.Description,
+                Status.Name AS Status,
+                RoomToBooking.BookedCheckIn, 
+                RoomToBooking.BookedCheckout, 
+                RoomToBooking.Price AS PricePerNight,
+                RoomToBooking.Id AS RTBId, 
+                RoomToBooking.StatusId
         FROM RoomToBooking
         JOIN Status ON Status.Id = RoomToBooking.StatusId
         JOIN Room ON Room.Id = RoomToBooking.RoomId
