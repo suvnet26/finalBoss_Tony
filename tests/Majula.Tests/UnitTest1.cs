@@ -81,7 +81,7 @@ public class HotelMajulaTests
         [InlineData(BookingStatus.Cancelled,BookingStatus.Cancelled,false)]
         [InlineData(BookingStatus.CheckedOut,BookingStatus.Cancelled,false)]
 
-        public void Test_IsStatusValidToChange(
+        public void Test_CanChangeStatus(
             BookingStatus currentStatus, 
             BookingStatus newStatus,
             bool actual)
@@ -90,7 +90,7 @@ public class HotelMajulaTests
             IBookingRepository bookingRepository = new BookingRepository();
             BookingService bookingService = new(bookingRepository);
             //Act
-            bool expected = bookingService.IsStatusValidToChange(currentStatus,newStatus);
+            bool expected = bookingService.CanChangeStatus(currentStatus,newStatus);
             //Assert
             Assert.Equal(expected,actual);
         }
