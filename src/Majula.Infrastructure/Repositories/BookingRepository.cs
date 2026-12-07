@@ -164,6 +164,25 @@ public class BookingRepository : IBookingRepository
         else
             return false;
     }
-    
+
+    public bool LeaveReview(QueryRecords.CheckedInRoom room, string reviewStr, int rating)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        int bookingId = room.BookingId;
+        DateTime reviewDate = room.BookedCheckout;
+        int reviewMade = connection.Execute
+        (
+            """
+            INSERT INTO Review (BookingId,Comment,Rating,ReviewDate)
+            VALUES (@bookingId, @reviewStr, @rating , @reviewDate)
+            """, new {bookingId,reviewStr,rating,reviewDate}
+        );
+
+        if (reviewMade == 1)
+            return true;
+        else
+            return false;
+    }    
 
 }

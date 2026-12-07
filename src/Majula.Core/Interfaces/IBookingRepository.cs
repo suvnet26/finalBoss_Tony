@@ -19,6 +19,8 @@ public interface IBookingRepository
     List<QueryRecords.CheckedInRoom> GetCheckedInRooms();
 
     public bool CheckoutRoom(QueryRecords.CheckedInRoom room);
+
+    public bool LeaveReview(QueryRecords.CheckedInRoom room, string reviewStr, int rating);
 }
 
 

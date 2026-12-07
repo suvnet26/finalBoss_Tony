@@ -237,10 +237,10 @@ public class BookingMenu
         } 
     }
 
-    public int? SelectBooking(int guestId)
+    public int? SelectBooking(Guest guest)
     {
        
-        List<QueryRecords.GuestBooking> bookings = _bookingService.GetGuestBookings(guestId);
+        List<QueryRecords.GuestBooking> bookings = _bookingService.GetGuestBookings(guest.Id);
         if(bookings.Count == 0)
         {
             Console.WriteLine("Inga bokningar funna"!);
@@ -248,7 +248,7 @@ public class BookingMenu
             return null;
         }
         
-        DisplayFoundBookings(bookings);
+        DisplayFoundBookings(bookings,guest);
         int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
         selectedBooking--;
         if(selectedBooking == -1)
@@ -295,10 +295,12 @@ public class BookingMenu
             return rooms[selectedRoom];
     }
 
-    private void DisplayFoundBookings(List<QueryRecords.GuestBooking> bookings)
+    private void DisplayFoundBookings(List<QueryRecords.GuestBooking> bookings,Guest guest)
 
     {
+        Console.Clear();
         Console.WriteLine("\n====== GÄSTENS BOKNINGAR ======");
+        Console.WriteLine($"Gäst: {guest.FName} {guest.LName}");
         Console.WriteLine($"Antal bokningar: {bookings.Count}\n");
 
         for (int i = 0; i < bookings.Count; i++)
@@ -387,6 +389,7 @@ public class BookingMenu
 
     internal void DisplayCheckOutSummary(QueryRecords.CheckedInRoom room)
     {
+        Console.Clear();
         Console.WriteLine("\n================================");
         Console.WriteLine("         HOTEL MAJULA");
         Console.WriteLine("       BEKRÄFTA UTCHECKNING");

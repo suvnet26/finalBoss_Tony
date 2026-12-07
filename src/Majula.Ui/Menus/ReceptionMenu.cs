@@ -78,7 +78,27 @@ public class ReceptionMeny
                                 int nights = _bookingService.NumberOfNights(room.BookedCheckIn, room.BookedCheckout);
                                 decimal totalCost = _bookingService.CalculateTotalCost(nights,room.PricePerNight);
                                 DisplayReceipt(room,nights,totalCost);
-                                Helper.PauseToRead();
+                                bool reviewBool = Helper.AskForYesOrNo("Vill du lämna en Recension för din vistelse");
+                                if (reviewBool == false)
+                                    Helper.PauseToRead();
+                                else
+                                {
+                                    while (true)
+                                    {
+                                        string reviewStr = Helper.AskForNonEmptyString("Vad vill du säga om dit besök hos oss?");
+                                        int reviewRating = Helper.AskForIntInRange("Betyg 1-5",1,5);
+                                        Console.WriteLine($"Du har skrivit: {reviewStr}\nDitt satta Betyg: {reviewRating}");
+                                        bool correcReview = Helper.AskForYesOrNo("Är du nöj med ditt svar?");
+                                        if ( correcReview == true)
+                                        {
+                                            bool reviewMade = _bookingService.LeaveReview(room, reviewStr, reviewRating);
+                                            if(reviewMade == true)
+                                            Console.WriteLine("Tack !");
+                                            Helper.PauseToRead();
+                                            break;
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -118,8 +138,8 @@ public class ReceptionMeny
             return;
 
         //Använd gästen id för att söka dess bokningar
-        int guestId = selectedGuest.Id;
-        int? selectedBooking = _bookingMenu.SelectBooking(guestId);
+        //int guestId = selectedGuest.Id;
+        int? selectedBooking = _bookingMenu.SelectBooking(selectedGuest);
         if (selectedBooking == null)
             return;
         
