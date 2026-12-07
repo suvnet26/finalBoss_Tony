@@ -64,7 +64,19 @@ public class ReceptionMeny
                 break;
             
             case '4':
-                Console.WriteLine("Checka Ut Gäst");
+                QueryRecords.CheckedInRoom? room = SelectRoomForCheckOut();
+                if ( room == null)
+                    break;
+                    else
+                    {
+                        bool validCheck = _bookingService.CanChangeStatus((BookingStatus)room.StatusId, BookingStatus.CheckedOut);
+                        if (validCheck == true)
+                        {
+                            
+                        }
+                    }
+                
+                
                 break;
             
             case '5':
@@ -90,6 +102,7 @@ public class ReceptionMeny
     }
 
     private void CheckInFlow()
+
     {
         //Välj Gäst..
         Console.WriteLine("Checka In Gäst");
@@ -112,7 +125,35 @@ public class ReceptionMeny
 
         bool checkIn = _bookingMenu.CheckInRoom(selectedGuest,selectedRoom);
         if (checkIn == true)
-            Console.WriteLine($"Välkommen {selectedGuest.FName}");
+            Console.WriteLine($"Välkommen {selectedGuest.FName}\n");
         
+    }
+
+    private QueryRecords.CheckedInRoom? SelectRoomForCheckOut()
+    {
+        while (true)
+        {
+            List<QueryRecords.CheckedInRoom> rooms = _bookingService.GetCheckedInRooms();
+            _bookingMenu.DisplayCheckedInRooms(rooms);
+            int selectedRoom = Helper.AskForIntInRange("Välj rum att Checka Ut[]",0,rooms.Count);
+            if (selectedRoom == 0)
+                return null;
+            else
+            {
+                _bookingMenu.DisplayCheckOutSummary(rooms[selectedRoom-1]);
+                bool correctRoom = Helper.AskForYesOrNo("Korrekt rum ?");
+                if( correctRoom == true)
+                {
+                    bool checkOutDate = Helper.AskForYesOrNo($"Datum för CheckOut: {rooms[selectedRoom-1].BookedCheckout}");
+                    if (checkOutDate == true)
+                    {
+                        return rooms[selectedRoom-1];
+                    }
+                }
+            }                
+        }
+        
+
+
     }
 }

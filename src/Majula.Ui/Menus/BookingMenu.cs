@@ -257,7 +257,6 @@ public class BookingMenu
             return bookings[selectedBooking].BookingId;  
     }
 
-
     public bool CheckInRoom(Guest guest, QueryRecords.BookedRoom selectedRoom)
     {
         int rTBId = selectedRoom.RTBId;
@@ -340,11 +339,13 @@ public class BookingMenu
         Console.WriteLine("========================");
     }
 
-
     private void DisplayCheckInSummary(
     Guest guest,
         QueryRecords.BookedRoom room)
+
+
     {
+        Console.Clear();
         Console.WriteLine("\n================================");
         Console.WriteLine("         HOTEL MAJULA");
         Console.WriteLine("       BEKRÄFTA INCHECKNING");
@@ -360,4 +361,47 @@ public class BookingMenu
         Console.WriteLine("Ny status:        CheckedIn");
         Console.WriteLine("================================");
     }
+
+    internal void DisplayCheckedInRooms(List<QueryRecords.CheckedInRoom> rooms)
+
+    {
+        Console.WriteLine("\n====== INCHECKADE RUM ======");
+        Console.WriteLine($"Antal incheckade rum: {rooms.Count}\n");
+
+        for (int i = 0; i < rooms.Count; i++)
+        {
+            var room = rooms[i];
+
+            Console.WriteLine($"[{i + 1}] Rum {room.RoomNumber}");
+            Console.WriteLine($"    Gäst:    {room.FName} {room.LName}");
+            Console.WriteLine($"    Bokning: #{room.BookingId}");
+            Console.WriteLine($"    Ankomst: {room.ActualCheckIn:yyyy-MM-dd}");
+            Console.WriteLine($"    Avresa:  {room.BookedCheckout:yyyy-MM-dd}");
+            Console.WriteLine($"    Pris:    {room.PricePerNight:F2} kr/natt");
+            Console.WriteLine();
+        }
+
+        Console.WriteLine("[0] Avbryt");
+        Console.WriteLine("============================");
+    }
+
+    internal void DisplayCheckOutSummary(QueryRecords.CheckedInRoom room)
+    {
+        Console.WriteLine("\n================================");
+        Console.WriteLine("         HOTEL MAJULA");
+        Console.WriteLine("       BEKRÄFTA UTCHECKNING");
+        Console.WriteLine("================================");
+        Console.WriteLine($"Gäst:     {room.FName} {room.LName}");
+        Console.WriteLine($"Bokning:  #{room.BookingId}");
+        Console.WriteLine($"Rum:      {room.RoomNumber}");
+        Console.WriteLine("--------------------------------");
+        Console.WriteLine($"Incheckad:     {room.ActualCheckIn:yyyy-MM-dd}");
+        Console.WriteLine($"Bokad avresa:  {room.BookedCheckout:yyyy-MM-dd}");
+        Console.WriteLine($"Pris/natt:     {room.PricePerNight:F2} kr");
+        Console.WriteLine("--------------------------------");
+        Console.WriteLine("Nuvarande status: CheckedIn");
+        Console.WriteLine("Ny status:        CheckedOut");
+        Console.WriteLine("================================");
+    }
+
 }
