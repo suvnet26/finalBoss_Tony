@@ -1,5 +1,5 @@
 using Majula.Core.Models;
-
+using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Core.Interfaces;
 
 public interface IBookingRepository
@@ -10,17 +10,17 @@ public interface IBookingRepository
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal PricePerNight);
 
-    List<QueryRecords.GuestBooking> GetGuestBookings(int guestId);
+    List<QR.GuestBooking> GetGuestBookings(int guestId);
 
-    List<QueryRecords.BookedRoom> GetBookedRooms(int bookingId);
+    List<QR.BookedRoom> GetBookedRooms(int bookingId);
 
     public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId);
 
-    List<QueryRecords.CheckedInRoom> GetCheckedInRooms();
+    List<QR.CheckedInRoom> GetCheckedInRooms();
 
-    public bool CheckoutRoom(QueryRecords.CheckedInRoom room);
+    public bool CheckoutRoom(QR.CheckedInRoom room);
 
-    public bool LeaveReview(QueryRecords.CheckedInRoom room, string reviewStr, int rating);
+    public bool LeaveReview(QR.CheckedInRoom room, string reviewStr, int rating);
 }
 
 

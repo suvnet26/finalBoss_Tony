@@ -1,6 +1,7 @@
 using HelperLib;
 using Majula.Core.Models;
 using Majula.Core.Services;
+using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Ui.Menus;
 
 public class RoomMenu
@@ -38,18 +39,18 @@ public class RoomMenu
         switch (choice.KeyChar)
         {
         case '1':
-            List <QueryRecords.AllRooms> allRooms = _roomService.GetAllRooms();
+            List <QR.AllRooms> allRooms = _roomService.GetAllRooms();
             DisplayAllRooms(allRooms);
             break;
 
         case '2':
-            List<QueryRecords.FreeRooms> freeRooms = ShowFreeRooms();
+            List<QR.FreeRooms> freeRooms = ShowFreeRooms();
             DisplayFreeRooms(freeRooms);
             break;
         case '3':
             DateTime checkIn = Helper.AskForDate("Datum Från");
             DateTime checkOut = Helper.AskForDate("Datum Till");
-            List<QueryRecords.BookedRooms> bookedRoomsForPeriod = _roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
+            List<QR.BookedRooms> bookedRoomsForPeriod = _roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
             DisplayBookedRooms(bookedRoomsForPeriod);
             break;
 
@@ -60,7 +61,7 @@ public class RoomMenu
     }
 
 
-    internal List<QueryRecords.FreeRooms> ShowFreeRooms()
+    internal List<QR.FreeRooms> ShowFreeRooms()
     {
         DateTime checkIn = Helper.AskForDate("Datum Från");
         DateTime checkOut = Helper.AskForDate("Datum Till");
@@ -68,7 +69,7 @@ public class RoomMenu
         return freeRoomsForPeriod;
     }
 
-    private void DisplayAllRooms(List<QueryRecords.AllRooms> allRooms)
+    private void DisplayAllRooms(List<QR.AllRooms> allRooms)
     {
         Console.Clear();
         Console.WriteLine("============================================================");
@@ -101,7 +102,7 @@ public class RoomMenu
 
     }
 
-    internal void DisplayBookedRooms(List<QueryRecords.BookedRooms> bookedRooms)
+    internal void DisplayBookedRooms(List<QR.BookedRooms> bookedRooms)
     {
         Console.Clear();
         Console.WriteLine("==============================================================================================================");
@@ -149,7 +150,7 @@ public class RoomMenu
         Console.WriteLine($"Totalt antal bokade rumsposter: {bookedRooms.Count}");
     }
 
-    internal static void DisplayFreeRooms(List<QueryRecords.FreeRooms> freeRooms)
+    internal static void DisplayFreeRooms(List<QR.FreeRooms> freeRooms)
     {
         Console.Clear();
         Console.WriteLine("================================================================================");

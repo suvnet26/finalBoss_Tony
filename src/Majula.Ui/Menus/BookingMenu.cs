@@ -4,6 +4,7 @@ using HelperLib;
 using Majula.Core.Models;
 using Majula.Core.Services;
 using Majula.Core.Enums;
+using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Ui.Menus;
 
 public class BookingMenu
@@ -165,20 +166,20 @@ public class BookingMenu
         } 
     }
 
-    private QueryRecords.FreeRooms SelectRoom(DateTime checkIn, DateTime checkOut)
+    private QR.FreeRooms SelectRoom(DateTime checkIn, DateTime checkOut)
     {
         while (true)
         {
-            List<QueryRecords.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
+            List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
             RoomMenu.DisplayFreeRooms(freeRooms);
             int roomId = Helper.AskForInt("Val av RumsId");
-            QueryRecords.FreeRooms? selectedRoom = freeRooms.FirstOrDefault(room => room.RoomId == roomId);
+            QR.FreeRooms? selectedRoom = freeRooms.FirstOrDefault(room => room.RoomId == roomId);
             if( selectedRoom != null)
                 return selectedRoom;
         }
     }
 
-    private decimal SelectRoomPrice(QueryRecords.FreeRooms selectedRoom)
+    private decimal SelectRoomPrice(QR.FreeRooms selectedRoom)
     {
         decimal roomPrice = selectedRoom.ListPrice;
         bool acceptPrice = Helper.AskForYesOrNo($"Accepetera Pris: {selectedRoom.ListPrice}");
@@ -257,7 +258,7 @@ public class BookingMenu
             return bookings[selectedBooking].BookingId;  
     }
 
-    public bool CheckInRoom(Guest guest, QueryRecords.BookedRoom selectedRoom)
+    public bool CheckInRoom(Guest guest, QR.BookedRoom selectedRoom)
     {
         int rTBId = selectedRoom.RTBId;
         BookingStatus currentStatus = (BookingStatus)selectedRoom.StatusId;
@@ -282,7 +283,7 @@ public class BookingMenu
         else
             return false;
     }
-    public QueryRecords.BookedRoom? SelectBookedRoom(int bookingId)
+    public QR.BookedRoom? SelectBookedRoom(int bookingId)
     {
         List<QueryRecords.BookedRoom> rooms = _bookingService.GetBookedRooms(bookingId);
 
@@ -295,7 +296,7 @@ public class BookingMenu
             return rooms[selectedRoom];
     }
 
-    private void DisplayFoundBookings(List<QueryRecords.GuestBooking> bookings,Guest guest)
+    private void DisplayFoundBookings(List<QR.GuestBooking> bookings,Guest guest)
 
     {
         Console.Clear();
@@ -318,7 +319,7 @@ public class BookingMenu
     }
 
     private void DisplayBookedRooms(
-    List<QueryRecords.BookedRoom> rooms)
+    List<QR.BookedRoom> rooms)
 
     {
         Console.WriteLine("\n====== BOKADE RUM ======");
@@ -342,9 +343,7 @@ public class BookingMenu
     }
 
     private void DisplayCheckInSummary(
-    Guest guest,
-        QueryRecords.BookedRoom room)
-
+    Guest guest, QR.BookedRoom room)
 
     {
         Console.Clear();
@@ -364,7 +363,7 @@ public class BookingMenu
         Console.WriteLine("================================");
     }
 
-    internal void DisplayCheckedInRooms(List<QueryRecords.CheckedInRoom> rooms)
+    internal void DisplayCheckedInRooms(List<QR.CheckedInRoom> rooms)
 
     {
         Console.WriteLine("\n====== INCHECKADE RUM ======");
@@ -387,7 +386,7 @@ public class BookingMenu
         Console.WriteLine("============================");
     }
 
-    internal void DisplayCheckOutSummary(QueryRecords.CheckedInRoom room)
+    internal void DisplayCheckOutSummary(QR.CheckedInRoom room)
 
     {
         Console.Clear();
@@ -408,7 +407,7 @@ public class BookingMenu
         Console.WriteLine("================================");
     }
 
-    internal void MakeReview(QueryRecords.CheckedInRoom room)
+    internal void MakeReview(QR.CheckedInRoom room)
     {
         while (true)
         {
@@ -429,7 +428,7 @@ public class BookingMenu
         }
     }
 
-    internal bool PresentReceipt(QueryRecords.CheckedInRoom room)
+    internal bool PresentReceipt(QR.CheckedInRoom room)
     {
         int nights = _bookingService.NumberOfNights(room.BookedCheckIn, room.BookedCheckout);
         decimal totalCost = _bookingService.CalculateTotalCost(nights,room.PricePerNight);
@@ -438,7 +437,7 @@ public class BookingMenu
         return reviewBool;
     }
 
-    private void DisplayReceipt(QueryRecords.CheckedInRoom room, int nights, decimal totalPrice)
+    private void DisplayReceipt(QR.CheckedInRoom room, int nights, decimal totalPrice)
     {
         Console.Clear();
         Console.WriteLine("\n========================================");

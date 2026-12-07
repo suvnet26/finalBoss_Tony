@@ -3,7 +3,7 @@ using System.Data;
 using Dapper;
 using Majula.Infrastructure.DbConnection;
 using Majula.Core.Interfaces;
-
+using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Infrastructure.Repositories;
 
 public class BookingRepository : IBookingRepository
@@ -59,11 +59,11 @@ public class BookingRepository : IBookingRepository
         return roomAdded;
     }
 
-    public List<QueryRecords.GuestBooking> GetGuestBookings(int guestId)
+    public List<QR.GuestBooking> GetGuestBookings(int guestId)
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QueryRecords.GuestBooking> bookingsForSingleGuests = connection.Query<QueryRecords.GuestBooking>(
+        List<QR.GuestBooking> bookingsForSingleGuests = connection.Query<QR.GuestBooking>(
         """
         SELECT Booking.Id AS BookingId, COUNT(RoomToBooking.Id) AS BokadeRum, MIN(RoomToBooking.BookedCheckIn) AS FirstCheckIn 
         FROM Booking
@@ -76,11 +76,11 @@ public class BookingRepository : IBookingRepository
         return bookingsForSingleGuests;
     }
 
-    public List<QueryRecords.BookedRoom> GetBookedRooms(int bookingId)
+    public List<QR.BookedRoom> GetBookedRooms(int bookingId)
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QueryRecords.BookedRoom> allRoomsInSingleBooking = connection.Query<QueryRecords.BookedRoom>
+        List<QR.BookedRoom> allRoomsInSingleBooking = connection.Query<QR.BookedRoom>
         (
         """
         SELECT Room.Number AS RoomNumber,RoomType.Description,Status.Name AS Status,
@@ -114,7 +114,7 @@ public class BookingRepository : IBookingRepository
     }
 
 
-    public List<QueryRecords.CheckedInRoom> GetCheckedInRooms()
+    public List<QR.CheckedInRoom> GetCheckedInRooms()
     {
         using IDbConnection connection = db.CreateConnection();
 
@@ -143,7 +143,7 @@ public class BookingRepository : IBookingRepository
         return allCheckedInRooms;
     }
 
-    public bool CheckoutRoom(QueryRecords.CheckedInRoom room)
+    public bool CheckoutRoom(QR.CheckedInRoom room)
     {
         using IDbConnection connection = db.CreateConnection();
         int RTBId = room.RTBId;
@@ -165,7 +165,7 @@ public class BookingRepository : IBookingRepository
             return false;
     }
 
-    public bool LeaveReview(QueryRecords.CheckedInRoom room, string reviewStr, int rating)
+    public bool LeaveReview(QR.CheckedInRoom room, string reviewStr, int rating)
     {
         using IDbConnection connection = db.CreateConnection();
 

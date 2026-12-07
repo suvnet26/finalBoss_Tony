@@ -1,6 +1,7 @@
 using Majula.Core.Models;
 using Majula.Core.Enums;
 using Majula.Core.Interfaces;
+using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Core.Services;
 
 
@@ -70,12 +71,12 @@ public class BookingService
             return false;
     }
 
-    public List<QueryRecords.GuestBooking> GetGuestBookings(int guestId)
+    public List<QR.GuestBooking> GetGuestBookings(int guestId)
     {
         return _bookingRepo.GetGuestBookings(guestId);
     }
 
-    public List<QueryRecords.BookedRoom> GetBookedRooms(int bookingId)
+    public List<QR.BookedRoom> GetBookedRooms(int bookingId)
     {
         return _bookingRepo.GetBookedRooms(bookingId);
     }
@@ -85,20 +86,18 @@ public class BookingService
         return _bookingRepo.CheckInRoom(rTBId,actualCheckin,statusId);
     }
 
-    public List<QueryRecords.CheckedInRoom> GetCheckedInRooms()
+    public List<QR.CheckedInRoom> GetCheckedInRooms()
     {
         return _bookingRepo.GetCheckedInRooms();
     }
 
-    public bool CheckoutRoom(QueryRecords.CheckedInRoom room)
+    public bool CheckoutRoom(QR.CheckedInRoom room)
     {
         return _bookingRepo.CheckoutRoom(room);
     }
 
-    public bool LeaveReview(QueryRecords.CheckedInRoom room, string reviewStr, int rating)
+    public bool LeaveReview(QR.CheckedInRoom room, string reviewStr, int rating)
     {
         return _bookingRepo.LeaveReview(room, reviewStr,rating);
     }
-
-  
 }

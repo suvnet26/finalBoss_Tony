@@ -30,7 +30,14 @@ public class GuestRepository : IGuestRepository
 	
 		List<Guest> allG = connection.Query<Guest>(
 		"""
-		SELECT Id,FName,LName,Adress,Home,Email,Phone,Member
+		SELECT 	Id,
+				FName,
+				LName,
+				Adress,
+				Home,
+				Email,
+				Phone,
+				Member
 		FROM Guest
 		ORDER BY Id Asc
 		"""

@@ -2,6 +2,7 @@ using HelperLib;
 using Majula.Core.Models;
 using Majula.Core.Services;
 using Majula.Core.Enums;
+using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Ui.Menus;
 
 
@@ -69,7 +70,7 @@ public class ReceptionMeny
                 break;
             
             case '5':
-                List<QueryRecords.FreeRooms> freeRooms = _roomMeny.ShowFreeRooms();
+                List<QR.FreeRooms> freeRooms = _roomMeny.ShowFreeRooms();
                 RoomMenu.DisplayFreeRooms(freeRooms);
                 Helper.PauseToRead();
                 break;
@@ -119,7 +120,7 @@ public class ReceptionMeny
 
     private void CheckOutFlow()
     {
-        QueryRecords.CheckedInRoom? room = SelectRoomForCheckOut();
+        QR.CheckedInRoom? room = SelectRoomForCheckOut();
         if ( room == null)
             return;
         else
@@ -142,11 +143,11 @@ public class ReceptionMeny
         }
     }
 
-    private QueryRecords.CheckedInRoom? SelectRoomForCheckOut()
+    private QR.CheckedInRoom? SelectRoomForCheckOut()
     {
         while (true)
         {
-            List<QueryRecords.CheckedInRoom> rooms = _bookingService.GetCheckedInRooms();
+            List<QR.CheckedInRoom> rooms = _bookingService.GetCheckedInRooms();
             _bookingMenu.DisplayCheckedInRooms(rooms);
             int selectedRoom = Helper.AskForIntInRange("Välj rum att Checka Ut[]",0,rooms.Count);
             if (selectedRoom == 0)
