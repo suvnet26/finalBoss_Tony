@@ -5,6 +5,7 @@ using Majula.Core.Models;
 using Majula.Core.Services;
 using Majula.Core.Enums;
 using QR = Majula.Core.Models.QueryRecords;
+using Majula.Ui.Presentation;
 namespace Majula.Ui.Menus;
 
 public class BookingMenu
@@ -52,60 +53,8 @@ public class BookingMenu
             break; 
         }
     }
-    private static void DisplayBookingSummary(
-    Guest guest,
-    QueryRecords.FreeRooms selectedRoom,
-    DateTime checkIn,
-    DateTime checkOut,
-    DateTime orderDate,
-    int nightsBooked,
-    decimal roomPrice,
-    decimal totalCost)
-    {
-        Console.Clear();
+    
 
-        Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine("HOTEL MAJULA - BEKRÄFTA BOKNING");
-        Console.ResetColor();
-        Console.WriteLine(new string('=', 55));
-
-        Console.WriteLine("GÄSTUPPGIFTER");
-        Console.WriteLine(new string('-', 55));
-
-        Console.WriteLine($"Gäst-ID:          {guest.Id}");
-        Console.WriteLine($"Namn:             {guest.FName} {guest.LName}");
-        Console.WriteLine($"Adress:           {guest.Adress}");
-        Console.WriteLine($"Ort:              {guest.Home}");
-        Console.WriteLine($"Telefon:          {guest.Phone}");
-        Console.WriteLine($"E-post:           {guest.Email}");
-        Console.WriteLine($"Medlem:           {(guest.Member ? "Ja" : "Nej")}");
-
-        Console.WriteLine(new string('=', 55));
-        Console.WriteLine("BOKNINGSUPPGIFTER");
-        Console.WriteLine(new string('-', 55));
-
-        Console.WriteLine($"Rums-ID:          {selectedRoom.RoomId}");
-        Console.WriteLine($"Rumsnummer:       {selectedRoom.RoomNumber}");
-        Console.WriteLine($"Rumstyp:          {selectedRoom.RoomType}");
-        Console.WriteLine($"Beskrivning:      {selectedRoom.Description}");
-        Console.WriteLine($"Bokningsdatum:    {orderDate:yyyy-MM-dd}");
-        Console.WriteLine($"Incheckning:      {checkIn:yyyy-MM-dd}");
-        Console.WriteLine($"Utcheckning:      {checkOut:yyyy-MM-dd}");
-        Console.WriteLine($"Antal nätter:     {nightsBooked}");
-
-        Console.WriteLine(new string('=', 55));
-        Console.WriteLine("PRISUPPGIFTER");
-        Console.WriteLine(new string('-', 55));
-
-        Console.WriteLine($"Ordinarie pris:   {selectedRoom.ListPrice:N2} kr/natt");
-        Console.WriteLine($"Avtalat pris:     {roomPrice:N2} kr/natt");
-
-        Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"TOTALPRIS:        {totalCost:N2} kr");
-        Console.ResetColor();
-
-        Console.WriteLine(new string('=', 55));
-    }
     private int SelectGuest()
     {
         while (true)
@@ -166,6 +115,7 @@ public class BookingMenu
         } 
     }
 
+
     private QR.FreeRooms SelectRoom(DateTime checkIn, DateTime checkOut)
     {
         while (true)
@@ -178,6 +128,7 @@ public class BookingMenu
                 return selectedRoom;
         }
     }
+
 
     private decimal SelectRoomPrice(QR.FreeRooms selectedRoom)
     {
@@ -196,6 +147,7 @@ public class BookingMenu
                 Console.WriteLine($"Felaktigt pris: {roomPrice}");      
         }
     }
+
 
     public void BookingFlow()
     {
@@ -220,7 +172,7 @@ public class BookingMenu
             decimal totalCost = _bookingService.CalculateTotalCost(numberOfNights,roomPrice);
 
             //Steg 6: Lista all Info Bekräfta om det är korrekt 
-            DisplayBookingSummary(guest,selectedRoom,checkIn,checkOut,orderDate,numberOfNights,roomPrice,totalCost);
+            BookingDisplay.DisplayBookingSummary(guest,selectedRoom,checkIn,checkOut,orderDate,numberOfNights,roomPrice,totalCost);
             bool confirmBooking = Helper.AskForYesOrNo("Bekräfta bokningen?");
 
             //Steg 7: Om allt var OK så körs två querys mot dbn !
@@ -238,10 +190,10 @@ public class BookingMenu
         } 
     }
 
+
     public int? SelectBooking(Guest guest)
     {
-       
-        List<QueryRecords.GuestBooking> bookings = _bookingService.GetGuestBookings(guest.Id);
+        List<QR.GuestBooking> bookings = _bookingService.GetGuestBookings(guest.Id);
         if(bookings.Count == 0)
         {
             Console.WriteLine("Inga bokningar funna"!);
@@ -249,7 +201,7 @@ public class BookingMenu
             return null;
         }
         
-        DisplayFoundBookings(bookings,guest);
+        BookingDisplay.DisplayFoundBookings(bookings,guest);
         int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
         selectedBooking--;
         if(selectedBooking == -1)
@@ -257,6 +209,7 @@ public class BookingMenu
         else
             return bookings[selectedBooking].BookingId;  
     }
+
 
     public bool CheckInRoom(Guest guest, QR.BookedRoom selectedRoom)
     {
@@ -270,7 +223,7 @@ public class BookingMenu
             bool checkInDate = Helper.AskForYesOrNo($"Checkin Datum Bokat: {selectedRoom.BookedCheckIn:yyyy-MM-dd}");
             if(checkInDate == true)
                 {   
-                    DisplayCheckInSummary(guest,selectedRoom);
+                    BookingDisplay.DisplayCheckInSummary(guest,selectedRoom);
                     int check = _bookingService.CheckInRoom(rTBId,selectedRoom.BookedCheckIn,(int)checkIn);
                     if (check == 1)
                         return true;
@@ -283,11 +236,13 @@ public class BookingMenu
         else
             return false;
     }
+
+
     public QR.BookedRoom? SelectBookedRoom(int bookingId)
     {
-        List<QueryRecords.BookedRoom> rooms = _bookingService.GetBookedRooms(bookingId);
+        List<QR.BookedRoom> rooms = _bookingService.GetBookedRooms(bookingId);
 
-        DisplayBookedRooms(rooms);
+        BookingDisplay.DisplayBookedRooms(rooms);
         int selectedRoom = Helper.AskForIntInRange("Välj Rum För Incheckning:",0,rooms.Count);
         selectedRoom--;
         if(selectedRoom == -1)
@@ -296,117 +251,7 @@ public class BookingMenu
             return rooms[selectedRoom];
     }
 
-    private void DisplayFoundBookings(List<QR.GuestBooking> bookings,Guest guest)
-
-    {
-        Console.Clear();
-        Console.WriteLine("\n====== GÄSTENS BOKNINGAR ======");
-        Console.WriteLine($"Gäst: {guest.FName} {guest.LName}");
-        Console.WriteLine($"Antal bokningar: {bookings.Count}\n");
-
-        for (int i = 0; i < bookings.Count; i++)
-        {
-            var booking = bookings[i];
-
-            Console.WriteLine(
-                $"[{i + 1}] Bokning: {booking.BookingId} | " +
-                $"Antal rum: {booking.BokadeRum} | " +
-                $"Ankomst: {booking.FirstCheckIn:yyyy-MM-dd}");
-        }
-
-        Console.WriteLine("\n[0] Avbryt");
-        Console.WriteLine("==============================");
-    }
-
-    private void DisplayBookedRooms(
-    List<QR.BookedRoom> rooms)
-
-    {
-        Console.WriteLine("\n====== BOKADE RUM ======");
-        Console.WriteLine($"Antal rum: {rooms.Count}\n");
-
-        for (int i = 0; i < rooms.Count; i++)
-        {
-            var room = rooms[i];
-
-            Console.WriteLine($"[{i + 1}] Rum {room.RoomNumber}");
-            Console.WriteLine($"    {room.Description}");
-            Console.WriteLine($"    Status: {room.Status}");
-            Console.WriteLine($"    Ankomst: {room.BookedCheckIn:yyyy-MM-dd}");
-            Console.WriteLine($"    Avresa:  {room.BookedCheckout:yyyy-MM-dd}");
-            Console.WriteLine($"    Pris:    {room.PricePerNight:F2} kr/natt");
-            Console.WriteLine();
-        }
-
-        Console.WriteLine("[0] Avbryt");
-        Console.WriteLine("========================");
-    }
-
-    private void DisplayCheckInSummary(
-    Guest guest, QR.BookedRoom room)
-
-    {
-        Console.Clear();
-        Console.WriteLine("\n================================");
-        Console.WriteLine("         HOTEL MAJULA");
-        Console.WriteLine("       BEKRÄFTA INCHECKNING");
-        Console.WriteLine("================================");
-        Console.WriteLine($"Gäst:     {guest.FName} {guest.LName}");
-        Console.WriteLine($"Rum:      {room.RoomNumber}");
-        Console.WriteLine($"Rumstyp:  {room.Description}");
-        Console.WriteLine($"Ankomst:  {room.BookedCheckIn:yyyy-MM-dd}");
-        Console.WriteLine($"Avresa:   {room.BookedCheckout:yyyy-MM-dd}");
-        Console.WriteLine($"Pris:     {room.PricePerNight:F2} kr/natt");
-        Console.WriteLine("--------------------------------");
-        Console.WriteLine($"Nuvarande status: {room.Status}");
-        Console.WriteLine("Ny status:        CheckedIn");
-        Console.WriteLine("================================");
-    }
-
-    internal void DisplayCheckedInRooms(List<QR.CheckedInRoom> rooms)
-
-    {
-        Console.WriteLine("\n====== INCHECKADE RUM ======");
-        Console.WriteLine($"Antal incheckade rum: {rooms.Count}\n");
-
-        for (int i = 0; i < rooms.Count; i++)
-        {
-            var room = rooms[i];
-
-            Console.WriteLine($"[{i + 1}] Rum {room.RoomNumber}");
-            Console.WriteLine($"    Gäst:    {room.FName} {room.LName}");
-            Console.WriteLine($"    Bokning: #{room.BookingId}");
-            Console.WriteLine($"    Ankomst: {room.ActualCheckIn:yyyy-MM-dd}");
-            Console.WriteLine($"    Avresa:  {room.BookedCheckout:yyyy-MM-dd}");
-            Console.WriteLine($"    Pris:    {room.PricePerNight:F2} kr/natt");
-            Console.WriteLine();
-        }
-
-        Console.WriteLine("[0] Avbryt");
-        Console.WriteLine("============================");
-    }
-
-    internal void DisplayCheckOutSummary(QR.CheckedInRoom room)
-
-    {
-        Console.Clear();
-        Console.WriteLine("\n================================");
-        Console.WriteLine("         HOTEL MAJULA");
-        Console.WriteLine("       BEKRÄFTA UTCHECKNING");
-        Console.WriteLine("================================");
-        Console.WriteLine($"Gäst:     {room.FName} {room.LName}");
-        Console.WriteLine($"Bokning:  #{room.BookingId}");
-        Console.WriteLine($"Rum:      {room.RoomNumber}");
-        Console.WriteLine("--------------------------------");
-        Console.WriteLine($"Incheckad:     {room.ActualCheckIn:yyyy-MM-dd}");
-        Console.WriteLine($"Bokad avresa:  {room.BookedCheckout:yyyy-MM-dd}");
-        Console.WriteLine($"Pris/natt:     {room.PricePerNight:F2} kr");
-        Console.WriteLine("--------------------------------");
-        Console.WriteLine("Nuvarande status: CheckedIn");
-        Console.WriteLine("Ny status:        CheckedOut");
-        Console.WriteLine("================================");
-    }
-
+    
     internal void MakeReview(QR.CheckedInRoom room)
     {
         while (true)
@@ -428,35 +273,15 @@ public class BookingMenu
         }
     }
 
+
     internal bool PresentReceipt(QR.CheckedInRoom room)
     {
         int nights = _bookingService.NumberOfNights(room.BookedCheckIn, room.BookedCheckout);
         decimal totalCost = _bookingService.CalculateTotalCost(nights,room.PricePerNight);
-        DisplayReceipt(room,nights,totalCost);
+        BookingDisplay.DisplayReceipt(room,nights,totalCost);
         bool reviewBool = Helper.AskForYesOrNo("Vill du lämna en Recension för din vistelse");
         return reviewBool;
     }
 
-    private void DisplayReceipt(QR.CheckedInRoom room, int nights, decimal totalPrice)
-    {
-        Console.Clear();
-        Console.WriteLine("\n========================================");
-        Console.WriteLine("              HOTEL MAJULA");
-        Console.WriteLine("                 KVITTO");
-        Console.WriteLine("========================================");
-        Console.WriteLine($"Bokningsnummer:  {room.BookingId}");
-        Console.WriteLine($"Gäst:            {room.FName} {room.LName}");
-        Console.WriteLine($"Rum:             {room.RoomNumber}");
-        Console.WriteLine("----------------------------------------");
-        Console.WriteLine($"Incheckning:     {room.ActualCheckIn:yyyy-MM-dd}");
-        Console.WriteLine($"Utcheckning:     {room.BookedCheckout:yyyy-MM-dd}");
-        Console.WriteLine($"Antal nätter:    {nights}");
-        Console.WriteLine($"Pris per natt:   {room.PricePerNight:F2} kr");
-        Console.WriteLine("----------------------------------------");
-        Console.WriteLine($"TOTALT:          {totalPrice:F2} kr");
-        Console.WriteLine("========================================");
-        Console.WriteLine("       Tack för ditt besök hos oss!");
-        Console.WriteLine("          Varmt välkommen åter!");
-        Console.WriteLine("========================================");
-    }
+    
 }
