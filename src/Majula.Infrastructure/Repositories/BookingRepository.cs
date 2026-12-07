@@ -143,7 +143,27 @@ public class BookingRepository : IBookingRepository
         return allCheckedInRooms;
     }
 
+    public bool CheckoutRoom(QueryRecords.CheckedInRoom room)
+    {
+        using IDbConnection connection = db.CreateConnection();
+        int RTBId = room.RTBId;
+        DateTime actualCheckOut = room.BookedCheckout;
 
+        int checkedOut = connection.Execute
+        (
+            """
+            UPDATE RoomToBooking
+            SET StatusId = 3,  
+                ActualCheckOut = @ActualCheckOut
+            WHERE Id = @RTBId AND StatusId = 2;
+            """, new {RTBId, actualCheckOut}
+        );
+
+        if (checkedOut == 1)
+            return true;
+        else
+            return false;
+    }
     
 
 }

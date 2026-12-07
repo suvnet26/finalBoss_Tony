@@ -17,6 +17,8 @@ public interface IBookingRepository
     public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId);
 
     List<QueryRecords.CheckedInRoom> GetCheckedInRooms();
+
+    public bool CheckoutRoom(QueryRecords.CheckedInRoom room);
 }
 
 

@@ -90,5 +90,10 @@ public class BookingService
         return _bookingRepo.GetCheckedInRooms();
     }
 
+     public bool CheckoutRoom(QueryRecords.CheckedInRoom room)
+    {
+        return _bookingRepo.CheckoutRoom(room);
+    }
+
   
 }

@@ -46,7 +46,7 @@ public class GuestMenu
         case '3':
             while (true)
             {
-                Guest selectedGuest = SearchAndSelectGuest();
+                Guest selectedGuest = SelectGuest();
 
                 if (selectedGuest == null)
                     break;
@@ -63,7 +63,7 @@ public class GuestMenu
         }
     }
 
-    internal Guest? SearchAndSelectGuest()
+    internal Guest? SelectGuest()
     {
         while (true)
         {

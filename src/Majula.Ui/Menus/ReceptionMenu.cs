@@ -72,7 +72,14 @@ public class ReceptionMeny
                         bool validCheck = _bookingService.CanChangeStatus((BookingStatus)room.StatusId, BookingStatus.CheckedOut);
                         if (validCheck == true)
                         {
-                            
+                            bool checkedOut = _bookingService.CheckoutRoom(room);
+                            if (checkedOut == true)
+                            {
+                                int nights = _bookingService.NumberOfNights(room.BookedCheckIn, room.BookedCheckout);
+                                decimal totalCost = _bookingService.CalculateTotalCost(nights,room.PricePerNight);
+                                DisplayReceipt(room,nights,totalCost);
+                                Helper.PauseToRead();
+                            }
                         }
                     }
                 
@@ -144,7 +151,7 @@ public class ReceptionMeny
                 bool correctRoom = Helper.AskForYesOrNo("Korrekt rum ?");
                 if( correctRoom == true)
                 {
-                    bool checkOutDate = Helper.AskForYesOrNo($"Datum för CheckOut: {rooms[selectedRoom-1].BookedCheckout}");
+                    bool checkOutDate = Helper.AskForYesOrNo($"Datum för CheckOut: {rooms[selectedRoom-1].BookedCheckout:yyyy-MM-dd}");
                     if (checkOutDate == true)
                     {
                         return rooms[selectedRoom-1];
@@ -152,8 +159,28 @@ public class ReceptionMeny
                 }
             }                
         }
-        
+    }
 
-
+    private void DisplayReceipt(QueryRecords.CheckedInRoom room, int nights, decimal totalPrice)
+    {
+        Console.Clear();
+        Console.WriteLine("\n========================================");
+        Console.WriteLine("              HOTEL MAJULA");
+        Console.WriteLine("                 KVITTO");
+        Console.WriteLine("========================================");
+        Console.WriteLine($"Bokningsnummer:  {room.BookingId}");
+        Console.WriteLine($"Gäst:            {room.FName} {room.LName}");
+        Console.WriteLine($"Rum:             {room.RoomNumber}");
+        Console.WriteLine("----------------------------------------");
+        Console.WriteLine($"Incheckning:     {room.ActualCheckIn:yyyy-MM-dd}");
+        Console.WriteLine($"Utcheckning:     {room.BookedCheckout:yyyy-MM-dd}");
+        Console.WriteLine($"Antal nätter:    {nights}");
+        Console.WriteLine($"Pris per natt:   {room.PricePerNight:F2} kr");
+        Console.WriteLine("----------------------------------------");
+        Console.WriteLine($"TOTALT:          {totalPrice:F2} kr");
+        Console.WriteLine("========================================");
+        Console.WriteLine("       Tack för ditt besök hos oss!");
+        Console.WriteLine("          Varmt välkommen åter!");
+        Console.WriteLine("========================================");
     }
 }
