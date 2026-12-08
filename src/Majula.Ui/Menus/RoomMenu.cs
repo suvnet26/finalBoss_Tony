@@ -60,12 +60,13 @@ public class RoomMenu
         Helper.PauseToRead();
     }
 
-
+    
     internal List<QR.FreeRooms> ShowFreeRooms()
     {
         DateTime checkIn = Helper.AskForDate("Datum Från");
         DateTime checkOut = Helper.AskForDate("Datum Till");
-        List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
+        DateTime orderDate = checkIn;
+        List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,orderDate);
         return freeRoomsForPeriod;
     }
  

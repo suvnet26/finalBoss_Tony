@@ -8,6 +8,6 @@ public interface IRoomRepository
 
    List<QR.BookedRooms>GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut);
 
-   List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut);
+   List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate);
 
 }

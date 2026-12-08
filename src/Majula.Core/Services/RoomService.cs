@@ -22,9 +22,9 @@ public class RoomService
         return _roomRepo.GetBookedRoomsForPeriod(checkIn, checkOut);
     }
 
-    public List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    public List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut,DateTime orderDate)
     {
-        return _roomRepo.GetFreeRoomsForPeriod(checkIn, checkOut);
+        return _roomRepo.GetFreeRoomsForPeriod(checkIn, checkOut,orderDate);
     }
 
 }

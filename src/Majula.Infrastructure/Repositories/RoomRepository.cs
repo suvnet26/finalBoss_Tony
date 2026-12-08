@@ -59,7 +59,8 @@ public class RoomRepository : IRoomRepository
         return bookedRooms;
     }
 
-    public List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut)
+    //addera orderDate för att få rätt pris
+    public List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate)
     {
         using IDbConnection connection = db.CreateConnection();
 
@@ -70,13 +71,17 @@ public class RoomRepository : IRoomRepository
                 RoomType.Name AS RoomType,
                 RoomType.Description,
                 RoomPrice.Price AS ListPrice
-        FROM Room
-        LEFT JOIN RoomToBooking ON RoomToBooking.RoomId = Room.Id AND RoomToBooking.BookedCheckIn < @checkOut AND RoomToBooking.BookedCheckout > @checkIn 
-        JOIN RoomType ON Room.RoomTypeId = RoomType.Id
-        JOIN RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
-        WHERE RoomToBooking.RoomId IS NULL AND Room.IsOperational = 1
+        FROM    Room
+        LEFT    JOIN RoomToBooking ON RoomToBooking.RoomId = Room.Id AND RoomToBooking.BookedCheckIn < @checkOut AND RoomToBooking.BookedCheckout > @checkIn 
+        JOIN    RoomType ON Room.RoomTypeId = RoomType.Id
+        JOIN    RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
+        WHERE   RoomToBooking.RoomId IS NULL AND Room.IsOperational = 1 
+                AND RoomPrice.StartDate = ( SELECT MAX(StartDate)
+                                            FROM RoomPrice
+                                            WHERE StartDate <= @orderDate
+                                            AND RoomTypeId = RoomType.Id)    
         Order BY Room.Number ASC;
-        """, new{checkIn,checkOut}
+        """, new{checkIn,checkOut,orderDate}
         ).ToList();
       
         return freeRooms;

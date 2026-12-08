@@ -116,11 +116,11 @@ public class BookingMenu
     }
 
 
-    private QR.FreeRooms SelectRoom(DateTime checkIn, DateTime checkOut)
+    private QR.FreeRooms SelectRoom(DateTime checkIn, DateTime checkOut, DateTime orderDate)
     {
         while (true)
         {
-            List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut);
+            List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,orderDate);
             RoomDisplay.DisplayFreeRooms(freeRooms);
             int roomId = Helper.AskForInt("Val av RumsId");
             QR.FreeRooms? selectedRoom = freeRooms.FirstOrDefault(room => room.RoomId == roomId);
@@ -160,12 +160,12 @@ public class BookingMenu
             //Steg 2: Välj Datum för vistelse.
             (DateTime checkIn, DateTime checkOut) = SelectBookingDates();
 
-            //Steg 3: Välj ett ledigt rum för vistelsen.
-            QueryRecords.FreeRooms selectedRoom = SelectRoom(checkIn, checkOut);
-            int numberOfNights = _bookingService.NumberOfNights(checkIn,checkOut);
-
-            //Steg 4: Ange Bokingsdatum.
+            //Steg 3: Ange Bokingsdatum.
             DateTime orderDate = Helper.AskForDate("Ange BokningsDatum:");
+
+            //Steg 4: Välj ett ledigt rum för vistelsen.
+            QR.FreeRooms selectedRoom = SelectRoom(checkIn, checkOut, orderDate);
+            int numberOfNights = _bookingService.NumberOfNights(checkIn,checkOut);
             
             //Steg 5: Sätt pris antigen genom acceptera ListPris eller sätt individuellt
             decimal roomPrice = SelectRoomPrice(selectedRoom);
