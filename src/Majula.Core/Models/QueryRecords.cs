@@ -40,4 +40,10 @@ public class QueryRecords
         DateTime ActualCheckIn,
         decimal PricePerNight,
         int StatusId);
+
+    public record RoomTypesWithPrice(
+        int roomTypeId,
+        string roomType,
+        decimal CurrentPrice
+    );
 }

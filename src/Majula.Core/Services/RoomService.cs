@@ -27,4 +27,14 @@ public class RoomService
         return _roomRepo.GetFreeRoomsForPeriod(checkIn, checkOut,orderDate);
     }
 
+    public bool SetRoomPrice(int roomTypeId, decimal price, DateTime startDate)
+    {
+        return _roomRepo.SetRoomPrice(roomTypeId,price,startDate);
+    }
+
+    public List<QR.RoomTypesWithPrice> GetAllRoomTypesWithPrice()
+    {
+       return _roomRepo.GetAllRoomTypesWithPrice(); 
+    }
+
 }

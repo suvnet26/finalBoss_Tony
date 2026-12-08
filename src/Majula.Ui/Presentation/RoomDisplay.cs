@@ -117,4 +117,47 @@ public class RoomDisplay
         Console.WriteLine($"Totalt antal bokade rumsposter: {bookedRooms.Count}");
     }
 
+    internal static void DisplayRoomTypesWithPrice(List<QR.RoomTypesWithPrice> roomTypes)
+    {
+        Console.Clear();
+        Console.WriteLine("================================================");
+        Console.WriteLine("      HOTEL MAJULA - AKTUELLA LISTPRISER");
+        Console.WriteLine("================================================");
+
+        Console.WriteLine($"{"ID",-5} {"Rumstyp",-20} {"Pris/natt"}");
+        Console.WriteLine("------------------------------------------------");
+
+        foreach (var room in roomTypes)
+        {
+            Console.Write($"{room.roomTypeId,-5} ");
+            Console.Write($"{room.roomType,-20} ");
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine($"{room.CurrentPrice:0.00} kr");
+            Console.ResetColor();
+        }
+
+        Console.WriteLine("------------------------------------------------");
+        Console.WriteLine("[0] Avbryt");
+        Console.WriteLine("================================================");
+    }
+
+    internal static void ConfirmRoomPrice(
+    QR.RoomTypesWithPrice room, decimal newPrice, DateTime startDate)
+    {
+        Console.Clear();
+        Console.WriteLine("================================================");
+        Console.WriteLine("       HOTEL MAJULA - BEKRÄFTA NYTT PRIS");
+        Console.WriteLine("================================================");
+        Console.WriteLine($"Rumstyp:       {room.roomType}");
+        Console.WriteLine($"Aktuellt pris: {room.CurrentPrice:F2} kr/natt");
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"Nytt pris:     {newPrice:F2} kr/natt");
+        Console.ResetColor();
+
+        Console.WriteLine($"Gäller från:   {startDate:yyyy-MM-dd}");
+        Console.WriteLine("================================================");
+    }
+
 }

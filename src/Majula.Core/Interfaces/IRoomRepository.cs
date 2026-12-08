@@ -10,4 +10,8 @@ public interface IRoomRepository
 
    List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate);
 
+   public bool SetRoomPrice(int roomTypeId, decimal price, DateTime startDate);
+
+   public List<QR.RoomTypesWithPrice> GetAllRoomTypesWithPrice();
+
 }

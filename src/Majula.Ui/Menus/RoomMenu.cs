@@ -28,7 +28,7 @@ public class RoomMenu
         Console.WriteLine("5. Uppdatera rum");
         Console.WriteLine("6. Ta rum ur drift/Återaktivera rum");
         Console.WriteLine("7. Hantera rumstyper");
-        Console.WriteLine("8. Hantera rumspriser");
+        Console.WriteLine("8. Ändra rumspriser");
         Console.WriteLine();
         Console.WriteLine("0. Tillbaka");
         Console.WriteLine("================================");
@@ -54,6 +54,26 @@ public class RoomMenu
             RoomDisplay.DisplayBookedRooms(bookedRoomsForPeriod);
             break;
 
+        case '8':
+            while (true)
+            {
+                List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
+                RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+                int roomTypeId = Helper.AskForIntInRange("Välj Rum:",0,rooms.Count);
+                if (roomTypeId == 0)
+                    break;
+
+                DateTime startDate = Helper.AskForDate("Ange: Datum när pris skall börja gälla");
+                decimal newPrice = Helper.AskForDecimal("Ange: Nytt Rums pris");
+                RoomDisplay.ConfirmRoomPrice(rooms[roomTypeId-1], newPrice,startDate);
+                bool confirmNewPrice = Helper.AskForYesOrNo("Korrekt Pris?");
+                if (confirmNewPrice == true)
+                    {
+                        _roomService.SetRoomPrice(roomTypeId,newPrice,startDate);
+                        break;
+                    }
+            }
+            break;
         default:
             break;
         }

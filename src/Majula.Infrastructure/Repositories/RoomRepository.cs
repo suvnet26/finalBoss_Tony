@@ -61,6 +61,7 @@ public class RoomRepository : IRoomRepository
 
     //addera orderDate för att få rätt pris
     public List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate)
+
     {
         using IDbConnection connection = db.CreateConnection();
 
@@ -85,5 +86,48 @@ public class RoomRepository : IRoomRepository
         ).ToList();
       
         return freeRooms;
+    }
+
+
+    public bool SetRoomPrice(int roomTypeId, decimal price, DateTime startDate)
+
+    {
+        using IDbConnection connection = db.CreateConnection();
+        
+        int newPrice = connection.Execute(
+        """
+        INSERT INTO RoomPrice (RoomTypeId,Price,StartDate)
+        VALUES (@roomTypeId,@price,@startDate);
+        """,new {roomTypeId,price,startDate}
+        );
+
+        if (newPrice == 1)
+            return true;
+        else
+            return false;
+    }
+
+    public List<QR.RoomTypesWithPrice> GetAllRoomTypesWithPrice()
+    {
+        using IDbConnection connection = db.CreateConnection();
+        
+        List<QR.RoomTypesWithPrice> allTypes = connection.Query<QR.RoomTypesWithPrice>(
+        """
+        SELECT  RoomType.Id AS roomTypeId,
+                RoomType.Name AS roomType, 
+                RoomPrice.Price AS CurrentPrice
+        FROM RoomType
+        JOIN RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
+        WHERE RoomPrice.StartDate = 
+                        (SELECT MAX(StartDate)
+                        FROM RoomPrice
+                        WHERE StartDate <= CURDATE()
+                        AND RoomTypeId = RoomType.Id)
+        ORDER BY RoomType.Id ASC ;
+        """
+        ).ToList();
+
+        return allTypes;
+
     }
 }
