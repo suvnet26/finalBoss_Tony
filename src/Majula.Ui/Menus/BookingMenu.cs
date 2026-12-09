@@ -48,6 +48,10 @@ public class BookingMenu
         case '1':
             BookingFlow(); 
             break; 
+
+        case '2':   
+            // Guest? selectedGuest =  SelectGuest()
+            break;
             
         default:
             break; 
@@ -55,7 +59,7 @@ public class BookingMenu
     }
     
 
-    private int SelectGuest()
+    private int SelectGuestForBooking()
     {
         while (true)
         {
@@ -154,7 +158,7 @@ public class BookingMenu
         while (true)
         {
             //Steg 1: Välj Gäst eller skapa en ny Gäst.
-            int guestId = SelectGuest();
+            int guestId = SelectGuestForBooking();
             Guest guest = _guestService.GetSingleGuest(guestId);
 
             //Steg 2: Välj Datum för vistelse.
@@ -167,6 +171,8 @@ public class BookingMenu
                 orderDate = DateTime.Today;
             else
                 orderDate = Helper.AskForDate("Ange Eget BokningsDatum:");
+
+            //while loop här då för multiplarumsbokningar!!!
 
             //Steg 4: Välj ett ledigt rum för vistelsen.
             QR.FreeRooms selectedRoom = SelectRoom(checkIn, checkOut, orderDate);

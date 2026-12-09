@@ -23,7 +23,7 @@ public class RoomMenu
         Console.WriteLine();
         Console.WriteLine("1. Visa alla rum");
         Console.WriteLine("2. Visa lediga rum");
-        Console.WriteLine("3. Visa upptagna rum");
+        Console.WriteLine("3. Visa alla bokade rum");
         Console.WriteLine("4. Lägg till nytt rum");
         Console.WriteLine("5. Ändra beskrivning i rumstyp");
         Console.WriteLine("6. Ta rum ur drift/Återaktivera rum");
@@ -60,26 +60,18 @@ public class RoomMenu
             break;
 
         case '5':
-            while (true)
-            {
-                List<QR.RoomTypesWithPrice> rooms =  _roomService.GetAllRoomTypesWithPrice();
-                RoomDisplay.DisplayRoomTypesWithPrice(rooms);
-                int roomType = Helper.AskForIntInRange("Välj typ av rum",0,rooms.Count);
-                if (roomType == 0)
-                    break;
-                QR.RoomTypesWithPrice selectedType = rooms[roomType - 1];
+            UpdateRoomDescriptionFlow();
+            break;
 
-                string newDescription = Helper.AskForNonEmptyString(
-                $"Rumstyp: {selectedType.roomType}\n" +
-                $"Nuvarande beskrivning: {selectedType.Description}\n" +
-                "Ange ny Beskrivning:");
-                
-                bool updateRoom = Helper.AskForYesOrNo($"Ny Beskrivning: {newDescription}\nSpara:");
-                if (updateRoom == true)
-                _roomService.UpdateDescription(roomType,newDescription);
-                    break; 
-            }
-           
+        case '6':
+            List<QR.AllRooms> r = _roomService.GetAllRooms();
+            RoomDisplay.DisplayAllRooms(r);
+            int selectedRoom = Helper.AskForIntInRange("Välj Rum:",0,r.Count);
+            if (selectedRoom == 0)
+                break;
+            
+            DateTime date = Helper.AskForDate("Dagens datum");
+
 
             break;
 
@@ -152,5 +144,31 @@ public class RoomMenu
             }
         }
     }
+
+    public void UpdateRoomDescriptionFlow()
+    {
+        while (true)
+        {
+            List<QR.RoomTypesWithPrice> rooms =  _roomService.GetAllRoomTypesWithPrice();
+            RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+            int roomType = Helper.AskForIntInRange("Välj typ av rum",0,rooms.Count);
+            if (roomType == 0)
+                break;
+            QR.RoomTypesWithPrice selectedType = rooms[roomType - 1];
+
+            string newDescription = Helper.AskForNonEmptyString(
+            $"Rumstyp: {selectedType.roomType}\n" +
+            $"Nuvarande beskrivning: {selectedType.Description}\n" +
+            "Ange ny Beskrivning:");
+            
+            bool updateRoom = Helper.AskForYesOrNo($"Ny Beskrivning: {newDescription}\nSpara:");
+            if (updateRoom == true)
+            _roomService.UpdateDescription(roomType,newDescription);
+                break; 
+        }
+    }
+    
+    
+    
  
 }

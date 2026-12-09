@@ -42,12 +42,14 @@ public class RoomDisplay
         Console.WriteLine("                  HOTEL MAJULA - RUMSÖVERSIKT");
         Console.WriteLine("============================================================");
 
-        Console.WriteLine($"{"Rum",-8} {"Typ",-15} {"Pris/natt",-15} {"Status"}");
+        Console.WriteLine($"{"Val",-6} {"Rum",-8} {"Typ",-15} {"Pris/natt",-15} {"Status"}");
         Console.WriteLine("------------------------------------------------------------");
+
+        int index = 1;
 
         foreach (var room in allRooms)
         {
-            Console.Write($"{room.Number,-8} {room.Name,-15} {room.Price,-12:0} kr ");
+            Console.Write($"{$"[{index}]",-6} {room.Number,-8} {room.Name,-15} {room.Price,-12:0} kr ");
 
             if (room.IsOperational)
             {
@@ -61,13 +63,12 @@ public class RoomDisplay
             }
 
             Console.ResetColor();
+            index++;
         }
 
         Console.WriteLine("------------------------------------------------------------");
         Console.WriteLine($"Totalt antal rum: {allRooms.Count}");
-
     }
-
 
     internal static void DisplayBookedRooms(List<QR.BookedRooms> bookedRooms)
     {
