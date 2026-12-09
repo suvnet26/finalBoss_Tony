@@ -55,6 +55,8 @@ public class BookingService
         return _bookingRepo.AddRoomToBooking(bookingId,roomId,checkIn,checkOut,pricePerNight);
     }
 
+    // public bool SetIsOperationalRoom()
+
     public bool CanChangeStatus(BookingStatus currentStatus, BookingStatus newStatus)
     {
         //Ny status här..

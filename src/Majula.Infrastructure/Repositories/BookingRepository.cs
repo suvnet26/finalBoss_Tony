@@ -35,9 +35,11 @@ public class BookingRepository : IBookingRepository
         using IDbConnection connection = db.CreateConnection();
         decimal price = connection.QuerySingle<decimal>(
         """
-        SELECT RoomToBooking.Price
-        FROM RoomToBooking
-        WHERE RoomToBooking.BookingId = @bookingId AND Room.Number = @roomNumber;
+        SELECT  RoomToBooking.Price
+        FROM    RoomToBooking
+        JOIN    Room On Room.Id = RoomToBooking.roomId
+        WHERE   RoomToBooking.BookingId = @bookingId 
+                AND Room.Number = @roomNumber;
         """,new {bookingId,roomNumber});
 
         return price;
@@ -50,8 +52,10 @@ public class BookingRepository : IBookingRepository
         using IDbConnection connection = db.CreateConnection();
         int roomAdded = connection.Execute(
         """  
-        INSERT INTO RoomToBooking (BookingId,RoomId,
-        BookedCheckIn,BookedCheckout,price,StatusId)
+        INSERT INTO     RoomToBooking (BookingId,RoomId,
+                        BookedCheckIn,
+                        BookedCheckout,
+                        price,StatusId)
         VALUES (@bookingId,@roomId,@checkIn,@checkOut,@pricePerNight,1);
         """,new {bookingId,roomId,checkIn,checkOut,pricePerNight}  
         );
@@ -68,10 +72,10 @@ public class BookingRepository : IBookingRepository
         SELECT  Booking.Id AS BookingId, 
                 COUNT(RoomToBooking.Id) AS BokadeRum, 
                 MIN(RoomToBooking.BookedCheckIn) AS FirstCheckIn 
-        FROM Booking
-        JOIN RoomToBooking ON RoomToBooking.BookingId = Booking.Id
-        WHERE Booking.GuestId = @guestId AND RoomToBooking.StatusId = 1
-        GROUP BY Booking.Id;
+        FROM    Booking
+        JOIN    RoomToBooking ON RoomToBooking.BookingId = Booking.Id
+        WHERE   Booking.GuestId = @guestId AND RoomToBooking.StatusId = 1
+        GROUP   BY Booking.Id;
         """, new {guestId}    
         ).ToList();
 
@@ -82,7 +86,7 @@ public class BookingRepository : IBookingRepository
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QR.BookedRoom> allRoomsInSingleBooking = connection.Query<QR.BookedRoom>
+        List<QR.BookedRoom> bookedRooms = connection.Query<QR.BookedRoom>
         (
         """
         SELECT  Room.Number AS RoomNumber,
@@ -93,15 +97,15 @@ public class BookingRepository : IBookingRepository
                 RoomToBooking.Price AS PricePerNight,
                 RoomToBooking.Id AS RTBId, 
                 RoomToBooking.StatusId
-        FROM RoomToBooking
-        JOIN Status ON Status.Id = RoomToBooking.StatusId
-        JOIN Room ON Room.Id = RoomToBooking.RoomId
-        JOIN RoomType ON RoomType.Id = Room.RoomTypeId
-        WHERE RoomToBooking.BookingId = @bookingId;
+        FROM    RoomToBooking
+        JOIN    Status ON Status.Id = RoomToBooking.StatusId
+        JOIN    Room ON Room.Id = RoomToBooking.RoomId
+        JOIN    RoomType ON RoomType.Id = Room.RoomTypeId
+        WHERE   RoomToBooking.BookingId = @bookingId;
         """, new {bookingId}
         ).ToList();
 
-        return allRoomsInSingleBooking;
+        return bookedRooms;
     }
 
     public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId)
@@ -110,9 +114,10 @@ public class BookingRepository : IBookingRepository
 
         int checkinRows = connection.Execute
         ("""
-        UPDATE RoomToBooking
-        SET RoomToBooking.ActualCheckIn = @actualCheckin , RoomToBooking.StatusId = @statusId
-        WHERE  RoomToBooking.Id = @rTBId;
+        UPDATE  RoomToBooking
+        SET     RoomToBooking.ActualCheckIn = @actualCheckin, 
+                RoomToBooking.StatusId = @statusId
+        WHERE   RoomToBooking.Id = @rTBId;
         """, new {rTBId, actualCheckin, statusId}
         );
 
@@ -124,24 +129,24 @@ public class BookingRepository : IBookingRepository
     {
         using IDbConnection connection = db.CreateConnection();
 
-        List<QueryRecords.CheckedInRoom> allCheckedInRooms = connection.Query<QueryRecords.CheckedInRoom>
+        List<QR.CheckedInRoom> allCheckedInRooms = connection.Query<QueryRecords.CheckedInRoom>
         (
             """
-            SELECT RoomToBooking.Id AS RTBId, 
-            RoomToBooking.BookingId, 
-            RoomToBooking.RoomId, 
-            Guest.FName, Guest.LName, 
-            Room.Number AS RoomNumber, 
-            RoomToBooking.BookedCheckIn, 
-            RoomToBooking.BookedCheckout, 
-            RoomToBooking.ActualCheckIn, 
-            RoomToBooking.Price AS PricePerNight,
-            RoomToBooking.StatusId
-            FROM RoomToBooking
-            JOIN Booking On Booking.Id = RoomToBooking.BookingId
-            JOIN Guest ON Guest.Id = Booking.GuestId
-            JOIN Room ON Room.Id = RoomToBooking.RoomId
-            WHERE StatusId = 2
+            SELECT  RoomToBooking.Id AS RTBId, 
+                    RoomToBooking.BookingId, 
+                    RoomToBooking.RoomId, 
+                    Guest.FName, Guest.LName, 
+                    Room.Number AS RoomNumber, 
+                    RoomToBooking.BookedCheckIn, 
+                    RoomToBooking.BookedCheckout, 
+                    RoomToBooking.ActualCheckIn, 
+                    RoomToBooking.Price AS PricePerNight,
+                    RoomToBooking.StatusId
+            FROM    RoomToBooking
+            JOIN    Booking On Booking.Id = RoomToBooking.BookingId
+            JOIN    Guest ON Guest.Id = Booking.GuestId
+            JOIN    Room ON Room.Id = RoomToBooking.RoomId
+            WHERE   StatusId = 2
             ORDER BY BookedCheckout ASC;
             """
         ).ToList();
@@ -158,10 +163,10 @@ public class BookingRepository : IBookingRepository
         int checkedOut = connection.Execute
         (
             """
-            UPDATE RoomToBooking
-            SET StatusId = 3,  
-                ActualCheckOut = @ActualCheckOut
-            WHERE Id = @RTBId AND StatusId = 2;
+            UPDATE  RoomToBooking
+            SET     StatusId = 3,  
+                    ActualCheckOut = @ActualCheckOut
+            WHERE   Id = @RTBId AND StatusId = 2;
             """, new {RTBId, actualCheckOut}
         );
 
