@@ -124,7 +124,6 @@ public class BookingRepository : IBookingRepository
         return checkinRows;
     }
 
-
     public List<QR.CheckedInRoom> GetCheckedInRooms()
     {
         using IDbConnection connection = db.CreateConnection();
@@ -177,6 +176,7 @@ public class BookingRepository : IBookingRepository
     }
 
     public bool LeaveReview(QR.CheckedInRoom room, string reviewStr, int rating)
+
     {
         using IDbConnection connection = db.CreateConnection();
 
@@ -194,6 +194,25 @@ public class BookingRepository : IBookingRepository
             return true;
         else
             return false;
-    }    
+    } 
+
+    public List<QR.GuestBooking> GetGuestAllBookings(int guestId)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        List<QR.GuestBooking> bookingsForSingleGuests = connection.Query<QR.GuestBooking>(
+        """
+        SELECT  Booking.Id AS BookingId, 
+                COUNT(RoomToBooking.Id) AS BokadeRum, 
+                MIN(RoomToBooking.BookedCheckIn) AS FirstCheckIn 
+        FROM    Booking
+        JOIN    RoomToBooking ON RoomToBooking.BookingId = Booking.Id
+        WHERE   Booking.GuestId = @guestId 
+        GROUP   BY Booking.Id;
+        """, new {guestId}    
+        ).ToList();
+
+        return bookingsForSingleGuests;
+    }   
 
 }

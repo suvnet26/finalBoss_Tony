@@ -37,10 +37,9 @@ public class BookingMenu
         Console.WriteLine("================================");
         Console.WriteLine();
         Console.WriteLine("1. Skapa bokning");
-        Console.WriteLine("2. Visa alla bokningar");
-        Console.WriteLine("3. Sök bokning");
-        Console.WriteLine("4. Ändra bokning");
-        Console.WriteLine("5. Avboka bokning");
+        Console.WriteLine("2. Visa en Gästs bokningar");
+        Console.WriteLine("3. Ändra bokning");
+        Console.WriteLine("4. Avboka bokning");
         Console.WriteLine();
         Console.WriteLine("0. Tillbaka");
         Console.WriteLine("================================");
@@ -55,8 +54,20 @@ public class BookingMenu
             break; 
 
         case '2':   
-            //Guest? selectedGuest = _guestmenu.SelectGuest();
+            Guest? selectedGuest = _guestmenu.SelectGuest();
 
+            if (selectedGuest != null)
+            {
+                int guestId = selectedGuest.Id;
+                List<QR.GuestBooking> bookings =  _bookingService.GetGuestAllBookings(guestId);
+                BookingDisplay.DisplayFoundBookings(bookings,selectedGuest);
+                int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
+                if (selectedBooking == 0)
+                    break;
+                List<QR.BookedRoom> rooms =  _bookingService.GetBookedRooms(selectedBooking);
+                BookingDisplay.DisplayBookedRooms(rooms);   
+                Helper.PauseToRead();
+            }
             break;
             
         default:

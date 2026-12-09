@@ -21,6 +21,8 @@ public interface IBookingRepository
     public bool CheckoutRoom(QR.CheckedInRoom room);
 
     public bool LeaveReview(QR.CheckedInRoom room, string reviewStr, int rating);
+
+    public List<QR.GuestBooking> GetGuestAllBookings(int guestId);
 }
 
 

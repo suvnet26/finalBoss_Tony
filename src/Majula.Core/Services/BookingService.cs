@@ -102,4 +102,9 @@ public class BookingService
     {
         return _bookingRepo.LeaveReview(room, reviewStr,rating);
     }
+
+    public List<QR.GuestBooking> GetGuestAllBookings(int guestId)
+    {
+        return _bookingRepo.GetGuestAllBookings(guestId);
+    }
 }
