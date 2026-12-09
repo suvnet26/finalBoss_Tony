@@ -25,7 +25,7 @@ public class RoomMenu
         Console.WriteLine("2. Visa lediga rum");
         Console.WriteLine("3. Visa upptagna rum");
         Console.WriteLine("4. Lägg till nytt rum");
-        Console.WriteLine("5. Uppdatera rum");
+        Console.WriteLine("5. Ändra beskrivning i rumstyp");
         Console.WriteLine("6. Ta rum ur drift/Återaktivera rum");
         Console.WriteLine("7. Hantera rumstyper");
         Console.WriteLine("8. Ändra rumspriser");
@@ -47,6 +47,7 @@ public class RoomMenu
             List<QR.FreeRooms> freeRooms = ShowFreeRooms();
             RoomDisplay.DisplayFreeRooms(freeRooms);
             break;
+
         case '3':
             DateTime checkIn = Helper.AskForDate("Datum Från");
             DateTime checkOut = Helper.AskForDate("Datum Till");
@@ -56,6 +57,30 @@ public class RoomMenu
 
         case '4':
             AddNewRoomFlow();
+            break;
+
+        case '5':
+            while (true)
+            {
+                List<QR.RoomTypesWithPrice> rooms =  _roomService.GetAllRoomTypesWithPrice();
+                RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+                int roomType = Helper.AskForIntInRange("Välj typ av rum",0,rooms.Count);
+                if (roomType == 0)
+                    break;
+                QR.RoomTypesWithPrice selectedType = rooms[roomType - 1];
+
+                string newDescription = Helper.AskForNonEmptyString(
+                $"Rumstyp: {selectedType.roomType}\n" +
+                $"Nuvarande beskrivning: {selectedType.Description}\n" +
+                "Ange ny Beskrivning:");
+                
+                bool updateRoom = Helper.AskForYesOrNo($"Ny Beskrivning: {newDescription}\nSpara:");
+                if (updateRoom == true)
+                _roomService.UpdateDescription(roomType,newDescription);
+                    break; 
+            }
+           
+
             break;
 
         case '8':

@@ -44,6 +44,7 @@ public class QueryRecords
     public record RoomTypesWithPrice(
         int roomTypeId,
         string roomType,
-        decimal CurrentPrice
+        decimal CurrentPrice,
+        string Description
     );
 }

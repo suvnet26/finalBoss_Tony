@@ -16,5 +16,5 @@ public interface IRoomRepository
 
    public int InsertNewRoom(int roomTypeId, int roomNumber);
     
-
+   public int UpdateDescription(int roomTypeId, string newDescription);
 }

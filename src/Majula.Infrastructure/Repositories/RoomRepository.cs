@@ -121,7 +121,8 @@ public class RoomRepository : IRoomRepository
         """
         SELECT  RoomType.Id AS roomTypeId,
                 RoomType.Name AS roomType, 
-                RoomPrice.Price AS CurrentPrice
+                RoomPrice.Price AS CurrentPrice,
+                RoomType.Description
         FROM RoomType
         JOIN RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
         WHERE RoomPrice.StartDate = 
@@ -152,5 +153,19 @@ public class RoomRepository : IRoomRepository
         );
 
         return insertComplete;
+    }
+
+    public int UpdateDescription(int roomTypeId, string newDescription)
+    {
+        using IDbConnection connection = db.CreateConnection();
+        int updateRows = connection.Execute(
+        """
+        UPDATE RoomType
+        SET Description = @newDescription
+        WHERE RoomType.Id = @roomTypeId;
+        """,new {roomTypeId,newDescription}
+        );
+
+        return updateRows;
     }
 }

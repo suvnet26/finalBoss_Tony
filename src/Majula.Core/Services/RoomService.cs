@@ -1,6 +1,7 @@
 using Majula.Core.Models;
 using Majula.Core.Interfaces;
 using QR = Majula.Core.Models.QueryRecords;
+using System.Diagnostics.CodeAnalysis;
 namespace Majula.Core.Services;
 
 public class RoomService
@@ -40,6 +41,11 @@ public class RoomService
     public int  InsertNewRoom(int roomTypeId, int roomNumber)
     {
         return _roomRepo.InsertNewRoom(roomTypeId,roomNumber);
+    }
+
+    public int UpdateDescription(int roomTypeId, string newDescription)
+    {
+        return _roomRepo.UpdateDescription(roomTypeId, newDescription);
     }
 
 }
