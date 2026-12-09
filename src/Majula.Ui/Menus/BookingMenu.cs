@@ -13,16 +13,21 @@ public class BookingMenu
     private readonly BookingService _bookingService;
     private readonly GuestService _guestService;
     private readonly RoomService _roomService;
+    private readonly GuestMenu _guestmenu;
+
 
     public BookingMenu(
         BookingService incomingBookingService,
         GuestService incomingGuestService,
-        RoomService incomingRoomService)
+        RoomService incomingRoomService,
+        GuestMenu incomingGuestMenu)
     {
+        _guestmenu = incomingGuestMenu;
         _bookingService = incomingBookingService;
         _guestService = incomingGuestService;
         _roomService = incomingRoomService;
     }
+
 
     public void ShowBookingMenu()
     {
@@ -50,7 +55,8 @@ public class BookingMenu
             break; 
 
         case '2':   
-            // Guest? selectedGuest =  SelectGuest()
+            //Guest? selectedGuest = _guestmenu.SelectGuest();
+
             break;
             
         default:
@@ -65,37 +71,29 @@ public class BookingMenu
         {
             Console.Clear();
             Console.WriteLine("Ny Bokning");
-            int guestId;
+            //int guestId;
+            Guest? selectedGuest;
             bool existingGuest = Helper.AskForYesOrNo("Har du varit gäst hos oss innan?");
 
             if(existingGuest == true)
             {
-                while (true)
-                {
-                    List <Guest> allGuests = _guestService.GetAllGuests();
-                    GuestDisplay.DisplayCustomers(allGuests);
-                    guestId = Helper.AskForInt("Välj Gäst Id:"); 
-                    bool checkGuestId = _guestService.GuestExist(guestId);
-                    if(checkGuestId == true)
-                        break;
-                    else
-                    {
-                        Console.WriteLine($"Gäst {guestId} är ej giltigt");
-                        Helper.PauseToRead();
-                    }
-                }
+                selectedGuest = _guestmenu.SelectGuest();
             }
             else
             {
                 Guest newGuest = GuestMenu.AddNewGuest();
-                guestId = _guestService.AddGuest(newGuest);
+                int newG = _guestService.AddGuest(newGuest);
+                selectedGuest = _guestService.GetSingleGuest(newG);
             }
 
-            Guest guest = _guestService.GetSingleGuest(guestId);
-            GuestDisplay.DisplayGuest(guest);
-            bool correct = Helper.AskForYesOrNo("Korrekt Gäst?");
-            if (correct == true)
-                    return guestId;  
+            if (selectedGuest != null)
+            {
+                GuestDisplay.DisplayGuest(selectedGuest);
+                bool correct = Helper.AskForYesOrNo("Korrekt Gäst?");
+           
+                if (correct == true)
+                    return selectedGuest.Id; 
+            }        
         }
     }
 
@@ -118,7 +116,6 @@ public class BookingMenu
                 Console.WriteLine("datum stämmer ej");
         } 
     }
-
 
     private QR.FreeRooms SelectRoom(DateTime checkIn, DateTime checkOut, DateTime orderDate)
     {
@@ -200,7 +197,6 @@ public class BookingMenu
             }
         } 
     }
-
 
     public int? SelectBooking(Guest guest)
     {

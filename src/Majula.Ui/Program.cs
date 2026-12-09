@@ -16,7 +16,7 @@ RoomMenu roomMenu = new(roomService);
 
 IBookingRepository bookingRepository = new BookingRepository();
 BookingService bookingService = new(bookingRepository);
-BookingMenu bookingMenu = new(bookingService,guestService,roomService);
+BookingMenu bookingMenu = new(bookingService,guestService,roomService,guestMenu);
 
 ReceptionMeny receptionMeny = new(bookingMenu,guestMenu,roomMenu,bookingService);
 
