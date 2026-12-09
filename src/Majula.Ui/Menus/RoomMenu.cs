@@ -55,24 +55,9 @@ public class RoomMenu
             break;
 
         case '8':
-            while (true)
-            {
-                List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
-                RoomDisplay.DisplayRoomTypesWithPrice(rooms);
-                int roomTypeId = Helper.AskForIntInRange("Välj Rum:",0,rooms.Count);
-                if (roomTypeId == 0)
-                    break;
-
-                DateTime startDate = Helper.AskForDate("Ange: Datum när pris skall börja gälla");
-                decimal newPrice = Helper.AskForDecimal("Ange: Nytt Rums pris");
-                RoomDisplay.ConfirmRoomPrice(rooms[roomTypeId-1], newPrice,startDate);
-                bool confirmNewPrice = Helper.AskForYesOrNo("Korrekt Pris?");
-                if (confirmNewPrice == true)
-                    {
-                        _roomService.SetRoomPrice(roomTypeId,newPrice,startDate);
-                        break;
-                    }
-            }
+            bool? updatePrice = ChangeRoomPrice();
+            if(updatePrice == true)
+                    Console.WriteLine("Pris Uppdaterat");
             break;
         default:
             break;
@@ -88,6 +73,28 @@ public class RoomMenu
         DateTime orderDate = checkIn;
         List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,orderDate);
         return freeRoomsForPeriod;
+    }
+
+    private bool? ChangeRoomPrice()
+    {
+        while (true)
+        {
+            List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
+            RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+            int roomTypeId = Helper.AskForIntInRange("Välj Rum:",0,rooms.Count);
+            if (roomTypeId == 0)
+                return null;
+
+            DateTime startDate = Helper.AskForDate("Ange: Datum när pris skall börja gälla");
+            decimal newPrice = Helper.AskForDecimal("Ange: Nytt Rums pris");
+            RoomDisplay.ConfirmRoomPrice(rooms[roomTypeId-1], newPrice,startDate);
+            bool confirmNewPrice = Helper.AskForYesOrNo("Korrekt Pris?");
+            if (confirmNewPrice == true)
+                {
+                    bool setprice = _roomService.SetRoomPrice(roomTypeId,newPrice,startDate);
+                    return setprice;
+                } 
+        }
     }
  
 }
