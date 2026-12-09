@@ -17,13 +17,18 @@ public class RoomRepository : IRoomRepository
 		List<QR.AllRooms> allRooms = connection.Query<QR.AllRooms>(
         """
         SELECT  Room.Number, 
-                RoomType.Name, 
-                RoomType.Description,
-                RoomPrice.Price, 
-                Room.IsOperational
+        RoomType.Name, 
+        RoomType.Description,
+        RoomPrice.Price, 
+        Room.IsOperational
         FROM Room
         JOIN RoomType ON Room.RoomTypeId = RoomType.Id
-        JOIN RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id;
+        JOIN RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
+        WHERE RoomPrice.StartDate = (   SELECT MAX(StartDate)
+                                        FROM RoomPrice
+                                        WHERE StartDate <= CURDATE()
+                                        AND RoomTypeId = RoomType.Id)   
+        Order by Room.Number ASC ;
         """
         ).ToList();
 
