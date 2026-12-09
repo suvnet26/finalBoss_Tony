@@ -45,17 +45,12 @@ public class GuestMenu
             break;
         
         case '3':
-            while (true)
-            {
-                Guest? selectedGuest = SelectGuest();
-
-                if (selectedGuest != null)
+            Guest? selectedGuest = SelectGuest();
+            if(selectedGuest != null)
                 {
                     GuestDisplay.DisplayGuest(selectedGuest);
-                    break;
-                }    
-            }
-            Helper.PauseToRead();
+                    Helper.PauseToRead();
+                }
             break;
         default:
             break;
