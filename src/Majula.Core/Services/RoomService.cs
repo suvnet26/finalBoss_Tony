@@ -37,4 +37,9 @@ public class RoomService
        return _roomRepo.GetAllRoomTypesWithPrice(); 
     }
 
+    public int  InsertNewRoom(int roomTypeId, int roomNumber)
+    {
+        return _roomRepo.InsertNewRoom(roomTypeId,roomNumber);
+    }
+
 }

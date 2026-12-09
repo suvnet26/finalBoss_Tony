@@ -14,4 +14,7 @@ public interface IRoomRepository
 
    public List<QR.RoomTypesWithPrice> GetAllRoomTypesWithPrice();
 
+   public int InsertNewRoom(int roomTypeId, int roomNumber);
+    
+
 }

@@ -24,7 +24,7 @@ public class RoomMenu
         Console.WriteLine("1. Visa alla rum");
         Console.WriteLine("2. Visa lediga rum");
         Console.WriteLine("3. Visa upptagna rum");
-        Console.WriteLine("4. Lägg till rum");
+        Console.WriteLine("4. Lägg till nytt rum");
         Console.WriteLine("5. Uppdatera rum");
         Console.WriteLine("6. Ta rum ur drift/Återaktivera rum");
         Console.WriteLine("7. Hantera rumstyper");
@@ -54,6 +54,10 @@ public class RoomMenu
             RoomDisplay.DisplayBookedRooms(bookedRoomsForPeriod);
             break;
 
+        case '4':
+            AddNewRoomFlow();
+            break;
+
         case '8':
             bool? updatePrice = ChangeRoomPrice();
             if(updatePrice == true)
@@ -76,6 +80,7 @@ public class RoomMenu
     }
 
     private bool? ChangeRoomPrice()
+
     {
         while (true)
         {
@@ -94,6 +99,32 @@ public class RoomMenu
                     bool setprice = _roomService.SetRoomPrice(roomTypeId,newPrice,startDate);
                     return setprice;
                 } 
+        }
+    }
+
+    public void AddNewRoomFlow()
+    {
+    while (true)
+        {
+            List<QR.RoomTypesWithPrice> rooms =  _roomService.GetAllRoomTypesWithPrice();
+            RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+            int roomType = Helper.AskForIntInRange("Välj typ av rum",0,rooms.Count);
+            if (roomType == 0)
+                break;
+            int roomNumber = Helper.AskForIntInRange("Sätt ett Rumsnummer:",100,999);
+            int roomInserted = _roomService.InsertNewRoom(roomType,roomNumber);
+            if(roomInserted == 1)
+            {
+                Console.WriteLine("Nytt Rum Inlagt");
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Rum EJ Inlagt");
+                bool newTry = Helper.AskForYesOrNo("Nytt försök ?");
+                if (newTry == false)
+                    break;
+            }
         }
     }
  

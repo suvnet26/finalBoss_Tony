@@ -113,6 +113,7 @@ public class RoomRepository : IRoomRepository
     }
 
     public List<QR.RoomTypesWithPrice> GetAllRoomTypesWithPrice()
+
     {
         using IDbConnection connection = db.CreateConnection();
         
@@ -134,5 +135,22 @@ public class RoomRepository : IRoomRepository
 
         return allTypes;
 
+    }
+
+    public int InsertNewRoom(int roomTypeId, int roomNumber)
+    {
+        using IDbConnection connection = db.CreateConnection();
+        int insertComplete = connection.Execute(
+        """
+        INSERT INTO Room (Number, RoomTypeId, IsOperational)
+        SELECT @roomNumber, @RoomTypeId, 1
+        WHERE NOT EXISTS (
+        SELECT 1
+        FROM Room
+        WHERE Number = @roomNumber );
+        """, new {roomTypeId, roomNumber}
+        );
+
+        return insertComplete;
     }
 }
