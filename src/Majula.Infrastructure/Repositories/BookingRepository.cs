@@ -30,20 +30,6 @@ public class BookingRepository : IBookingRepository
             return 0;
     }
 
-    public decimal GetRoomPricePerNight(int bookingId,int roomNumber)
-    {
-        using IDbConnection connection = db.CreateConnection();
-        decimal price = connection.QuerySingle<decimal>(
-        """
-        SELECT  RoomToBooking.Price
-        FROM    RoomToBooking
-        JOIN    Room On Room.Id = RoomToBooking.roomId
-        WHERE   RoomToBooking.BookingId = @bookingId 
-                AND Room.Number = @roomNumber;
-        """,new {bookingId,roomNumber});
-
-        return price;
-    }
 
     public int AddRoomToBooking(int bookingId, 
     int roomId, DateTime checkIn, DateTime checkOut,
