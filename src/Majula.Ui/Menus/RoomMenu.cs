@@ -8,9 +8,12 @@ public class RoomMenu
 {   
     private readonly RoomService _roomService;
 
-    public RoomMenu(RoomService incomingRoomService)
+    private readonly BookingService _bookingService;
+
+    public RoomMenu(RoomService incomingRoomService, BookingService incomingBookingService)
     {
         _roomService = incomingRoomService;
+        _bookingService = incomingBookingService;
     }
 
 
@@ -89,11 +92,26 @@ public class RoomMenu
     
     internal List<QR.FreeRooms> ShowFreeRooms()
     {
-        DateTime checkIn = Helper.AskForDate("Datum Från");
-        DateTime checkOut = Helper.AskForDate("Datum Till");
-        DateTime orderDate = checkIn;
-        List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,orderDate);
-        return freeRoomsForPeriod;
+        while (true)
+        {
+            Console.Clear();
+            DateTime checkIn = Helper.AskForDate("Datum Från");
+            DateTime checkOut = Helper.AskForDate("Datum Till");
+            bool validDate =_bookingService.ValidDateCheck(checkIn,checkOut);
+            if(validDate == true)
+            {
+                List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,checkIn);
+                return freeRoomsForPeriod;
+            }
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Utchecking måste ligga efter Incheckning:");
+            Console.WriteLine("Du har angett:");
+            Console.WriteLine($"Incheckning: {checkIn:yyyy.MM.dd}");
+            Console.WriteLine($"Utchecking: {checkOut:yyyy.MM.dd}");
+            Console.WriteLine("Försök igen");
+            Console.ResetColor();
+            Helper.PauseToRead();
+        } 
     }
 
     private bool? ChangeRoomPrice()
