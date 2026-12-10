@@ -10,26 +10,63 @@ public class BookingRepository : IBookingRepository
 {
     private DbConnectionCentral db = new();
 
-    public int MakeBookingOnDb(int guestId,DateTime orderDate)
+    public bool CreateBookingWithRoom( int guestId,    DateTime orderDate, 
+                                            int roomId,     DateTime checkIn, 
+                                            DateTime checkOut,  decimal pricePerNight)
     {
         using IDbConnection connection = db.CreateConnection();
         connection.Open();
-        int booking = connection.Execute
-        ("""
-        INSERT INTO Booking (GuestId,OrderDate,Paid)
-        VALUES (@guestId,@orderDate,0);
-        """, new {guestId,orderDate }
-        );
 
-        if(booking == 1)
+        using IDbTransaction bookingProcess = connection.BeginTransaction();
+
+        int bookingId;
+        int roomAdded;
+        try
         {
-            int bookingId = connection.QuerySingle<int>("SELECT LAST_INSERT_ID();");
-            return bookingId;
-        } 
-        else
-            return 0;
-    }
+            int booking = connection.Execute
+            ("""
+            INSERT INTO Booking (GuestId,OrderDate,Paid)
+            VALUES (@guestId,@orderDate,0);
+            """, new {guestId,orderDate },bookingProcess
+            );
 
+            if (booking == 1)
+            {
+                bookingId = connection.QuerySingle<int>("SELECT LAST_INSERT_ID();",transaction: bookingProcess);
+            
+                roomAdded = connection.Execute(
+                """  
+                INSERT INTO     RoomToBooking (BookingId,RoomId,
+                                BookedCheckIn,
+                                BookedCheckout,
+                                price,StatusId)
+                VALUES (@bookingId,@roomId,@checkIn,@checkOut,@pricePerNight,1);
+                """,new {bookingId,roomId,checkIn,checkOut,pricePerNight},bookingProcess 
+                );
+
+                if (roomAdded == 1)
+                {
+                    bookingProcess.Commit();
+                    return true;
+                }
+                else
+                {
+                    bookingProcess.Rollback();
+                    return false;
+                }     
+            }
+            else
+            {
+                bookingProcess.Rollback();
+                return false;
+            }
+        }
+        catch (Exception)
+        {
+            bookingProcess.Rollback();
+            throw;
+        }
+    }
 
     public int AddRoomToBooking(int bookingId, 
     int roomId, DateTime checkIn, DateTime checkOut,

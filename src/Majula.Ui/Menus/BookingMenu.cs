@@ -112,8 +112,8 @@ public class BookingMenu
     {
         while (true)
         {
-            DateTime checkIn = Helper.AskForDate("Ange: InCheckningsDatum");
-            DateTime checkOut = Helper.AskForDate("Ange: UtCheckningsDatum");
+            DateTime checkIn = Helper.AskForDate("Ange: Checkin");
+            DateTime checkOut = Helper.AskForDate("Ange: Checkout");
               
             bool validDate = _bookingService.ValidDateCheck(checkIn,checkOut);
             if (validDate == true)
@@ -197,9 +197,10 @@ public class BookingMenu
             //Steg 7: Om allt var OK så körs två querys mot dbn !
             if (confirmBooking == true)
             {
-                int bookingId = _bookingService.MakeBookingOnDb(guestId,orderDate);
-                int bonfire = _bookingService.AddRoomToBooking(bookingId,selectedRoom.RoomId,checkIn,checkOut,roomPrice);
-                if(bonfire != 0)
+                bool bonfireLit = _bookingService.CreateBookingWithRoom(
+                                    guestId,orderDate,selectedRoom.RoomId,
+                                    checkIn,checkOut,roomPrice);
+                if(bonfireLit == true)
                 {
                     Console.WriteLine("🔥");
                     Helper.PauseToRead();

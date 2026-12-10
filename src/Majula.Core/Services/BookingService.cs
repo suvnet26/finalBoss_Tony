@@ -35,11 +35,6 @@ public class BookingService
         return totalCost;
     }
 
-    public int MakeBookingOnDb(int guestId,DateTime orderDate)
-    {
-        return _bookingRepo.MakeBookingOnDb(guestId,orderDate);
-    }
-
     public bool CheckPrice(decimal roomPrice)
     {
         if(roomPrice >= 0)
@@ -116,5 +111,12 @@ public class BookingService
     public List<QR.Review> GetLatestReviews()
     {
         return _bookingRepo.GetLatestReviews();
+    }
+
+    public bool CreateBookingWithRoom( int guestId,    DateTime orderDate, 
+                                            int roomId,     DateTime checkIn, 
+                                            DateTime checkOut,  decimal pricePerNight)
+    {
+        return _bookingRepo.CreateBookingWithRoom(guestId,orderDate,roomId,checkIn,checkOut,pricePerNight);
     }
 }
