@@ -31,20 +31,15 @@ public class ReceptionMeny
     {
         while (true)
         {
-            decimal avgRating = _bookingService.GetRatingScore();
-
             Console.Clear();
             
             Console.WriteLine("=====================================");
             Console.WriteLine("       HOTEL MAJULA - RECEPTION");
             Console.WriteLine("=====================================");
 
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            if (avgRating == 0)
-                Console.WriteLine("       Inga recensioner ännu");
-            else
-                Console.WriteLine($"       ★ Gästbetyg: {avgRating:0.0} / 5");
-            Console.ResetColor();
+            DisplayRating();
+
+            DisplayRandomReview();
 
             Console.WriteLine("=====================================");
             Console.WriteLine();
@@ -180,5 +175,47 @@ public class ReceptionMeny
         }
     }
 
+    private void DisplayRandomReview()
+
+    {
+        int randomNr;
+        List<QR.Review> reviews = _bookingService.GetLatestReviews();
+        if(reviews.Count == 0)
+            Console.WriteLine("Inga recensioner funna :( ");
+        else
+        {
+            randomNr = Helper.RandomNumber(0,reviews.Count-1);
+             QR.Review review = reviews[randomNr];
+
+            Console.WriteLine("=====================================");
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.WriteLine("            RÖSTER FRÅN VÅRA GÄSTER");
+            Console.ResetColor();
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($" {new string('★', review.Rating)}{new string('☆', 5 - review.Rating)}");
+            Console.ResetColor();
+
+            Console.WriteLine($" \"{review.Comment}\"");
+
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.WriteLine($" - {review.FName} {review.LName}");
+            Console.WriteLine($"   {review.ReviewDate:yyyy-MM-dd}");
+            Console.ResetColor();
+
+            Console.WriteLine("=====================================");  
+        }       
+    }
+
+    private void DisplayRating()
+    {
+        decimal avgRating = _bookingService.GetRatingScore();
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        if (avgRating == 0)
+            Console.WriteLine("       Inga recensioner ännu");
+        else
+            Console.WriteLine($"       ★ Gästbetyg: {avgRating:0.0} / 5");
+        Console.ResetColor();
+    }
 
 }

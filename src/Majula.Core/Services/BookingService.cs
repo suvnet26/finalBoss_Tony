@@ -112,4 +112,9 @@ public class BookingService
     {
         return _bookingRepo.GetRatingScore();
     }
+
+    public List<QR.Review> GetLatestReviews()
+    {
+        return _bookingRepo.GetLatestReviews();
+    }
 }

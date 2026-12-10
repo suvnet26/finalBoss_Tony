@@ -25,6 +25,8 @@ public interface IBookingRepository
     public List<QR.GuestBooking> GetGuestAllBookings(int guestId);
 
     public decimal GetRatingScore();
+
+    public List<QR.Review> GetLatestReviews();
 }
 
 

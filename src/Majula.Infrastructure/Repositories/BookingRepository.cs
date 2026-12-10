@@ -217,6 +217,7 @@ public class BookingRepository : IBookingRepository
     }  
 
     public decimal GetRatingScore()
+
     {
         using IDbConnection connection = db.CreateConnection();
 
@@ -224,13 +225,31 @@ public class BookingRepository : IBookingRepository
         """
         SELECT AVG (Review.Rating) AS Medelbetyg
         FROM Review;
-        """
-        );
+        """);
 
         if (avgRating == null)
             return 0;
         else
             return avgRating.Value;
     } 
+
+    public List<QR.Review> GetLatestReviews()
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        List<QR.Review> reviews = connection.Query<QR.Review>(
+        """
+        SELECT Guest.FName, Guest.LName, Review.Comment, Review.Rating, Review.ReviewDate
+        FROM Guest
+        JOIN Booking On Booking.GuestId = Guest.Id
+        JOIN Review On Review.BookingId = Booking.Id
+        ORDER BY  ReviewDate DESC, Review.BookingId DESC 
+        LIMIT 20;
+        """
+        ).ToList(); 
+
+        return reviews;
+    }
+
 
 }

@@ -39,12 +39,18 @@ public class QueryRecords
         DateTime BookedCheckIn, DateTime BookedCheckout,
         DateTime ActualCheckIn,
         decimal PricePerNight,
-        int StatusId);
+        int StatusId );
 
     public record RoomTypesWithPrice(
         int roomTypeId,
         string roomType,
         decimal CurrentPrice,
-        string Description
-    );
+        string Description );
+
+    public record Review(
+        string FName,
+        string LName,
+        string Comment,
+        int Rating,
+        DateTime ReviewDate );
 }
