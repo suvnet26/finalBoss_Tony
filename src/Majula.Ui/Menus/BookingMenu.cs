@@ -64,7 +64,7 @@ public class BookingMenu
                 int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
                 if (selectedBooking == 0)
                     break;
-                List<QR.BookedRoom> rooms =  _bookingService.GetBookedRooms(selectedBooking);
+                List<QR.BookedRoom> rooms =  _bookingService.GetBookedRooms(bookings[selectedBooking-1].BookingId);
                 BookingDisplay.DisplayBookedRooms(rooms);   
                 Helper.PauseToRead();
             }
