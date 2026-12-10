@@ -197,12 +197,25 @@ public class BookingMenu
             //Steg 7: Om allt var OK så körs två querys mot dbn !
             if (confirmBooking == true)
             {
-                bool bonfireLit = _bookingService.CreateBookingWithRoom(
-                                    guestId,orderDate,selectedRoom.RoomId,
-                                    checkIn,checkOut,roomPrice);
-                if(bonfireLit == true)
+                try
                 {
-                    Console.WriteLine("🔥");
+                    bool bonfireLit = _bookingService.CreateBookingWithRoom(
+                                        guestId,orderDate,selectedRoom.RoomId,
+                                        checkIn,checkOut,roomPrice);
+                    if(bonfireLit == true)
+                    {
+                        Console.WriteLine("🔥");
+                        Helper.PauseToRead();
+                        break;
+                    }
+                }
+                catch(Exception)
+                {
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    Console.WriteLine("🛑 Bokning Misslyckad 🛑 ");
+                    Console.WriteLine("Inget har sparats, pröva igen");
+                    Console.WriteLine("Vid upprepade fel kontakta Lasse på IT");
+                    Console.ResetColor();
                     Helper.PauseToRead();
                     break;
                 }

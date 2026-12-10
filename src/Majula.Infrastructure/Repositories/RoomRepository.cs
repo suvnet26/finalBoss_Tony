@@ -65,7 +65,6 @@ public class RoomRepository : IRoomRepository
         return bookedRooms;
     }
 
-    //addera orderDate för att få rätt pris
     public List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate)
 
     {
@@ -93,7 +92,6 @@ public class RoomRepository : IRoomRepository
       
         return freeRooms;
     }
-
 
     public bool SetRoomPrice(int roomTypeId, decimal price, DateTime startDate)
 
