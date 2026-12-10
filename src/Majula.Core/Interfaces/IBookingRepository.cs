@@ -23,6 +23,8 @@ public interface IBookingRepository
     public bool LeaveReview(QR.CheckedInRoom room, string reviewStr, int rating);
 
     public List<QR.GuestBooking> GetGuestAllBookings(int guestId);
+
+    public decimal GetRatingScore();
 }
 
 

@@ -31,11 +31,22 @@ public class ReceptionMeny
     {
         while (true)
         {
-            Console.Clear();
+            decimal avgRating = _bookingService.GetRatingScore();
 
-            Console.WriteLine("================================");
+            Console.Clear();
+            
+            Console.WriteLine("=====================================");
             Console.WriteLine("       HOTEL MAJULA - RECEPTION");
-            Console.WriteLine("================================");
+            Console.WriteLine("=====================================");
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            if (avgRating == 0)
+                Console.WriteLine("       Inga recensioner ännu");
+            else
+                Console.WriteLine($"       ★ Gästbetyg: {avgRating:0.0} / 5");
+            Console.ResetColor();
+
+            Console.WriteLine("=====================================");
             Console.WriteLine();
             Console.WriteLine("1. Skapa bokning");
             Console.WriteLine("2. Hantera bokningar");
@@ -46,7 +57,7 @@ public class ReceptionMeny
             Console.WriteLine("7. Hantera rum");
             Console.WriteLine();
             Console.WriteLine("0. Avsluta");
-            Console.WriteLine("================================");
+            Console.WriteLine("=====================================");
             Console.Write("Välj alternativ: ");
         
             ConsoleKeyInfo choice = Console.ReadKey(true);

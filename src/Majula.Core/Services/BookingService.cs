@@ -107,4 +107,9 @@ public class BookingService
     {
         return _bookingRepo.GetGuestAllBookings(guestId);
     }
+
+    public decimal GetRatingScore()
+    {
+        return _bookingRepo.GetRatingScore();
+    }
 }

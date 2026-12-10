@@ -197,6 +197,7 @@ public class BookingRepository : IBookingRepository
     } 
 
     public List<QR.GuestBooking> GetGuestAllBookings(int guestId)
+
     {
         using IDbConnection connection = db.CreateConnection();
 
@@ -213,6 +214,23 @@ public class BookingRepository : IBookingRepository
         ).ToList();
 
         return bookingsForSingleGuests;
-    }   
+    }  
+
+    public decimal GetRatingScore()
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        decimal? avgRating = connection.QuerySingle<decimal?>(
+        """
+        SELECT AVG (Review.Rating) AS Medelbetyg
+        FROM Review;
+        """
+        );
+
+        if (avgRating == null)
+            return 0;
+        else
+            return avgRating.Value;
+    } 
 
 }
