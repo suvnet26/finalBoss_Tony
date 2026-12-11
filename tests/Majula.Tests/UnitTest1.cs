@@ -4,6 +4,8 @@ using Majula.Infrastructure.Repositories;
 using Majula.Infrastructure.DbConnection;
 using Majula.Core.Enums;
 using HelperLib;
+using Majula.Tests.Fakes;
+using Majula.Core.Models;
 
 
 namespace Majula.Tests;
@@ -66,52 +68,80 @@ public class HotelMajulaTests
         int actual = bookingService.NumberOfNights(cIn,cOut);
 
         //Assert
-        Assert.Equal(expected,actual);
-       
+        Assert.Equal(expected,actual); 
     }
 
 
-        [Theory]
-        [InlineData(BookingStatus.CheckedIn,BookingStatus.CheckedOut,true)]
-        [InlineData(BookingStatus.Reserved,BookingStatus.Cancelled,true)]
-        [InlineData(BookingStatus.Reserved,BookingStatus.CheckedIn,true)]
-        [InlineData(BookingStatus.Reserved,BookingStatus.CheckedOut,false)]
-        [InlineData(BookingStatus.CheckedOut,BookingStatus.CheckedIn,false)]
-        [InlineData(BookingStatus.CheckedIn,BookingStatus.Reserved,false)]
-        [InlineData(BookingStatus.Cancelled,BookingStatus.Cancelled,false)]
-        [InlineData(BookingStatus.CheckedOut,BookingStatus.Cancelled,false)]
+    [Theory]
+    [InlineData(BookingStatus.CheckedIn,BookingStatus.CheckedOut,true)]
+    [InlineData(BookingStatus.Reserved,BookingStatus.Cancelled,true)]
+    [InlineData(BookingStatus.Reserved,BookingStatus.CheckedIn,true)]
+    [InlineData(BookingStatus.Reserved,BookingStatus.CheckedOut,false)]
+    [InlineData(BookingStatus.CheckedOut,BookingStatus.CheckedIn,false)]
+    [InlineData(BookingStatus.CheckedIn,BookingStatus.Reserved,false)]
+    [InlineData(BookingStatus.Cancelled,BookingStatus.Cancelled,false)]
+    [InlineData(BookingStatus.CheckedOut,BookingStatus.Cancelled,false)]
 
-        public void Test_CanChangeStatus(
-            BookingStatus currentStatus, 
-            BookingStatus newStatus,
-            bool actual)
-        {
-            //Arrange
-            IBookingRepository bookingRepository = new BookingRepository();
-            BookingService bookingService = new(bookingRepository);
-            //Act
-            bool expected = bookingService.CanChangeStatus(currentStatus,newStatus);
-            //Assert
-            Assert.Equal(expected,actual);
-        }
+    public void Test_CanChangeStatus(
+        BookingStatus currentStatus, 
+        BookingStatus newStatus,
+        bool actual)
+    {
+        //Arrange
+        IBookingRepository bookingRepository = new BookingRepository();
+        BookingService bookingService = new(bookingRepository);
+        //Act
+        bool expected = bookingService.CanChangeStatus(currentStatus,newStatus);
+        //Assert
+        Assert.Equal(expected,actual);
+    }
 
-
+    [Theory]
+    [InlineData(1,true)]
+    [InlineData(2,true)]
+    [InlineData(4,false)]
+    
+    public void Test_GuestExist(int guestId,bool actual)
+    {
+        //Arrange
+        IGuestRepository gRepo = new FakeGuestRepo();
+        GuestService guestService = new(gRepo);
+        //Act
+        bool expected = guestService.GuestExist(guestId);
+        //Assert
+        Assert.Equal(expected, actual);
+    }
 
     // [Theory]
-    // [InlineData(1,true)]
-    // [InlineData(3,true)]
-    // [InlineData(10000,false)]
-    
-    // public void Test_IfGuestExistOnDb(int guestId,bool expected)
+    // [InlineData("Test1",0,10,"11\n5\n",5)]
+    // [InlineData("Test2",0,10,"10\n",10)]
+    // [InlineData("Test3",0,10,"9\n",9)]
+    // [InlineData("Test4",0,10,"-1\n-2\n100\n7\n",7)]
+
+    // public void Test_AskForIntInRange(string questionHere,int minValue, int maxValue)
     // {
+    //     try
+    //     {
+            
+    //     }
+    //     catch (System.Exception)
+    //     {
+            
+    //         throw;
+    //     }
+    //     finally
+    //     {
+            
+    //     }
     //     //Arrange
-    //     IGuestRepository guestRepository = new GuestRepository();
-    //     using IDbConnection connection = db.CreateConnection();
-        
+    //     using (var reader = new StringReader("11\n5\n"))
     //     //Act
-    //     bool actual = guestRepository.GuestExist(guestId);
+    //     Console.SetIn(reader);
+    //     Helper.AskForIntInRange("Test",0,10);
     //     //Assert
-    //     Assert.Equal(expected,actual);
+        
     // }
+
+
 
 }

@@ -4,7 +4,7 @@ namespace Majula.Core.Models;
 
 public class Guest
 {
-    public int Id { get; private set; }
+    public int Id { get; set; }
     public string FName { get; set; }
     public string LName { get; set; }
     public string  Adress { get; set; }
