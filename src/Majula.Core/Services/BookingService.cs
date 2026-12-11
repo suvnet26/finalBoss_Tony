@@ -22,7 +22,7 @@ public class BookingService
         return _bookingRepo.CreateBookingWithRoom(guestId,orderDate,roomId,checkIn,checkOut,pricePerNight);
     }
 
-    public int AddRoomToBooking(int bookingId, 
+    public bool AddRoomToBooking(int bookingId, 
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal pricePerNight)
     {

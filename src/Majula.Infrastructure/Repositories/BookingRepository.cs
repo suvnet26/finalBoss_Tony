@@ -10,9 +10,6 @@ public class BookingRepository : IBookingRepository
 {
     private DbConnectionCentral db = new();
 
-    //Metod med Transaction som skapar en bokning och sen lägger till ett
-    //rum till bokningen skulle något faila så körs en Rollback 
-    //inget händer på Dbn och ett fel skickas tillbaka till användaren.
     public bool CreateBookingWithRoom( int guestId,    DateTime orderDate, 
                                             int roomId,     DateTime checkIn, 
                                             DateTime checkOut,  decimal pricePerNight)
@@ -73,7 +70,7 @@ public class BookingRepository : IBookingRepository
 
 
 
-    public int AddRoomToBooking(int bookingId, 
+    public bool AddRoomToBooking(int bookingId, 
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal pricePerNight)
     {
@@ -88,7 +85,10 @@ public class BookingRepository : IBookingRepository
         """,new {bookingId,roomId,checkIn,checkOut,pricePerNight}  
         );
 
-        return roomAdded;
+        if(roomAdded == 1)
+            return true;
+        else 
+            return false;
     }
 
     public List<QR.GuestBooking> GetGuestBookings(int guestId)
@@ -225,7 +225,6 @@ public class BookingRepository : IBookingRepository
     } 
 
     public List<QR.GuestBooking> GetGuestAllBookings(int guestId)
-
     {
         using IDbConnection connection = db.CreateConnection();
 
@@ -245,7 +244,6 @@ public class BookingRepository : IBookingRepository
     }  
 
     public decimal GetRatingScore()
-
     {
         using IDbConnection connection = db.CreateConnection();
 
