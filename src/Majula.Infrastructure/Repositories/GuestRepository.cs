@@ -24,22 +24,13 @@ public class GuestRepository : IGuestRepository
         return guestId;
 	}
 
-	public List<Guest> GetGuests()
+	public List<Guest> GetAllGuests()
 	{
 		using IDbConnection connection = db.CreateConnection();
 	
 		List<Guest> allG = connection.Query<Guest>(
 		"""
-		SELECT 	Id,
-				FName,
-				LName,
-				Adress,
-				Home,
-				Email,
-				Phone,
-				Member
-		FROM Guest
-		ORDER BY Id Asc
+		Call AllGuests;
 		"""
 		).ToList();
 

@@ -18,7 +18,7 @@ public class GuestService
 
     public List<Guest> GetAllGuests()
     {
-        return _guestRepo.GetGuests();
+        return _guestRepo.GetAllGuests();
     }
 
     public Guest GetSingleGuest(int guestId)

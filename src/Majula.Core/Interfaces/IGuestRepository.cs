@@ -6,7 +6,7 @@ public interface IGuestRepository
 {
     int AddGuest(Guest guest);
 
-    List<Guest> GetGuests();
+    List<Guest> GetAllGuests();
     
     Guest GetSingleGuest(int guestId);
 

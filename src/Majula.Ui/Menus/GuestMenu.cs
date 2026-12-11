@@ -41,7 +41,6 @@ public class GuestMenu
         case '2':
             List <Guest> allGuests = _guestService.GetAllGuests();
             GuestDisplay.DisplayCustomers(allGuests);
-            Helper.PauseToRead();
             break;
         
         case '3':
