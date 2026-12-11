@@ -21,7 +21,7 @@ public class RoomRepository : IRoomRepository
         RoomType.Description,
         RoomPrice.Price, 
         Room.IsOperational,
-        Room.Id
+        Room.Id AS RoomId
         FROM Room
         JOIN RoomType ON Room.RoomTypeId = RoomType.Id
         JOIN RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
