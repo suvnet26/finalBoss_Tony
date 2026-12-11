@@ -6,7 +6,6 @@ namespace Majula.Tests.Fakes;
 
 public class FakeGuestRepo : IGuestRepository
 {
-    
 	public int AddGuest(Guest guest) => throw new NotImplementedException();
 
 	public List<Guest> GetAllGuests() => throw new NotImplementedException();

@@ -14,33 +14,12 @@ public class BookingService
         _bookingRepo = incomingRepo;
     }
 
-    public bool ValidDateCheck(DateTime checkIn, DateTime checkOut)
+    //Passthrough
+    public bool CreateBookingWithRoom( int guestId,    DateTime orderDate, 
+                                            int roomId,     DateTime checkIn, 
+                                            DateTime checkOut,  decimal pricePerNight)
     {
-        if(checkIn < checkOut)
-            return true;
-        else
-            return false;
-    }
-
-    public int NumberOfNights(DateTime checkIn, DateTime checkOut)
-    {
-        TimeSpan nights = checkOut - checkIn;
-
-        return nights.Days;
-    }
-
-    public decimal CalculateTotalCost(int nights, decimal bookedPrice)
-    {
-        decimal totalCost = nights * bookedPrice;
-        return totalCost;
-    }
-
-    public bool CheckPrice(decimal roomPrice)
-    {
-        if(roomPrice >= 0)
-            return true;
-        else
-            return false;
+        return _bookingRepo.CreateBookingWithRoom(guestId,orderDate,roomId,checkIn,checkOut,pricePerNight);
     }
 
     public int AddRoomToBooking(int bookingId, 
@@ -48,24 +27,6 @@ public class BookingService
     decimal pricePerNight)
     {
         return _bookingRepo.AddRoomToBooking(bookingId,roomId,checkIn,checkOut,pricePerNight);
-    }
-
-    // public bool SetIsOperationalRoom()
-
-    public bool CanChangeStatus(BookingStatus currentStatus, BookingStatus newStatus)
-    {
-        //Ny status här..
-        BookingStatus InputStatus = newStatus;
-
-        
-        if (currentStatus == BookingStatus.Reserved && InputStatus == BookingStatus.CheckedIn)
-            return true;
-        else if (currentStatus == BookingStatus.Reserved && InputStatus == BookingStatus.Cancelled)
-            return true;
-        else if (currentStatus == BookingStatus.CheckedIn && InputStatus == BookingStatus.CheckedOut)
-            return true;
-        else
-            return false;
     }
 
     public List<QR.GuestBooking> GetGuestBookings(int guestId)
@@ -113,10 +74,57 @@ public class BookingService
         return _bookingRepo.GetLatestReviews();
     }
 
-    public bool CreateBookingWithRoom( int guestId,    DateTime orderDate, 
-                                            int roomId,     DateTime checkIn, 
-                                            DateTime checkOut,  decimal pricePerNight)
+    //Metoder
+    public bool ValidDateCheck(DateTime checkIn, DateTime checkOut)
     {
-        return _bookingRepo.CreateBookingWithRoom(guestId,orderDate,roomId,checkIn,checkOut,pricePerNight);
+        if(checkIn < checkOut)
+            return true;
+        else
+            return false;
     }
+
+    public int NumberOfNights(DateTime checkIn, DateTime checkOut)
+    {
+        TimeSpan nights = checkOut - checkIn;
+
+        return nights.Days;
+    }
+
+    public decimal CalculateTotalCost(int nights, decimal bookedPrice)
+    {
+        decimal totalCost = nights * bookedPrice;
+        return totalCost;
+    }
+
+    public bool CheckPrice(decimal roomPrice)
+    {
+        if(roomPrice >= 0)
+            return true;
+        else
+            return false;
+    }
+
+
+    // public bool SetIsOperationalRoom()
+
+    public bool CanChangeStatus(BookingStatus currentStatus, BookingStatus newStatus)
+    {
+        //Ny status här..
+        BookingStatus InputStatus = newStatus;
+
+        
+        if (currentStatus == BookingStatus.Reserved && InputStatus == BookingStatus.CheckedIn)
+            return true;
+        else if (currentStatus == BookingStatus.Reserved && InputStatus == BookingStatus.Cancelled)
+            return true;
+        else if (currentStatus == BookingStatus.CheckedIn && InputStatus == BookingStatus.CheckedOut)
+            return true;
+        else
+            return false;
+    }
+
+
+    
+
+    
 }

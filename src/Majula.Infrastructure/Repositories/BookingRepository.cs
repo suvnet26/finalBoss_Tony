@@ -10,6 +10,9 @@ public class BookingRepository : IBookingRepository
 {
     private DbConnectionCentral db = new();
 
+    //Metod med Transaction som skapar en bokning och sen lägger till ett
+    //rum till bokningen skulle något faila så körs en Rollback 
+    //inget händer på Dbn och ett fel skickas tillbaka till användaren.
     public bool CreateBookingWithRoom( int guestId,    DateTime orderDate, 
                                             int roomId,     DateTime checkIn, 
                                             DateTime checkOut,  decimal pricePerNight)
@@ -67,6 +70,8 @@ public class BookingRepository : IBookingRepository
             throw;
         }
     }
+
+
 
     public int AddRoomToBooking(int bookingId, 
     int roomId, DateTime checkIn, DateTime checkOut,
