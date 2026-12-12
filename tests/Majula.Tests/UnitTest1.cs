@@ -14,20 +14,23 @@ public class HotelMajulaTests
 {
     private DbConnectionCentral db = new();
     
-    [Fact]
-    public void Test_AcceptedRoomPrice()
+    [Theory]
+    [InlineData(0.01,true)]
+    [InlineData(10000,true)]
+    [InlineData(-0.01,false)]
+    [InlineData(9999,true)]
+    [InlineData(10001,false)]
+    [InlineData(0,true)]
+    public void Test_CheckPrice(decimal price,bool expected)
     {
         //arrange
-
         IBookingRepository bookingRepository = new BookingRepository();
         BookingService bookingService = new(bookingRepository);
-        bool expected = true;
 
         //act
-        bool actual = bookingService.CheckPrice(0.01m); 
+        bool actual = bookingService.CheckPrice(price); 
 
         //assert
-
         Assert.Equal(expected,actual);
     }
 

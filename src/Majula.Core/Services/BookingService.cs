@@ -108,10 +108,13 @@ public class BookingService
         return totalCost;
     }
 
-
+    /// <summary>
+    /// Validerar att rumspriset ligger mellan
+    /// 0 och 10 000 kr per natt, inklusive gränsvärdena.
+    /// </summary>
     public bool CheckPrice(decimal roomPrice)
     {
-        if(roomPrice >= 0)
+        if(roomPrice >= 0 && roomPrice <= 10000)
             return true;
         else
             return false;
