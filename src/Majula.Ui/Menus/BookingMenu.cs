@@ -148,17 +148,18 @@ public class BookingMenu
         } 
     }
 
-    private QR.FreeRooms SelectRoom(DateTime checkIn, DateTime checkOut, DateTime orderDate)
+    private QR.FreeRooms? SelectRoom(DateTime checkIn, DateTime checkOut, DateTime orderDate)
     {
-        while (true)
-        {
-            List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,orderDate);
-            RoomDisplay.DisplayFreeRooms(freeRooms,checkIn,checkOut,orderDate);
-            int roomId = Helper.AskForInt("Val av RumsId");
-            QR.FreeRooms? selectedRoom = freeRooms.FirstOrDefault(room => room.RoomId == roomId);
-            if( selectedRoom != null)
-                return selectedRoom;
-        }
+        
+        List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,orderDate);
+        RoomDisplay.DisplayFreeRooms(freeRooms,checkIn,checkOut,orderDate);
+        int roomId = Helper.AskForIntInRange("Välj rum:",0,freeRooms.Count);
+        
+        if(roomId != 0)   
+            return freeRooms[roomId-1];
+        else
+            return null;
+        
     }
 
 
@@ -207,8 +208,18 @@ public class BookingMenu
             DateTime orderDate = DateTime.Today;
             
             //Steg 4: Välj ett ledigt rum för vistelsen.
-            QR.FreeRooms selectedRoom = SelectRoom(checkIn, checkOut, orderDate);
-            int numberOfNights = _bookingService.NumberOfNights(checkIn,checkOut);
+            QR.FreeRooms? selectedRoom = SelectRoom(checkIn, checkOut, orderDate);
+                if(selectedRoom == null)
+                {
+                    Console.WriteLine("Inget rum valt!");
+                    bool newTry = Helper.AskForYesOrNo("Vill du börja om bokning?");
+                    if(newTry == true)
+                        continue;
+                    else
+                        break;
+                }
+                    
+                int numberOfNights = _bookingService.NumberOfNights(checkIn,checkOut);
             
             //Steg 5: Sätt pris antigen genom acceptera ListPris eller sätt individuellt
             decimal roomPrice = SelectRoomPrice(selectedRoom);

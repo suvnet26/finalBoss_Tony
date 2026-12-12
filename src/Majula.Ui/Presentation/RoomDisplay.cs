@@ -20,24 +20,24 @@ public class RoomDisplay
         Console.WriteLine("--------------------------------------------------------------------------------");
         Console.WriteLine();
 
-        Console.WriteLine($"{"ID",-5} {"Rum",-8} {"Typ",-15} {"Beskrivning",-30} {"Pris/natt"}");
+        Console.WriteLine($"{"Val",-5} {"Rum",-8} {"Typ",-15} {"Beskrivning",-30} {"Pris/natt"}");
         Console.WriteLine("--------------------------------------------------------------------------------");
 
-        foreach (var room in freeRooms)
+        for (int i = 0; i < freeRooms.Count; i++)
         {
-            Console.Write($"{room.RoomId,-5} ");
-            Console.Write($"{room.RoomNumber,-8} ");
-            Console.Write($"{room.RoomType,-15} ");
-            Console.Write($"{room.Description,-30} ");
+            Console.Write($"{$"[{i+1}]",-5}");
+            Console.Write($"{freeRooms[i].RoomNumber,-8} ");
+            Console.Write($"{freeRooms[i].RoomType,-15} ");
+            Console.Write($"{freeRooms[i].Description,-30} ");
 
             Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"{room.ListPrice:0.00} kr");
+            Console.WriteLine($"{freeRooms[i].ListPrice:0.00} kr");
             Console.ResetColor();
         }
 
         Console.WriteLine("--------------------------------------------------------------------------------");
         Console.WriteLine($"Antal lediga rum under hela vistelsen: {freeRooms.Count}");
-
+        Console.WriteLine("[0] Avbryt");
         if (freeRooms.Count == 0)
         {
             Console.ForegroundColor = ConsoleColor.Yellow;
