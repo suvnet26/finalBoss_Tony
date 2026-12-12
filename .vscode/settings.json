@@ -1,0 +1,20 @@
+{
+    "folder-color.pathColors": [
+        {
+            "folderPath": "HotelMajula/src/Majula.Infrastructure/",
+            "color": "foldercolorizer.color_af8700"
+        },
+        {
+            "folderPath": "HotelMajula/src/Majula.Ui/",
+            "color": "foldercolorizer.color_00ffff"
+        },
+        {
+            "folderPath": "HotelMajula/src/Majula.Core/",
+            "color": "foldercolorizer.color_af5faf"
+        },
+        {
+            "folderPath": "HotelMajula/tests/Majula.Tests/",
+            "color": "foldercolorizer.color_ffff00"
+        }
+    ]
+}

@@ -113,18 +113,38 @@ public class BookingMenu
         while (true)
         {
             DateTime checkIn = Helper.AskForDate("Ange: Checkin");
-            DateTime checkOut = Helper.AskForDate("Ange: Checkout");
-              
-            bool validDate = _bookingService.ValidDateCheck(checkIn,checkOut);
-            if (validDate == true)
+
+            bool validcheckInDate = _bookingService.IsDateTodayOrLater(checkIn);
+
+            if(validcheckInDate == true)
             {
-                int nightsBooked = _bookingService.NumberOfNights(checkIn,checkOut);
-                Console.WriteLine($"Du har valt {nightsBooked} nätter");
-                Helper.PauseToRead();
-                return (checkIn,checkOut);
-            }  
+                while(true)
+                {
+                    DateTime checkOut = Helper.AskForDate("Ange: Checkout");
+                    bool validCheckoutDate = _bookingService.ValidDateCheck(checkIn,checkOut);
+                    if (validCheckoutDate == true)
+                    {
+                        int nightsBooked = _bookingService.NumberOfNights(checkIn,checkOut);
+                        if(nightsBooked == 1)
+                            Console.WriteLine($"Du har valt {nightsBooked} natt");
+                        else
+                            Console.WriteLine($"Du har valt {nightsBooked} nätter");
+                        Helper.PauseToRead();
+                        return (checkIn,checkOut);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Vänligen välj ett datum som ligger");
+                        Console.WriteLine($"minst 1 dag efter {checkIn:yyyy.MM.dd}");
+                    }
+                }   
+            }
             else
-                Console.WriteLine("datum stämmer ej");
+            {
+                Console.WriteLine("Då har valt ett felaktigt datum!");
+                Console.WriteLine($"Tidigaste CheckIn: {DateTime.Today:yyyy.MM.dd}");
+            }
+                
         } 
     }
 
@@ -180,8 +200,6 @@ public class BookingMenu
             else
                 orderDate = Helper.AskForDate("Ange Eget BokningsDatum:");
 
-            //while loop här då för multiplarumsbokningar!!!
-
             //Steg 4: Välj ett ledigt rum för vistelsen.
             QR.FreeRooms selectedRoom = SelectRoom(checkIn, checkOut, orderDate);
             int numberOfNights = _bookingService.NumberOfNights(checkIn,checkOut);
@@ -220,6 +238,8 @@ public class BookingMenu
                     break;
                 }
             }
+
+            //while loop här då för multiplarumsbokningar!!!
         } 
     }
 

@@ -81,7 +81,7 @@ public class Helper
         while (true)
         {
             Console.WriteLine(question);
-            Console.WriteLine("Enter date: Year-Month-Day");
+            Console.WriteLine("Ange Datum: År-Månad-Dag");
             string dateStr = Console.ReadLine();
             if(DateTime.TryParse(dateStr, out DateTime date))
                 return date;
