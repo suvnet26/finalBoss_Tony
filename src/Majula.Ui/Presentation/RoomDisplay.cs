@@ -4,12 +4,21 @@ namespace Majula.Ui;
 
 public class RoomDisplay
 {
-    internal static void DisplayFreeRooms(List<QR.FreeRooms> freeRooms)
+    internal static void DisplayFreeRooms(List<QR.FreeRooms> freeRooms, DateTime checkIn, DateTime checkOut,DateTime orderDate)
     {
         Console.Clear();
         Console.WriteLine("================================================================================");
         Console.WriteLine("                        HOTEL MAJULA - LEDIGA RUM");
         Console.WriteLine("================================================================================");
+
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine($"Incheckning: {checkIn:yyyy.MM.dd}    Utcheckning: {checkOut:yyyy.MM.dd}");
+        Console.WriteLine($"Antal nätter: {(checkOut.Date - checkIn.Date).Days}");
+        Console.ResetColor();
+
+        Console.WriteLine($"Listpriser gäller per: {orderDate:yyyy.MM.dd}");
+        Console.WriteLine("--------------------------------------------------------------------------------");
+        Console.WriteLine();
 
         Console.WriteLine($"{"ID",-5} {"Rum",-8} {"Typ",-15} {"Beskrivning",-30} {"Pris/natt"}");
         Console.WriteLine("--------------------------------------------------------------------------------");
@@ -27,13 +36,15 @@ public class RoomDisplay
         }
 
         Console.WriteLine("--------------------------------------------------------------------------------");
-        Console.WriteLine($"Totalt antal lediga rumsposter: {freeRooms.Count}");
+        Console.WriteLine($"Antal lediga rum under hela vistelsen: {freeRooms.Count}");
 
         if (freeRooms.Count == 0)
         {
+            Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("Inga lediga rum under vald period.");
+            Console.ResetColor();
         }
-    }
+}
 
     internal static void DisplayAllRooms(List<QR.AllRooms> allRooms)
     {

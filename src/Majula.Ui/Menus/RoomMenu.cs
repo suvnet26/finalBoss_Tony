@@ -47,8 +47,8 @@ public class RoomMenu
             break;
 
         case '2':
-            List<QR.FreeRooms> freeRooms = ShowFreeRooms();
-            RoomDisplay.DisplayFreeRooms(freeRooms);
+            var freeRooms = ShowFreeRooms();
+            RoomDisplay.DisplayFreeRooms(freeRooms.rooms,freeRooms.checkIn,freeRooms.checkOut,freeRooms.checkIn);
             break;
 
         case '3':
@@ -90,7 +90,7 @@ public class RoomMenu
     }
 
     
-    internal List<QR.FreeRooms> ShowFreeRooms()
+    internal (List<QR.FreeRooms> rooms,DateTime checkIn, DateTime checkOut) ShowFreeRooms()
     {
         DateTime checkIn;
         DateTime checkOut;
@@ -128,7 +128,7 @@ public class RoomMenu
         }
 
         List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,checkIn);
-        return freeRoomsForPeriod;
+        return (freeRoomsForPeriod, checkIn, checkOut) ;
         
     }
 

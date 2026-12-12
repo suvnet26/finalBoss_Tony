@@ -77,8 +77,8 @@ public class ReceptionMeny
                 break;
             
             case '5':
-                List<QR.FreeRooms> freeRooms = _roomMeny.ShowFreeRooms();
-                RoomDisplay.DisplayFreeRooms(freeRooms);
+                var freeRooms = _roomMeny.ShowFreeRooms();
+                RoomDisplay.DisplayFreeRooms(freeRooms.rooms,freeRooms.checkIn,freeRooms.checkOut,freeRooms.checkIn);
                 Helper.PauseToRead();
                 break;
 

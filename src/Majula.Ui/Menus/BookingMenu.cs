@@ -153,7 +153,7 @@ public class BookingMenu
         while (true)
         {
             List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,orderDate);
-            RoomDisplay.DisplayFreeRooms(freeRooms);
+            RoomDisplay.DisplayFreeRooms(freeRooms,checkIn,checkOut,orderDate);
             int roomId = Helper.AskForInt("Val av RumsId");
             QR.FreeRooms? selectedRoom = freeRooms.FirstOrDefault(room => room.RoomId == roomId);
             if( selectedRoom != null)
@@ -173,7 +173,7 @@ public class BookingMenu
             Console.WriteLine($"Kolla listpriset för rum nr: {selectedRoom.RoomNumber}");
             Console.WriteLine("Ring Lasse på IT");
         }
-        
+
         else if(acceptPrice == true)
             return roomPrice;
 
