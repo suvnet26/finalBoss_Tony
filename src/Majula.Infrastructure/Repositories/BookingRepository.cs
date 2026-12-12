@@ -10,6 +10,7 @@ public class BookingRepository : IBookingRepository
 {
     private DbConnectionCentral db = new();
 
+
     public bool CreateBookingWithRoom( int guestId,    DateTime orderDate, 
                                             int roomId,     DateTime checkIn, 
                                             DateTime checkOut,  decimal pricePerNight)
@@ -69,7 +70,6 @@ public class BookingRepository : IBookingRepository
     }
 
 
-
     public bool AddRoomToBooking(int bookingId, 
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal pricePerNight)
@@ -91,6 +91,7 @@ public class BookingRepository : IBookingRepository
             return false;
     }
 
+
     public List<QR.GuestBooking> GetGuestBookings(int guestId)
     {
         using IDbConnection connection = db.CreateConnection();
@@ -109,6 +110,7 @@ public class BookingRepository : IBookingRepository
 
         return bookingsForSingleGuests;
     }
+
 
     public List<QR.BookedRoom> GetBookedRooms(int bookingId)
     {
@@ -136,6 +138,7 @@ public class BookingRepository : IBookingRepository
         return bookedRooms;
     }
 
+
     public int CheckInRoom(int rTBId, DateTime actualCheckin, int statusId)
     {
         using IDbConnection connection = db.CreateConnection();
@@ -151,6 +154,7 @@ public class BookingRepository : IBookingRepository
 
         return checkinRows;
     }
+
 
     public List<QR.CheckedInRoom> GetCheckedInRooms()
     {
@@ -181,6 +185,7 @@ public class BookingRepository : IBookingRepository
         return allCheckedInRooms;
     }
 
+
     public bool CheckoutRoom(QR.CheckedInRoom room)
     {
         using IDbConnection connection = db.CreateConnection();
@@ -203,6 +208,7 @@ public class BookingRepository : IBookingRepository
             return false;
     }
 
+
     public bool LeaveReview(QR.CheckedInRoom room, string reviewStr, int rating)
 
     {
@@ -223,6 +229,7 @@ public class BookingRepository : IBookingRepository
         else
             return false;
     } 
+
 
     public List<QR.GuestBooking> GetGuestAllBookings(int guestId)
     {

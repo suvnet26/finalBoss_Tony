@@ -117,24 +117,40 @@ public class RoomMenu
     private bool? ChangeRoomPrice()
 
     {
+        int roomTypeId;
+        List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
+        RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+        int selectedRoom = Helper.AskForIntInRange("Välj Rum:",0,rooms.Count);
+        if (selectedRoom == 0)
+            return null;
+
         while (true)
         {
-            List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
-            RoomDisplay.DisplayRoomTypesWithPrice(rooms);
-            int roomTypeId = Helper.AskForIntInRange("Välj Rum:",0,rooms.Count);
-            if (roomTypeId == 0)
-                return null;
-
+            decimal newPrice = Helper.AskForDecimal($"Ange: Nytt Rums pris för {rooms[selectedRoom-1].roomType}");
             DateTime startDate = Helper.AskForDate("Ange: Datum när pris skall börja gälla");
-            decimal newPrice = Helper.AskForDecimal("Ange: Nytt Rums pris");
-            RoomDisplay.ConfirmRoomPrice(rooms[roomTypeId-1], newPrice,startDate);
-            bool confirmNewPrice = Helper.AskForYesOrNo("Korrekt Pris?");
-            if (confirmNewPrice == true)
-                {
+            
+            bool dateCheck = _bookingService.IsDateTodayOrLater(startDate);
+            bool newPriceCheck = _bookingService.CheckPrice(newPrice);
+
+            if(dateCheck == true && newPriceCheck == true)
+            {
+                RoomDisplay.ConfirmRoomPrice(rooms[selectedRoom-1], newPrice,startDate);
+                bool confirmNewPrice = Helper.AskForYesOrNo("Korrekt Pris?");
+                if (confirmNewPrice == true)
+                {   
+                    roomTypeId = rooms[selectedRoom-1].roomTypeId;
                     bool setprice = _roomService.SetRoomPrice(roomTypeId,newPrice,startDate);
                     return setprice;
                 } 
+                else
+                    return null;
+            }
+            else if(dateCheck == false)
+                Console.WriteLine($"Tidigast tillåtna datum: {DateTime.Today:yyyy.MM.dd}");
+            else
+                Console.WriteLine($"Pris kan ej vara under 0 kr");
         }
+        
     }
 
     public void AddNewRoomFlow()

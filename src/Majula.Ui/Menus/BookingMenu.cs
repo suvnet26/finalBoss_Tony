@@ -165,8 +165,16 @@ public class BookingMenu
     private decimal SelectRoomPrice(QR.FreeRooms selectedRoom)
     {
         decimal roomPrice = selectedRoom.ListPrice;
-        bool acceptPrice = Helper.AskForYesOrNo($"Accepetera Pris: {selectedRoom.ListPrice}");
-        if(acceptPrice == true)
+        bool acceptPrice = Helper.AskForYesOrNo($"Acceptera Pris: {selectedRoom.ListPrice}");
+        bool validprice = _bookingService.CheckPrice(selectedRoom.ListPrice);
+
+        if(validprice == false)
+        {
+            Console.WriteLine($"Kolla listpriset för rum nr: {selectedRoom.RoomNumber}");
+            Console.WriteLine("Ring Lasse på IT");
+        }
+        
+        else if(acceptPrice == true)
             return roomPrice;
 
         while (true)
@@ -176,7 +184,10 @@ public class BookingMenu
             if (checkPrice == true)
                 return roomPrice;
             else
-                Console.WriteLine($"Felaktigt pris: {roomPrice}");      
+            {
+                Console.WriteLine($"Felaktigt pris: {roomPrice}");
+                Console.WriteLine("Tillåtna priser: 0kr - 10 000kr");
+            }          
         }
     }
 
