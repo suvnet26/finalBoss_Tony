@@ -92,26 +92,44 @@ public class RoomMenu
     
     internal List<QR.FreeRooms> ShowFreeRooms()
     {
+        DateTime checkIn;
+        DateTime checkOut;
+        Console.Clear();
+        bool checkIntoday = Helper.AskForYesOrNo($"Ange CheckIn datum till dagens datum: {DateTime.Today:yyyy.MM.dd}");
+        if (checkIntoday == true)
+            checkIn = DateTime.Today;
+        else
+        {
+            while (true)
+            {
+                checkIn = Helper.AskForDate("CheckIn Datum:");
+                bool validcheckInDate = _bookingService.IsDateTodayOrLater(checkIn);
+                if(validcheckInDate == false)
+                {
+                    Console.WriteLine($"Tidigast tillåtna CheckIn:{DateTime.Today:yyyy.MM.dd}");
+                    continue;
+                }
+                else
+                    break;
+            }
+        }
+
         while (true)
         {
-            Console.Clear();
-            DateTime checkIn = Helper.AskForDate("Datum Från");
-            DateTime checkOut = Helper.AskForDate("Datum Till");
-            bool validDate =_bookingService.ValidDateCheck(checkIn,checkOut);
-            if(validDate == true)
+            checkOut = Helper.AskForDate("CheckOut Datum:");
+            bool validCheckoutDate =_bookingService.ValidDateCheck(checkIn,checkOut);
+            if (validCheckoutDate == false)
             {
-                List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,checkIn);
-                return freeRoomsForPeriod;
+                Console.WriteLine($"Du har valt ett datum som ligger innan valt CheckIn");
+                continue;
             }
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Utchecking måste ligga efter Incheckning:");
-            Console.WriteLine("Du har angett:");
-            Console.WriteLine($"Incheckning: {checkIn:yyyy.MM.dd}");
-            Console.WriteLine($"Utchecking: {checkOut:yyyy.MM.dd}");
-            Console.WriteLine("Försök igen");
-            Console.ResetColor();
-            Helper.PauseToRead();
-        } 
+            else
+                break;
+        }
+
+        List<QR.FreeRooms> freeRoomsForPeriod = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,checkIn);
+        return freeRoomsForPeriod;
+        
     }
 
     private bool? ChangeRoomPrice()

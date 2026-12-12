@@ -86,7 +86,7 @@ public class Helper
             if(DateTime.TryParse(dateStr, out DateTime date))
                 return date;
             else
-                Console.WriteLine($"Try again - Entered text {dateStr}");
+                Console.WriteLine($"Ange datum formatet: År-Månad-Dag");
         }
     }
 
