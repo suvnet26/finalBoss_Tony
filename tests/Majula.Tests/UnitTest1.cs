@@ -17,12 +17,10 @@ public class HotelMajulaTests
     [Fact]
     public void Test_AcceptedRoomPrice()
     {
-        Console.WriteLine(Directory.GetCurrentDirectory());
         //arrange
 
         IBookingRepository bookingRepository = new BookingRepository();
         BookingService bookingService = new(bookingRepository);
-
         bool expected = true;
 
         //act
@@ -101,47 +99,34 @@ public class HotelMajulaTests
     [InlineData(2,true)]
     [InlineData(4,false)]
     
-    public void Test_GuestExist(int guestId,bool actual)
+    public void Test_GuestExist(int guestId,bool expected)
     {
         //Arrange
         IGuestRepository gRepo = new FakeGuestRepo();
         GuestService guestService = new(gRepo);
         //Act
-        bool expected = guestService.GuestExist(guestId);
+        bool actual = guestService.GuestExist(guestId);
         //Assert
         Assert.Equal(expected, actual);
     }
 
-    // [Theory]
-    // [InlineData("Test1",0,10,"11\n5\n",5)]
-    // [InlineData("Test2",0,10,"10\n",10)]
-    // [InlineData("Test3",0,10,"9\n",9)]
-    // [InlineData("Test4",0,10,"-1\n-2\n100\n7\n",7)]
+    
+    [Theory]
+    [InlineData(0,true)]
+    [InlineData(-1, false)]
+    [InlineData(+1, true)]
 
-    // public void Test_AskForIntInRange(string questionHere,int minValue, int maxValue)
-    // {
-    //     try
-    //     {
-            
-    //     }
-    //     catch (System.Exception)
-    //     {
-            
-    //         throw;
-    //     }
-    //     finally
-    //     {
-            
-    //     }
-    //     //Arrange
-    //     using (var reader = new StringReader("11\n5\n"))
-    //     //Act
-    //     Console.SetIn(reader);
-    //     Helper.AskForIntInRange("Test",0,10);
-    //     //Assert
-        
-    // }
-
+    public void Test_IsDateTodayOrLater(int days ,bool expected)
+    {
+        //Arrange
+        IBookingRepository bRepo = new BookingRepository();
+        BookingService bService = new BookingService(bRepo);
+        //Act
+        DateTime testDate = DateTime.Today.AddDays(days);
+        bool actual = bService.IsDateTodayOrLater(testDate);
+        //Assert
+        Assert.Equal(expected,actual);
+    }
 
 
 }

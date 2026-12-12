@@ -84,7 +84,7 @@ public class BookingService
         return _bookingRepo.GetLatestReviews();
     }
 
-    //Metoder
+    //Metoder Affärsregler
     public bool ValidDateCheck(DateTime checkIn, DateTime checkOut)
     {
         if(checkIn < checkOut)
@@ -93,6 +93,7 @@ public class BookingService
             return false;
     }
 
+
     public int NumberOfNights(DateTime checkIn, DateTime checkOut)
     {
         TimeSpan nights = checkOut - checkIn;
@@ -100,11 +101,13 @@ public class BookingService
         return nights.Days;
     }
 
+
     public decimal CalculateTotalCost(int nights, decimal bookedPrice)
     {
         decimal totalCost = nights * bookedPrice;
         return totalCost;
     }
+
 
     public bool CheckPrice(decimal roomPrice)
     {
@@ -114,8 +117,6 @@ public class BookingService
             return false;
     }
 
-
-    // public bool SetIsOperationalRoom()
 
     public bool CanChangeStatus(BookingStatus currentStatus, BookingStatus newStatus)
     {
@@ -130,6 +131,17 @@ public class BookingService
         else if (currentStatus == BookingStatus.CheckedIn && InputStatus == BookingStatus.CheckedOut)
             return true;
         else
+            return false;
+    }
+
+
+    public bool IsDateTodayOrLater(DateTime inputTime)
+    {
+        DateTime today = DateTime.Today;
+
+        if (inputTime.Date >= today.Date)
+            return true;
+        else    
             return false;
     }
 
