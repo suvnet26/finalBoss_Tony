@@ -192,14 +192,9 @@ public class BookingMenu
             //Steg 2: Välj Datum för vistelse.
             (DateTime checkIn, DateTime checkOut) = SelectBookingDates();
 
-            //Steg 3: Ange Bokingsdatum.
-            DateTime orderDate;
-            bool order = Helper.AskForYesOrNo($"Acceptera OrderDatum: {DateTime.Today:yyyy-MM-dd}");
-            if(order == true)
-                orderDate = DateTime.Today;
-            else
-                orderDate = Helper.AskForDate("Ange Eget BokningsDatum:");
-
+            //Steg 3: Sätt Bokingsdatum.
+            DateTime orderDate = DateTime.Today;
+            
             //Steg 4: Välj ett ledigt rum för vistelsen.
             QR.FreeRooms selectedRoom = SelectRoom(checkIn, checkOut, orderDate);
             int numberOfNights = _bookingService.NumberOfNights(checkIn,checkOut);
@@ -335,5 +330,4 @@ public class BookingMenu
         return reviewBool;
     }
 
-    
 }
