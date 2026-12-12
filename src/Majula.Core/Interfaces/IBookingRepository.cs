@@ -32,7 +32,7 @@ public interface IBookingRepository
     /// <summary>
     /// Tar in ett bokningsId för att hämta hem alla rum 
     /// på bokningen.
-    /// Returnerar en list<bookedRoom>
+    /// Returnerar en list Booked Rooms
     /// </summary>
     List<QR.BookedRoom> GetBookedRooms(int bookingId);
 
@@ -46,7 +46,7 @@ public interface IBookingRepository
     /// <summary>
     /// Hämtar hem en lista med alla rum som har
     /// status CheckedIn.
-    /// Returnerar List<CheckedinRoom>
+    /// Returnerar List inCheckadeRum
     /// </summary>
     List<QR.CheckedInRoom> GetCheckedInRooms();
 

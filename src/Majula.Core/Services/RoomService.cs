@@ -13,36 +13,43 @@ public class RoomService
         _roomRepo = incomingRepo;
     }
 
+    /// <inheritdoc cref="IRoomRepository.GetAllRooms"/>
     public List<QR.AllRooms> GetAllRooms()
     {
         return _roomRepo.GetAllRooms();
     }
 
+    /// <inheritdoc cref="IRoomRepository.GetBookedRoomsForPeriod"/>
     public List<QR.BookedRooms>GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
     {
         return _roomRepo.GetBookedRoomsForPeriod(checkIn, checkOut);
     }
 
+    /// <inheritdoc cref="IRoomRepository.GetFreeRoomsForPeriod"/>
     public List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut,DateTime orderDate)
     {
         return _roomRepo.GetFreeRoomsForPeriod(checkIn, checkOut,orderDate);
     }
 
+    /// <inheritdoc cref="IRoomRepository.SetRoomPrice"/>
     public bool SetRoomPrice(int roomTypeId, decimal price, DateTime startDate)
     {
         return _roomRepo.SetRoomPrice(roomTypeId,price,startDate);
     }
 
+    /// <inheritdoc cref="IRoomRepository.GetAllRoomTypesWithPrice"/>
     public List<QR.RoomTypesWithPrice> GetAllRoomTypesWithPrice()
     {
        return _roomRepo.GetAllRoomTypesWithPrice(); 
     }
 
+    /// <inheritdoc cref="IRoomRepository.InsertNewRoom"/>
     public int  InsertNewRoom(int roomTypeId, int roomNumber)
     {
         return _roomRepo.InsertNewRoom(roomTypeId,roomNumber);
     }
 
+    /// <inheritdoc cref="IRoomRepository.UpdateDescription"/>
     public int UpdateDescription(int roomTypeId, string newDescription)
     {
         return _roomRepo.UpdateDescription(roomTypeId, newDescription);
