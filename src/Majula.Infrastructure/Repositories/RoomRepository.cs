@@ -78,7 +78,10 @@ public class RoomRepository : IRoomRepository
                 RoomType.Description,
                 RoomPrice.Price AS ListPrice
         FROM    Room
-        LEFT    JOIN RoomToBooking ON RoomToBooking.RoomId = Room.Id AND RoomToBooking.BookedCheckIn < @checkOut AND RoomToBooking.BookedCheckout > @checkIn 
+        LEFT    JOIN RoomToBooking ON RoomToBooking.RoomId = Room.Id 
+        AND RoomToBooking.BookedCheckIn < @checkOut 
+        AND RoomToBooking.BookedCheckout > @checkIn
+        AND RoomToBooking.StatusId IN (1,2)  
         JOIN    RoomType ON Room.RoomTypeId = RoomType.Id
         JOIN    RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
         WHERE   RoomToBooking.RoomId IS NULL AND Room.IsOperational = 1 
