@@ -172,12 +172,13 @@ public class BookingDisplay
         Console.WriteLine("================================");
     }
 
-    internal static void DisplayReceipt(QR.CheckedInRoom room, int nights, decimal totalPrice)
+    internal static void DisplayReceipt(QR.CheckedInRoom room, int nights, decimal totalPrice,bool paid)
     {
         Console.Clear();
         Console.WriteLine("\n========================================");
         Console.WriteLine("              HOTEL MAJULA");
-        Console.WriteLine("                 KVITTO");
+        Console.WriteLine(paid  ? "          KVITTO"
+                                : "          FAKTURA");
         Console.WriteLine("========================================");
         Console.WriteLine($"Bokningsnummer:  {room.BookingId}");
         Console.WriteLine($"Gäst:            {room.FName} {room.LName}");
@@ -189,6 +190,11 @@ public class BookingDisplay
         Console.WriteLine($"Pris per natt:   {room.PricePerNight:F2} kr");
         Console.WriteLine("----------------------------------------");
         Console.WriteLine($"TOTALT:          {totalPrice:F2} kr");
+        Console.WriteLine($"Betalstatus:     {(paid ? "Betald" : "Obetald")}");
+
+        if (!paid)
+        Console.WriteLine($"Förfallodatum:   {DateTime.Today.AddDays(30):yyyy-MM-dd}");
+
         Console.WriteLine("========================================");
         Console.WriteLine("       Tack för ditt besök hos oss!");
         Console.WriteLine("          Varmt välkommen åter!");
