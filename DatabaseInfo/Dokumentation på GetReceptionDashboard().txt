@@ -1,0 +1,31 @@
+Dokumentation på GetReceptionDashboard():
+
+CREATE PROCEDURE GetReceptionDashboard()
+BEGIN
+
+SELECT AVG(Review.Rating) AS Medelbetyg
+FROM Review;
+
+SELECT Guest.FName, Guest.LName, Review.Comment, Review.Rating, Review.ReviewDate
+FROM Guest
+JOIN Booking ON Booking.GuestId = Guest.Id
+JOIN Review ON Review.BookingId = Booking.Id
+ORDER BY ReviewDate DESC, Review.BookingId DESC
+LIMIT 20;
+
+SELECT COUNT(*)
+FROM Room
+LEFT JOIN RoomToBooking ON RoomToBooking.RoomId = Room.Id
+AND RoomToBooking.BookedCheckIn < CURDATE()+ INTERVAL 1 DAY
+AND RoomToBooking.BookedCheckout > CURDATE()
+WHERE RoomToBooking.Id IS NULL
+AND Room.IsOperational = 1;
+
+SELECT COUNT(*)
+FROM RoomToBooking
+JOIN Room ON RoomToBooking.RoomId = Room.Id
+WHERE RoomToBooking.BookedCheckIn <= CURDATE()
+AND RoomToBooking.BookedCheckout > CURDATE()
+AND StatusId = 1;
+
+END;
