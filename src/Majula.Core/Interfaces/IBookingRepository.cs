@@ -56,7 +56,7 @@ public interface IBookingRepository
     /// sätter RTB.status som utcheckad.
     /// Returnerar en bool.
     /// </summary>
-    bool CheckoutRoom(QR.CheckedInRoom room);
+    bool CheckoutRoom(QR.CheckedInRoom room,bool paid);
 
 
     /// <summary>

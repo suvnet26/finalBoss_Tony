@@ -186,23 +186,24 @@ public class BookingRepository : IBookingRepository
     }
 
 
-    public bool CheckoutRoom(QR.CheckedInRoom room)
+    public bool CheckoutRoom(QR.CheckedInRoom room, bool paid)
     {
         using IDbConnection connection = db.CreateConnection();
         int RTBId = room.RTBId;
-        DateTime actualCheckOut = room.BookedCheckout;
+        DateTime actualCheckOut = DateTime.Today;
 
         int checkedOut = connection.Execute
         (
             """
             UPDATE  RoomToBooking
+            JOIN    Booking ON Booking.Id = RoomToBooking.BookingId
             SET     StatusId = 3,  
-                    ActualCheckOut = @ActualCheckOut
-            WHERE   Id = @RTBId AND StatusId = 2;
-            """, new {RTBId, actualCheckOut}
+                    ActualCheckOut = @ActualCheckOut, Paid = @paid
+            WHERE   RoomToBooking.Id = @RTBId AND RoomToBooking.StatusId = 2;
+            """, new {RTBId, actualCheckOut,paid}
         );
 
-        if (checkedOut == 1)
+        if (checkedOut != 0)
             return true;
         else
             return false;

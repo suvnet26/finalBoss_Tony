@@ -55,9 +55,9 @@ public class BookingService
     }
 
     /// <inheritdoc cref="IBookingRepository.CheckoutRoom"/>
-    public bool CheckoutRoom(QR.CheckedInRoom room)
+    public bool CheckoutRoom(QR.CheckedInRoom room,bool paid)
     {
-        return _bookingRepo.CheckoutRoom(room);
+        return _bookingRepo.CheckoutRoom(room, paid);
     }
 
     /// <inheritdoc cref="IBookingRepository.LeaveReview"/>
