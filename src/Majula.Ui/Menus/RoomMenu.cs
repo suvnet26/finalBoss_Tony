@@ -37,60 +37,65 @@ public class RoomMenu
         Console.WriteLine("================================");
         Console.Write("Välj alternativ: ");
 
-        ConsoleKeyInfo choice  = Console.ReadKey(true);
-
-        switch (choice.KeyChar)
+        while(true)
         {
-        case '1':
-            List <QR.AllRooms> allRooms = _roomService.GetAllRooms();
-            RoomDisplay.DisplayAllRooms(allRooms);
-            break;
+            ConsoleKeyInfo choice  = Console.ReadKey(true);
 
-        case '2':
-            var freeRooms = ShowFreeRooms();
-            RoomDisplay.DisplayFreeRooms(freeRooms.rooms,freeRooms.checkIn,freeRooms.checkOut,freeRooms.checkIn);
-            break;
-
-        case '3':
-            DateTime checkIn = Helper.AskForDate("Datum Från");
-            DateTime checkOut = Helper.AskForDate("Datum Till");
-            List<QR.BookedRooms> bookedRoomsForPeriod = _roomService.GetBookedRoomsForPeriod(checkIn,checkOut);
-            RoomDisplay.DisplayBookedRooms(bookedRoomsForPeriod);
-            break;
-
-        case '4':
-            AddNewRoomFlow();
-            break;
-
-        case '5':
-            UpdateRoomDescriptionFlow();
-            break;
-
-        case '6':
-            List<QR.AllRooms> r = _roomService.GetAllRooms();
-            RoomDisplay.DisplayAllRooms(r);
-            int selectedRoom = Helper.AskForIntInRange("Välj Rum:",0,r.Count);
-            if (selectedRoom == 0)
+            switch (choice.KeyChar)
+            {
+            case '1':
+                List <QR.AllRooms> allRooms = _roomService.GetAllRooms();
+                RoomDisplay.DisplayAllRooms(allRooms);
                 break;
-            
-            DateTime date = Helper.AskForDate("Dagens datum");
 
+            case '2':
+                var freeRooms = SelectPeriod();
+                RoomDisplay.DisplayFreeRooms(freeRooms.rooms,freeRooms.checkIn,freeRooms.checkOut,freeRooms.checkIn);
+                break;
 
-            break;
+            case '3':
+                // DateTime checkIn = Helper.AskForDate("Datum Från");
+                // DateTime checkOut = Helper.AskForDate("Datum Till");
+                var rooms = SelectPeriod();
+                List<QR.BookedRooms> bookedRoomsForPeriod = _roomService.GetBookedRoomsForPeriod(rooms.checkIn,rooms.checkOut);
+                RoomDisplay.DisplayBookedRooms(bookedRoomsForPeriod);
+                break;
 
-        case '8':
-            bool? updatePrice = ChangeRoomPrice();
-            if(updatePrice == true)
-                    Console.WriteLine("Pris Uppdaterat");
-            break;
-        default:
-            break;
-        }
-        Helper.PauseToRead();
+            case '4':
+                AddNewRoomFlow();
+                break;
+
+            case '5':
+                UpdateRoomDescriptionFlow();
+                break;
+
+            case '6':
+                List<QR.AllRooms> r = _roomService.GetAllRooms();
+                RoomDisplay.DisplayAllRooms(r);
+                int selectedRoom = Helper.AskForIntInRange("Välj Rum:",0,r.Count);
+                if (selectedRoom == 0)
+                    break;
+                
+                DateTime date = Helper.AskForDate("Dagens datum");
+                break;
+
+            case '8':
+                bool? updatePrice = ChangeRoomPrice();
+                if(updatePrice == true)
+                        Console.WriteLine("Pris Uppdaterat");
+                break;
+
+            case '0':
+                return;  
+                 
+            default:
+                break;
+            }
+        }    
     }
 
     
-    internal (List<QR.FreeRooms> rooms,DateTime checkIn, DateTime checkOut) ShowFreeRooms()
+    internal (List<QR.FreeRooms> rooms,DateTime checkIn, DateTime checkOut) SelectPeriod()
     {
         DateTime checkIn;
         DateTime checkOut;

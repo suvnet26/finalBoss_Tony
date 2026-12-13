@@ -45,7 +45,7 @@ public class ReceptionMeny
 
             List<QR.Review> reviews = freshInfo.Reviews;
             ReceptionDisplay.DisplayRandomReview(reviews);
-
+        
             Console.WriteLine("=====================================");
             Console.WriteLine();
             Console.WriteLine("1. Skapa bokning");
@@ -59,6 +59,7 @@ public class ReceptionMeny
             Console.WriteLine("0. Avsluta");
             Console.WriteLine("=====================================");
             Console.Write("Välj alternativ: ");
+
         
             ConsoleKeyInfo choice = Console.ReadKey(true);
             switch (choice.KeyChar)
@@ -82,7 +83,7 @@ public class ReceptionMeny
                 break;
             
             case '5':
-                var freeRooms = _roomMeny.ShowFreeRooms();
+                var freeRooms = _roomMeny.SelectPeriod();
                 RoomDisplay.DisplayFreeRooms(freeRooms.rooms,freeRooms.checkIn,freeRooms.checkOut,freeRooms.checkIn);
                 Helper.PauseToRead();
                 break;
@@ -95,10 +96,10 @@ public class ReceptionMeny
                 break;
 
             case '0':
-                break;
+                return;
 
             default:
-                return;
+                break;
             }
         }  
     }

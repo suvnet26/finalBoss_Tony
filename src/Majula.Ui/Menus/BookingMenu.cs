@@ -45,34 +45,41 @@ public class BookingMenu
         Console.WriteLine("================================");
         Console.Write("Välj alternativ: ");
 
-        ConsoleKeyInfo choice  = Console.ReadKey(true);
-
-        switch (choice.KeyChar)
+        
+        while (true)
         {
-        case '1':
-            BookingFlow(); 
-            break; 
+            ConsoleKeyInfo choice  = Console.ReadKey(true);
 
-        case '2':   
-            Guest? selectedGuest = _guestmenu.SelectGuest();
-
-            if (selectedGuest != null)
+            switch (choice.KeyChar)
             {
-                int guestId = selectedGuest.Id;
-                List<QR.GuestBooking> bookings =  _bookingService.GetGuestAllBookings(guestId);
-                BookingDisplay.DisplayFoundBookings(bookings,selectedGuest);
-                int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
-                if (selectedBooking == 0)
-                    break;
-                List<QR.BookedRoom> rooms =  _bookingService.GetBookedRooms(bookings[selectedBooking-1].BookingId);
-                BookingDisplay.DisplayBookedRooms(rooms);   
-                Helper.PauseToRead();
+            case '1':
+                BookingFlow(); 
+                break; 
+
+            case '2':   
+                Guest? selectedGuest = _guestmenu.SelectGuest();
+
+                if (selectedGuest != null)
+                {
+                    int guestId = selectedGuest.Id;
+                    List<QR.GuestBooking> bookings =  _bookingService.GetGuestAllBookings(guestId);
+                    BookingDisplay.DisplayFoundBookings(bookings,selectedGuest);
+                    int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
+                    if (selectedBooking == 0)
+                        break;
+                    List<QR.BookedRoom> rooms =  _bookingService.GetBookedRooms(bookings[selectedBooking-1].BookingId);
+                    BookingDisplay.DisplayBookedRooms(rooms);   
+                    Helper.PauseToRead();
+                }
+                break;
+
+            case '0':
+                return;
+
+            default:
+                break; 
             }
-            break;
-            
-        default:
-            break; 
-        }
+        }   
     }
     
 

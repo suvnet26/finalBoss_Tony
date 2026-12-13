@@ -29,33 +29,39 @@ public class GuestMenu
         Console.WriteLine("================================");
         Console.Write("Välj alternativ: ");
 
-        ConsoleKeyInfo choice  = Console.ReadKey(true);
-
-        switch (choice.KeyChar)
+        while (true)
         {
-        case '1':
-            Guest newG = AddNewGuest();
-            int success = _guestService.AddGuest(newG);
-            break;
+            ConsoleKeyInfo choice  = Console.ReadKey(true);
 
-        case '2':
-            List <Guest> allGuests = _guestService.GetAllGuests();
-            GuestDisplay.DisplayCustomers(allGuests);
-            break;
-        
-        case '3':
-            Guest? selectedGuest = SelectGuest();
-            if(selectedGuest != null)
-                {
-                    GuestDisplay.DisplayGuest(selectedGuest);
-                    Helper.PauseToRead();
-                }
-            break;
-        default:
-            break;
+            switch (choice.KeyChar)
+            {
+            case '1':
+                Guest newG = AddNewGuest();
+                int success = _guestService.AddGuest(newG);
+                break;
+
+            case '2':
+                List <Guest> allGuests = _guestService.GetAllGuests();
+                GuestDisplay.DisplayCustomers(allGuests);
+                break;
+            
+            case '3':
+                Guest? selectedGuest = SelectGuest();
+                if(selectedGuest != null)
+                    {
+                        GuestDisplay.DisplayGuest(selectedGuest);
+                        Helper.PauseToRead();
+                    }
+                break;
+
+            case '0':
+                return;
+                
+            default:
+                break;
+            }
         }
     }
-
     internal Guest? SelectGuest()
     {
         while (true)
