@@ -250,6 +250,7 @@ public class BookingRepository : IBookingRepository
         return bookingsForSingleGuests;
     }  
 
+
     public decimal GetRatingScore()
     {
         using IDbConnection connection = db.CreateConnection();
@@ -265,6 +266,7 @@ public class BookingRepository : IBookingRepository
         else
             return avgRating.Value;
     } 
+
 
     public List<QR.Review> GetLatestReviews()
     {
@@ -284,5 +286,19 @@ public class BookingRepository : IBookingRepository
         return reviews;
     }
 
+    public QR.DashBoardInfo DashBoardInfo()
+	{
+		using IDbConnection connection = db.CreateConnection();
+		var result = connection.QueryMultiple("GetReceptionDashboard", commandType: CommandType.StoredProcedure);
+		
+		decimal averageR = result.ReadSingle<decimal>();
+		List<QR.Review> reviews = result.Read<QR.Review>().ToList();
+		int freeRooms = result.ReadSingle<int>();
+		int excpectedCheckIns = result.ReadSingle<int>();
+
+		QR.DashBoardInfo dasboard = new(averageR,reviews,freeRooms,excpectedCheckIns);
+
+		return dasboard;
+	}
 
 }

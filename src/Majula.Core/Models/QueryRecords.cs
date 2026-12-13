@@ -1,6 +1,6 @@
 
-
 namespace Majula.Core.Models;
+
 
 public class QueryRecords
 {
@@ -53,4 +53,12 @@ public class QueryRecords
         string Comment,
         int Rating,
         DateTime ReviewDate );
+
+    public record DashBoardInfo(
+        decimal AverageRating,
+        List<Review> Reviews,
+        int FreeRooms,
+        int ExcpectedCheckIns
+    );
 }
+

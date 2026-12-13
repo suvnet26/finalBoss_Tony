@@ -88,4 +88,21 @@ public interface IBookingRepository
     /// Returnerar en lista.
     /// </summary>
     List<QR.Review> GetLatestReviews();
+
+    /// <summary>
+    /// Anropar en stored procedure med fyra SELECT-frågor
+    /// för att hämta information till receptionens dashboard.
+    /// 1. Medelbetyg.
+    /// 2. De 20 senaste recensionerna.
+    /// 3. Antal lediga rum inatt.
+    /// 4. Väntande incheckningar (inklusive försenade).
+    ///
+    /// Använder Dappers QueryMultiple() för att läsa resultaten
+    /// i samma ordning som frågorna i proceduren.
+    /// OBS! Ordningen är viktig.
+    ///
+    /// Samlar resultaten i ett gemensamt DashBoardInfo-record
+    /// som sedan returneras.
+    /// </summary>
+    QR.DashBoardInfo DashBoardInfo();
 }

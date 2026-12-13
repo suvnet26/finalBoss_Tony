@@ -3,7 +3,8 @@ using System.Data;
 using Dapper;
 using Majula.Infrastructure.DbConnection;
 using Majula.Core.Interfaces;
-
+using QR = Majula.Core.Models.QueryRecords;
+using System.IO.Pipelines;
 namespace Majula.Infrastructure.Repositories;
 
 public class GuestRepository : IGuestRepository
@@ -66,6 +67,7 @@ public class GuestRepository : IGuestRepository
 	}
 
 	public List<Guest> SearchGuests(string search)
+
 	{
 		using IDbConnection connection = db.CreateConnection();
 
@@ -79,4 +81,6 @@ public class GuestRepository : IGuestRepository
 
 		return foundGuests;
 	}
+
+
 }

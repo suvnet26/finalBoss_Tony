@@ -84,6 +84,12 @@ public class BookingService
         return _bookingRepo.GetLatestReviews();
     }
 
+    /// <inheritdoc cref="IBookingRepository.DashBoardInfo"/>
+    public QR.DashBoardInfo DashBoardInfo()
+    {
+        return _bookingRepo.DashBoardInfo();
+    }
+
     //Metoder Affärsregler
     public bool ValidDateCheck(DateTime checkIn, DateTime checkOut)
     {
