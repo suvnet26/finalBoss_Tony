@@ -19,26 +19,27 @@ public class RoomMenu
 
     public void ShowRoomMenu()
     {
-        Console.Clear();
-        Console.WriteLine("================================");
-        Console.WriteLine("        HOTELLET - RUM");
-        Console.WriteLine("================================");
-        Console.WriteLine();
-        Console.WriteLine("1. Visa alla rum");
-        Console.WriteLine("2. Visa lediga rum");
-        Console.WriteLine("3. Visa alla bokade rum");
-        Console.WriteLine("4. Lägg till nytt rum");
-        Console.WriteLine("5. Ändra beskrivning i rumstyp");
-        Console.WriteLine("6. Ta rum ur drift/Återaktivera rum");
-        Console.WriteLine("7. Hantera rumstyper");
-        Console.WriteLine("8. Ändra rumspriser");
-        Console.WriteLine();
-        Console.WriteLine("0. Tillbaka");
-        Console.WriteLine("================================");
-        Console.Write("Välj alternativ: ");
-
-        while(true)
+        while (true)
         {
+            Console.Clear();
+            Console.WriteLine("================================");
+            Console.WriteLine("        HOTELLET - RUM");
+            Console.WriteLine("================================");
+            Console.WriteLine();
+            Console.WriteLine("1. Visa alla rum");
+            Console.WriteLine("2. Visa lediga rum");
+            Console.WriteLine("3. Visa alla bokade rum");
+            Console.WriteLine("4. Lägg till nytt rum");
+            Console.WriteLine("5. Ändra beskrivning i rumstyp");
+            Console.WriteLine("6. Ta rum ur drift/Återaktivera rum");
+            Console.WriteLine("7. Hantera rumstyper");
+            Console.WriteLine("8. Ändra rumspriser");
+            Console.WriteLine();
+            Console.WriteLine("0. Tillbaka");
+            Console.WriteLine("================================");
+            Console.Write("Välj alternativ: ");
+
+        
             ConsoleKeyInfo choice  = Console.ReadKey(true);
 
             switch (choice.KeyChar)
@@ -54,8 +55,6 @@ public class RoomMenu
                 break;
 
             case '3':
-                // DateTime checkIn = Helper.AskForDate("Datum Från");
-                // DateTime checkOut = Helper.AskForDate("Datum Till");
                 var rooms = SelectPeriod();
                 List<QR.BookedRooms> bookedRoomsForPeriod = _roomService.GetBookedRoomsForPeriod(rooms.checkIn,rooms.checkOut);
                 RoomDisplay.DisplayBookedRooms(bookedRoomsForPeriod);
@@ -87,7 +86,7 @@ public class RoomMenu
 
             case '0':
                 return;  
-                 
+
             default:
                 break;
             }
@@ -97,6 +96,7 @@ public class RoomMenu
     
     internal (List<QR.FreeRooms> rooms,DateTime checkIn, DateTime checkOut) SelectPeriod()
     {
+        Console.Clear();
         DateTime checkIn;
         DateTime checkOut;
         Console.Clear();
@@ -138,8 +138,8 @@ public class RoomMenu
     }
 
     private bool? ChangeRoomPrice()
-
     {
+        Console.Clear();
         int roomTypeId;
         List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
         RoomDisplay.DisplayRoomTypesWithPrice(rooms);
@@ -149,6 +149,7 @@ public class RoomMenu
 
         while (true)
         {
+            Console.Clear();
             decimal newPrice = Helper.AskForDecimal($"Ange: Nytt Rums pris för {rooms[selectedRoom-1].roomType}");
             DateTime startDate = Helper.AskForDate("Ange: Datum när pris skall börja gälla");
             
@@ -178,8 +179,9 @@ public class RoomMenu
 
     public void AddNewRoomFlow()
     {
-    while (true)
+        while (true)
         {
+            Console.Clear();
             List<QR.RoomTypesWithPrice> rooms =  _roomService.GetAllRoomTypesWithPrice();
             RoomDisplay.DisplayRoomTypesWithPrice(rooms);
             int roomType = Helper.AskForIntInRange("Välj typ av rum",0,rooms.Count);
@@ -206,6 +208,7 @@ public class RoomMenu
     {
         while (true)
         {
+            Console.Clear();
             List<QR.RoomTypesWithPrice> rooms =  _roomService.GetAllRoomTypesWithPrice();
             RoomDisplay.DisplayRoomTypesWithPrice(rooms);
             int roomType = Helper.AskForIntInRange("Välj typ av rum",0,rooms.Count);

@@ -1,4 +1,5 @@
 using System;
+using HelperLib;
 using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Ui;
 
@@ -44,6 +45,7 @@ public class RoomDisplay
             Console.WriteLine("Inga lediga rum under vald period.");
             Console.ResetColor();
         }
+        Helper.PauseToRead();
 }
 
     internal static void DisplayAllRooms(List<QR.AllRooms> allRooms)
@@ -79,6 +81,7 @@ public class RoomDisplay
 
         Console.WriteLine("------------------------------------------------------------");
         Console.WriteLine($"Totalt antal rum: {allRooms.Count}");
+        Helper.PauseToRead();
     }
 
     internal static void DisplayBookedRooms(List<QR.BookedRooms> bookedRooms)
@@ -127,6 +130,7 @@ public class RoomDisplay
 
         Console.WriteLine("--------------------------------------------------------------------------------------------------------------");
         Console.WriteLine($"Totalt antal bokade rumsposter: {bookedRooms.Count}");
+        Helper.PauseToRead();
     }
 
     internal static void DisplayRoomTypesWithPrice(List<QR.RoomTypesWithPrice> roomTypes)

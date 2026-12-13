@@ -14,23 +14,24 @@ public class GuestMenu
 
     public void ShowGuestMenu()
     {
-        Console.Clear();
-        Console.WriteLine("================================");
-        Console.WriteLine("       HOTEL MAJULA - GÄSTER");
-        Console.WriteLine("================================");
-        Console.WriteLine();
-        Console.WriteLine("1. Registrera ny gäst");
-        Console.WriteLine("2. Visa alla gäster");
-        Console.WriteLine("3. Sök gäst");
-        Console.WriteLine("4. Uppdatera kunduppgifter");
-        Console.WriteLine("5. Ta bort gäst");
-        Console.WriteLine();
-        Console.WriteLine("0. Tillbaka");
-        Console.WriteLine("================================");
-        Console.Write("Välj alternativ: ");
-
         while (true)
         {
+            Console.Clear();
+            Console.WriteLine("================================");
+            Console.WriteLine("       HOTEL MAJULA - GÄSTER");
+            Console.WriteLine("================================");
+            Console.WriteLine();
+            Console.WriteLine("1. Registrera ny gäst");
+            Console.WriteLine("2. Visa alla gäster");
+            Console.WriteLine("3. Sök gäst");
+            Console.WriteLine("4. Uppdatera kunduppgifter");
+            Console.WriteLine("5. Ta bort gäst");
+            Console.WriteLine();
+            Console.WriteLine("0. Tillbaka");
+            Console.WriteLine("================================");
+            Console.Write("Välj alternativ: ");
+
+        
             ConsoleKeyInfo choice  = Console.ReadKey(true);
 
             switch (choice.KeyChar)
@@ -56,7 +57,7 @@ public class GuestMenu
 
             case '0':
                 return;
-                
+
             default:
                 break;
             }
@@ -65,7 +66,7 @@ public class GuestMenu
     internal Guest? SelectGuest()
     {
         while (true)
-        {
+        {   
             string search = Helper.AskForNonEmptyString("Ange Förnamn eller Efternamn på Gästen");
             List<Guest> foundGuests = _guestService.SearchGuests(search);
             int foundGuestCount = foundGuests.Count;

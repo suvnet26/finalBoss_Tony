@@ -31,8 +31,7 @@ public class ReceptionMeny
     {
         while (true)
         {
-            Console.Clear();
-            
+            Console.Clear();  
             Console.WriteLine("=====================================");
             Console.WriteLine("       HOTEL MAJULA - RECEPTION");
             Console.WriteLine("=====================================");
@@ -133,6 +132,7 @@ public class ReceptionMeny
 
     private void CheckOutFlow()
     {
+        Console.Clear();
         QR.CheckedInRoom? room = SelectRoomForCheckOut();
         if ( room == null)
             return;
@@ -141,10 +141,12 @@ public class ReceptionMeny
             bool validCheck = _bookingService.CanChangeStatus((BookingStatus)room.StatusId, BookingStatus.CheckedOut);
             if (validCheck == true)
             {
-                bool checkedOut = _bookingService.CheckoutRoom(room);
+                bool paid = Helper.AskForYesOrNo("Rummet Betalt?");
+                
+                bool checkedOut = _bookingService.CheckoutRoom(room,paid);
                 if (checkedOut == true)
                 {
-                    bool reviewBool = _bookingMenu.PresentReceipt(room);
+                    bool reviewBool = _bookingMenu.PresentReceipt(room,paid);
                     if (reviewBool == true)
                         _bookingMenu.MakeReview(room);
                 }
@@ -160,6 +162,7 @@ public class ReceptionMeny
     {
         while (true)
         {
+            Console.Clear();
             List<QR.CheckedInRoom> rooms = _bookingService.GetCheckedInRooms();
             BookingDisplay.DisplayCheckedInRooms(rooms);
             int selectedRoom = Helper.AskForIntInRange("Välj rum att Checka Ut[]",0,rooms.Count);
