@@ -49,4 +49,16 @@ public interface IRoomRepository
    /// Uppdaterar rumstypens beskrivning, vilket påverkar samtliga rum av den typen.
    /// </summary>
    int UpdateDescription(int roomTypeId, string newDescription);
+
+
+   /// <summary>
+   /// Kollar om rummet har en aktiv bokning just nu.
+   /// </summary>
+   public bool HasActiveBookings(int roomNumber);
+
+
+   /// <summary>
+   /// Ändrar status för IsOperational som en strömbrytare av/på..
+   /// </summary>   
+   public bool ToggleRoomOperational(int roomNumber);
 }

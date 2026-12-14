@@ -158,6 +158,7 @@ public class RoomSqlRepository : IRoomRepository
     }
 
     public int UpdateDescription(int roomTypeId, string newDescription)
+
     {
         using IDbConnection connection = db.CreateConnection();
         int updateRows = connection.Execute(
@@ -169,5 +170,43 @@ public class RoomSqlRepository : IRoomRepository
         );
 
         return updateRows;
+    }
+
+    public bool HasActiveBookings(int roomNumber)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        int activeBooking = connection.QuerySingle<int>(
+        """
+        SELECT  Count(*)
+        FROM    Room
+        JOIN    RoomToBooking ON RoomToBooking.RoomId = Room.Id
+        WHERE   RoomToBooking.StatusId IN (1,2) 
+                AND Room.Number = @roomNumber;
+        """, new {roomNumber}
+        );
+
+        if (activeBooking != 0)
+            return true;
+        else
+            return false;
+    }
+
+    public bool ToggleRoomOperational(int roomNumber)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        int affectedRows = connection.Execute(
+            """
+            UPDATE Room
+            SET IsOperational = NOT IsOperational
+            WHERE Number = @roomNumber;
+            """, new {roomNumber}
+        );
+
+        if(affectedRows == 1)
+            return true;
+        else    
+            return false;
     }
 }

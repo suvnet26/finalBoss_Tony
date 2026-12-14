@@ -69,13 +69,7 @@ public class RoomMenu
                     break;
 
                 case '6':
-                    List<QR.AllRooms> r = _roomService.GetAllRooms();
-                    RoomDisplay.DisplayAllRooms(r);
-                    int selectedRoom = Helper.AskForIntInRange("Välj Rum:", 0, r.Count);
-                    if (selectedRoom == 0)
-                        break;
-
-                    DateTime date = Helper.AskForDate("Dagens datum");
+                    ManageRoomOperationalStatus();
                     break;
 
                 case '8':
@@ -229,6 +223,15 @@ public class RoomMenu
     }
 
 
-
+    private void ManageRoomOperationalStatus()
+    {
+        List<QR.AllRooms> r = _roomService.GetAllRooms();
+        RoomDisplay.DisplayAllRooms(r);
+        int sRoom = Helper.AskForIntInRange("Välj Rum:", 0, r.Count);
+        _roomService.ChangeRoomOperationalStatus(r[sRoom - 1].Number, r[sRoom - 1].IsOperational);
+        List<QR.AllRooms> room = _roomService.GetAllRooms();
+        Console.WriteLine($"\nRum {r[sRoom - 1].Number} | Ny status: {(room[sRoom - 1].IsOperational ? "I drift" : "Ur drift")}");
+        Helper.PauseToRead();
+    }
 
 }
