@@ -8,6 +8,15 @@ public class RoomService
 {
     private readonly IRoomRepository _roomRepo;
 
+    public RoomService(IRoomRepository incomingRepo)
+    {
+        _roomRepo = incomingRepo;
+    }
+
+    /// <summary>
+    /// Ändrar rummets driftstatus. Ett rum kan alltid återaktiveras,
+    /// men får endast tas ur drift om det saknar aktiva bokningar.
+    /// </summary>
     public void ChangeRoomOperationalStatus(int roomNumber, bool isOperational)
     {
         if (isOperational == true)
@@ -15,15 +24,10 @@ public class RoomService
             bool activeBooking = HasActiveBookings(roomNumber);
 
             if (activeBooking == false)
-               ToggleRoomOperational(roomNumber);  
+                ToggleRoomOperational(roomNumber);
         }
         else
             ToggleRoomOperational(roomNumber);
-    }
-
-    public RoomService(IRoomRepository incomingRepo)
-    {
-        _roomRepo = incomingRepo;
     }
 
     /// <inheritdoc cref="IRoomRepository.GetAllRooms"/>
