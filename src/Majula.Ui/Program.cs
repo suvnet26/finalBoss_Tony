@@ -19,9 +19,9 @@ BookingService bookingService = new(bookingRepository);
 
 // Steg 3: Injecta service till meny
 GuestMenu guestMenu = new(guestService);
-BookingMenu bookingMenu = new(bookingService,guestService,roomService,guestMenu);
-RoomMenu roomMenu = new(roomService,bookingService);
+BookingMenu bookingMenu = new(bookingService, guestService, roomService, guestMenu);
+RoomMenu roomMenu = new(roomService, bookingService);
 
-ReceptionMeny receptionMeny = new(bookingMenu,guestMenu,roomMenu,bookingService);
+ReceptionMeny receptionMeny = new(bookingMenu, guestMenu, roomMenu, bookingService);
 
 receptionMeny.ShowReceptionMeny();

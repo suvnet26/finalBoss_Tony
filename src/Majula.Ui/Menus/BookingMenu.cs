@@ -47,31 +47,31 @@ public class BookingMenu
             Console.WriteLine("================================");
             Console.Write("Välj alternativ: ");
 
-            ConsoleKeyInfo choice  = Console.ReadKey(true);
+            ConsoleKeyInfo choice = Console.ReadKey(true);
 
             switch (choice.KeyChar)
             {
-            case '1':
-                BookingFlow(); 
-                break; 
+                case '1':
+                    BookingFlow();
+                    break;
 
-            case '2':   
-                Guest? selectedGuest = _guestmenu.SelectGuest();
+                case '2':
+                    Guest? selectedGuest = _guestmenu.SelectGuest();
 
-                if (selectedGuest != null)
-                    ShowGuestBookingDetails(selectedGuest);
-                
-                break;
+                    if (selectedGuest != null)
+                        ShowGuestBookingDetails(selectedGuest);
 
-            case '0':
-                return;
+                    break;
 
-            default:
-                break; 
+                case '0':
+                    return;
+
+                default:
+                    break;
             }
-        }   
+        }
     }
-    
+
 
     private int SelectGuestForBooking()
     {
@@ -83,7 +83,7 @@ public class BookingMenu
             Guest? selectedGuest;
             bool existingGuest = Helper.AskForYesOrNo("Har du varit gäst hos oss innan?");
 
-            if(existingGuest == true)
+            if (existingGuest == true)
             {
                 selectedGuest = _guestmenu.SelectGuest();
             }
@@ -98,14 +98,14 @@ public class BookingMenu
             {
                 GuestDisplay.DisplayGuest(selectedGuest);
                 bool correct = Helper.AskForYesOrNo("Korrekt Gäst?");
-           
+
                 if (correct == true)
-                    return selectedGuest.Id; 
-            }        
+                    return selectedGuest.Id;
+            }
         }
     }
 
-    private (DateTime checkIn, DateTime checkOut)SelectBookingDates()
+    private (DateTime checkIn, DateTime checkOut) SelectBookingDates()
     {
         while (true)
         {
@@ -113,50 +113,50 @@ public class BookingMenu
 
             bool validcheckInDate = _bookingService.IsDateTodayOrLater(checkIn);
 
-            if(validcheckInDate == true)
+            if (validcheckInDate == true)
             {
-                while(true)
+                while (true)
                 {
                     DateTime checkOut = Helper.AskForDate("Ange: Checkout");
-                    bool validCheckoutDate = _bookingService.ValidDateCheck(checkIn,checkOut);
+                    bool validCheckoutDate = _bookingService.ValidDateCheck(checkIn, checkOut);
                     if (validCheckoutDate == true)
                     {
-                        int nightsBooked = _bookingService.NumberOfNights(checkIn,checkOut);
-                        if(nightsBooked == 1)
+                        int nightsBooked = _bookingService.NumberOfNights(checkIn, checkOut);
+                        if (nightsBooked == 1)
                             Console.WriteLine($"Du har valt {nightsBooked} natt");
                         else
                             Console.WriteLine($"Du har valt {nightsBooked} nätter");
                         Helper.PauseToRead();
-                        return (checkIn,checkOut);
+                        return (checkIn, checkOut);
                     }
                     else
                     {
                         Console.WriteLine("Vänligen välj ett datum som ligger");
                         Console.WriteLine($"minst 1 dag efter {checkIn:yyyy.MM.dd}");
                     }
-                }   
+                }
             }
             else
             {
                 Console.WriteLine("Då har valt ett felaktigt datum!");
                 Console.WriteLine($"Tidigaste CheckIn: {DateTime.Today:yyyy.MM.dd}");
             }
-                
-        } 
+
+        }
     }
 
     private QR.FreeRooms? SelectRoom(DateTime checkIn, DateTime checkOut, DateTime orderDate)
     {
         Console.Clear();
-        List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn,checkOut,orderDate);
-        RoomDisplay.DisplayFreeRooms(freeRooms,checkIn,checkOut,orderDate);
-        int roomId = Helper.AskForIntInRange("Välj rum:",0,freeRooms.Count);
-        
-        if(roomId != 0)   
-            return freeRooms[roomId-1];
+        List<QR.FreeRooms> freeRooms = _roomService.GetFreeRoomsForPeriod(checkIn, checkOut, orderDate);
+        RoomDisplay.DisplayFreeRooms(freeRooms, checkIn, checkOut, orderDate);
+        int roomId = Helper.AskForIntInRange("Välj rum:", 0, freeRooms.Count);
+
+        if (roomId != 0)
+            return freeRooms[roomId - 1];
         else
             return null;
-        
+
     }
 
 
@@ -166,13 +166,13 @@ public class BookingMenu
         bool acceptPrice = Helper.AskForYesOrNo($"Acceptera Pris: {selectedRoom.ListPrice}");
         bool validprice = _bookingService.CheckPrice(selectedRoom.ListPrice);
 
-        if(validprice == false)
+        if (validprice == false)
         {
             Console.WriteLine($"Kolla listpriset för rum nr: {selectedRoom.RoomNumber}");
             Console.WriteLine("Ring Lasse på IT");
         }
 
-        else if(acceptPrice == true)
+        else if (acceptPrice == true)
             return roomPrice;
 
         while (true)
@@ -185,7 +185,7 @@ public class BookingMenu
             {
                 Console.WriteLine($"Felaktigt pris: {roomPrice}");
                 Console.WriteLine("Tillåtna priser: 0kr - 10 000kr");
-            }          
+            }
         }
     }
 
@@ -204,27 +204,27 @@ public class BookingMenu
 
             //Steg 3: Sätt Bokingsdatum.
             DateTime orderDate = DateTime.Today;
-            
+
             //Steg 4: Välj ett ledigt rum för vistelsen.
             QR.FreeRooms? selectedRoom = SelectRoom(checkIn, checkOut, orderDate);
-                if(selectedRoom == null)
-                {
-                    Console.WriteLine("Inget rum valt!");
-                    bool newTry = Helper.AskForYesOrNo("Vill du börja om bokning?");
-                    if(newTry == true)
-                        continue;
-                    else
-                        break;
-                }
-                    
-                int numberOfNights = _bookingService.NumberOfNights(checkIn,checkOut);
-            
+            if (selectedRoom == null)
+            {
+                Console.WriteLine("Inget rum valt!");
+                bool newTry = Helper.AskForYesOrNo("Vill du börja om bokning?");
+                if (newTry == true)
+                    continue;
+                else
+                    break;
+            }
+
+            int numberOfNights = _bookingService.NumberOfNights(checkIn, checkOut);
+
             //Steg 5: Sätt pris antigen genom acceptera ListPris eller sätt individuellt
             decimal roomPrice = SelectRoomPrice(selectedRoom);
-            decimal totalCost = _bookingService.CalculateTotalCost(numberOfNights,roomPrice);
+            decimal totalCost = _bookingService.CalculateTotalCost(numberOfNights, roomPrice);
 
             //Steg 6: Lista all Info Bekräfta om det är korrekt 
-            BookingDisplay.DisplayBookingSummary(guest,selectedRoom,checkIn,checkOut,orderDate,numberOfNights,roomPrice,totalCost);
+            BookingDisplay.DisplayBookingSummary(guest, selectedRoom, checkIn, checkOut, orderDate, numberOfNights, roomPrice, totalCost);
             bool confirmBooking = Helper.AskForYesOrNo("Bekräfta bokningen?");
 
             //Steg 7: Om allt var OK så körs två querys mot dbn !
@@ -233,16 +233,16 @@ public class BookingMenu
                 try
                 {
                     bool bonfireLit = _bookingService.CreateBookingWithRoom(
-                                        guestId,orderDate,selectedRoom.RoomId,
-                                        checkIn,checkOut,roomPrice);
-                    if(bonfireLit == true)
+                                        guestId, orderDate, selectedRoom.RoomId,
+                                        checkIn, checkOut, roomPrice);
+                    if (bonfireLit == true)
                     {
                         Console.WriteLine("🔥");
                         Helper.PauseToRead();
                         break;
                     }
                 }
-                catch(Exception)
+                catch (Exception)
                 {
                     Console.ForegroundColor = ConsoleColor.DarkRed;
                     Console.WriteLine("🛑 Bokning Misslyckad 🛑 ");
@@ -255,27 +255,27 @@ public class BookingMenu
             }
 
             //while loop här då för multiplarumsbokningar!!!
-        } 
+        }
     }
 
     public int? SelectBooking(Guest guest)
-    {   
+    {
         Console.Clear();
         List<QR.GuestBooking> bookings = _bookingService.GetGuestBookings(guest.Id);
-        if(bookings.Count == 0)
+        if (bookings.Count == 0)
         {
             Console.WriteLine("Inga bokningar funna"!);
             Helper.PauseToRead();
             return null;
         }
-        
-        BookingDisplay.DisplayFoundBookings(bookings,guest);
-        int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
+
+        BookingDisplay.DisplayFoundBookings(bookings, guest);
+        int selectedBooking = Helper.AskForIntInRange("Välj Bokning", 0, bookings.Count);
         selectedBooking--;
-        if(selectedBooking == -1)
+        if (selectedBooking == -1)
             return null;
         else
-            return bookings[selectedBooking].BookingId;  
+            return bookings[selectedBooking].BookingId;
     }
 
 
@@ -286,20 +286,20 @@ public class BookingMenu
 
         BookingStatus currentStatus = (BookingStatus)selectedRoom.StatusId;
         BookingStatus checkIn = BookingStatus.CheckedIn;
-        bool checkedIn = _bookingService.CanChangeStatus(currentStatus,checkIn);
+        bool checkedIn = _bookingService.CanChangeStatus(currentStatus, checkIn);
         if (checkedIn == true)
         {
             //Kontroll för att checkin på rätt dag !!
             bool checkInDate = Helper.AskForYesOrNo($"Checkin Datum Bokat: {selectedRoom.BookedCheckIn:yyyy-MM-dd}");
-            if(checkInDate == true)
-                {   
-                    BookingDisplay.DisplayCheckInSummary(guest,selectedRoom);
-                    int check = _bookingService.CheckInRoom(rTBId,selectedRoom.BookedCheckIn,(int)checkIn);
-                    if (check == 1)
-                        return true;
-                    else
-                        return false;
-                }
+            if (checkInDate == true)
+            {
+                BookingDisplay.DisplayCheckInSummary(guest, selectedRoom);
+                int check = _bookingService.CheckInRoom(rTBId, selectedRoom.BookedCheckIn, (int)checkIn);
+                if (check == 1)
+                    return true;
+                else
+                    return false;
+            }
             else
                 return false;
         }
@@ -314,27 +314,27 @@ public class BookingMenu
         List<QR.BookedRoom> rooms = _bookingService.GetBookedRooms(bookingId);
 
         BookingDisplay.DisplayBookedRooms(rooms);
-        int selectedRoom = Helper.AskForIntInRange("Välj Rum För Incheckning:",0,rooms.Count);
+        int selectedRoom = Helper.AskForIntInRange("Välj Rum För Incheckning:", 0, rooms.Count);
         selectedRoom--;
-        if(selectedRoom == -1)
+        if (selectedRoom == -1)
             return null;
         else
             return rooms[selectedRoom];
     }
 
-    
+
     internal void MakeReview(QR.CheckedInRoom room)
     {
         while (true)
         {
             string reviewStr = Helper.AskForNonEmptyString("Vad vill du säga om dit besök hos oss?");
-            int reviewRating = Helper.AskForIntInRange("Betyg 1-5",1,5);
+            int reviewRating = Helper.AskForIntInRange("Betyg 1-5", 1, 5);
             Console.WriteLine($"Du har skrivit: {reviewStr}\nDitt satta Betyg: {reviewRating}");
             bool correcReview = Helper.AskForYesOrNo("Är du nöj med ditt svar?");
-            if ( correcReview == true)
+            if (correcReview == true)
             {
                 bool reviewMade = _bookingService.LeaveReview(room, reviewStr, reviewRating);
-                if(reviewMade == true)
+                if (reviewMade == true)
                 {
                     Console.WriteLine("Tack !");
                     Helper.PauseToRead();
@@ -347,13 +347,13 @@ public class BookingMenu
     private void ShowGuestBookingDetails(Guest selectedGuest)
     {
         int guestId = selectedGuest.Id;
-        List<QR.GuestBooking> bookings =  _bookingService.GetGuestAllBookings(guestId);
-        BookingDisplay.DisplayFoundBookings(bookings,selectedGuest);
-        int selectedBooking = Helper.AskForIntInRange("Välj Bokning",0,bookings.Count);
+        List<QR.GuestBooking> bookings = _bookingService.GetGuestAllBookings(guestId);
+        BookingDisplay.DisplayFoundBookings(bookings, selectedGuest);
+        int selectedBooking = Helper.AskForIntInRange("Välj Bokning", 0, bookings.Count);
         if (selectedBooking == 0)
             return;
-        List<QR.BookedRoom> rooms =  _bookingService.GetBookedRooms(bookings[selectedBooking-1].BookingId);
-        BookingDisplay.DisplayBookedRooms(rooms);   
+        List<QR.BookedRoom> rooms = _bookingService.GetBookedRooms(bookings[selectedBooking - 1].BookingId);
+        BookingDisplay.DisplayBookedRooms(rooms);
         Helper.PauseToRead();
     }
 
@@ -361,8 +361,8 @@ public class BookingMenu
     {
         Console.Clear();
         int nights = _bookingService.NumberOfNights(room.BookedCheckIn, room.BookedCheckout);
-        decimal totalCost = _bookingService.CalculateTotalCost(nights,room.PricePerNight);
-        BookingDisplay.DisplayReceipt(room,nights,totalCost,paid);
+        decimal totalCost = _bookingService.CalculateTotalCost(nights, room.PricePerNight);
+        BookingDisplay.DisplayReceipt(room, nights, totalCost, paid);
         bool reviewBool = Helper.AskForYesOrNo("Vill du lämna en Recension för din vistelse");
         return reviewBool;
     }

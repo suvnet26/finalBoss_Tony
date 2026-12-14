@@ -5,7 +5,7 @@ namespace Majula.Ui;
 
 public class RoomDisplay
 {
-    internal static void DisplayFreeRooms(List<QR.FreeRooms> freeRooms, DateTime checkIn, DateTime checkOut,DateTime orderDate)
+    internal static void DisplayFreeRooms(List<QR.FreeRooms> freeRooms, DateTime checkIn, DateTime checkOut, DateTime orderDate)
     {
         Console.Clear();
         Console.WriteLine("================================================================================");
@@ -26,7 +26,7 @@ public class RoomDisplay
 
         for (int i = 0; i < freeRooms.Count; i++)
         {
-            Console.Write($"{$"[{i+1}]",-5}");
+            Console.Write($"{$"[{i + 1}]",-5}");
             Console.Write($"{freeRooms[i].RoomNumber,-8} ");
             Console.Write($"{freeRooms[i].RoomType,-15} ");
             Console.Write($"{freeRooms[i].Description,-30} ");
@@ -46,7 +46,7 @@ public class RoomDisplay
             Console.ResetColor();
         }
         Helper.PauseToRead();
-}
+    }
 
     internal static void DisplayAllRooms(List<QR.AllRooms> allRooms)
     {

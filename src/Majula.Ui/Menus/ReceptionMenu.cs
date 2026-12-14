@@ -9,10 +9,10 @@ namespace Majula.Ui.Menus;
 
 public class ReceptionMeny
 {
-    private readonly BookingMenu    _bookingMenu;
-    private readonly GuestMenu      _guestMenu;
-    private readonly RoomMenu       _roomMeny;
-    private readonly BookingService    _bookingService;
+    private readonly BookingMenu _bookingMenu;
+    private readonly GuestMenu _guestMenu;
+    private readonly RoomMenu _roomMeny;
+    private readonly BookingService _bookingService;
 
     public ReceptionMeny(
         BookingMenu incomingBookingMenu,
@@ -31,7 +31,7 @@ public class ReceptionMeny
     {
         while (true)
         {
-            Console.Clear();  
+            Console.Clear();
             Console.WriteLine("=====================================");
             Console.WriteLine("       HOTEL MAJULA - RECEPTION");
             Console.WriteLine("=====================================");
@@ -40,11 +40,11 @@ public class ReceptionMeny
             decimal avgRating = freshInfo.AverageRating;
             int freeR = freshInfo.FreeRooms;
             int excpectedCheckIns = freshInfo.ExcpectedCheckIns;
-            ReceptionDisplay.DisplayRating(avgRating,freeR,excpectedCheckIns);
+            ReceptionDisplay.DisplayRating(avgRating, freeR, excpectedCheckIns);
 
             List<QR.Review> reviews = freshInfo.Reviews;
             ReceptionDisplay.DisplayRandomReview(reviews);
-        
+
             Console.WriteLine("=====================================");
             Console.WriteLine();
             Console.WriteLine("1. Skapa bokning");
@@ -59,48 +59,48 @@ public class ReceptionMeny
             Console.WriteLine("=====================================");
             Console.Write("Välj alternativ: ");
 
-        
+
             ConsoleKeyInfo choice = Console.ReadKey(true);
             switch (choice.KeyChar)
             {
-            case '1':
-                _bookingMenu.BookingFlow();
-                break;
+                case '1':
+                    _bookingMenu.BookingFlow();
+                    break;
 
-            case '2':
-                _bookingMenu.ShowBookingMenu();
-                break;
-            
-            case '3':
-                CheckInFlow();
-                Helper.PauseToRead();
-                break;
-            
-            case '4':
-                CheckOutFlow();
-                Helper.PauseToRead();
-                break;
-            
-            case '5':
-                var freeRooms = _roomMeny.SelectPeriod();
-                RoomDisplay.DisplayFreeRooms(freeRooms.rooms,freeRooms.checkIn,freeRooms.checkOut,freeRooms.checkIn);
-                Helper.PauseToRead();
-                break;
+                case '2':
+                    _bookingMenu.ShowBookingMenu();
+                    break;
 
-            case '6':
-                _guestMenu.ShowGuestMenu();
-                break;
-            case '7':
-                _roomMeny.ShowRoomMenu();
-                break;
+                case '3':
+                    CheckInFlow();
+                    Helper.PauseToRead();
+                    break;
 
-            case '0':
-                return;
+                case '4':
+                    CheckOutFlow();
+                    Helper.PauseToRead();
+                    break;
 
-            default:
-                break;
+                case '5':
+                    var freeRooms = _roomMeny.SelectPeriod();
+                    RoomDisplay.DisplayFreeRooms(freeRooms.rooms, freeRooms.checkIn, freeRooms.checkOut, freeRooms.checkIn);
+                    Helper.PauseToRead();
+                    break;
+
+                case '6':
+                    _guestMenu.ShowGuestMenu();
+                    break;
+                case '7':
+                    _roomMeny.ShowRoomMenu();
+                    break;
+
+                case '0':
+                    return;
+
+                default:
+                    break;
             }
-        }  
+        }
     }
 
     private void CheckInFlow()
@@ -117,15 +117,15 @@ public class ReceptionMeny
         int? selectedBooking = _bookingMenu.SelectBooking(selectedGuest);
         if (selectedBooking == null)
             return;
-        
+
         //Välj rum för att checka in här visas en meny med alla rum 
         //som tillhör bokningen
-        QR.BookedRoom? selectedRoom = 
+        QR.BookedRoom? selectedRoom =
         _bookingMenu.SelectBookedRoom(selectedBooking.Value);
-        if(selectedRoom ==null)
+        if (selectedRoom == null)
             return;
 
-        bool checkIn = _bookingMenu.CheckInRoom(selectedGuest,selectedRoom);
+        bool checkIn = _bookingMenu.CheckInRoom(selectedGuest, selectedRoom);
         if (checkIn == true)
             Console.WriteLine($"Välkommen {selectedGuest.FName}\n");
     }
@@ -134,7 +134,7 @@ public class ReceptionMeny
     {
         Console.Clear();
         QR.CheckedInRoom? room = SelectRoomForCheckOut();
-        if ( room == null)
+        if (room == null)
             return;
         else
         {
@@ -142,18 +142,18 @@ public class ReceptionMeny
             if (validCheck == true)
             {
                 bool paid = Helper.AskForYesOrNo("Rummet Betalt?");
-                
-                bool checkedOut = _bookingService.CheckoutRoom(room,paid);
+
+                bool checkedOut = _bookingService.CheckoutRoom(room, paid);
                 if (checkedOut == true)
                 {
-                    bool reviewBool = _bookingMenu.PresentReceipt(room,paid);
+                    bool reviewBool = _bookingMenu.PresentReceipt(room, paid);
                     if (reviewBool == true)
                         _bookingMenu.MakeReview(room);
                 }
                 else
                     Console.WriteLine("Rummet kunde ej checkas ut, kontakta IT-Supporten 🚧");
             }
-            else 
+            else
                 Console.WriteLine($"Det gick ej att checka ut {(BookingStatus)room.StatusId}");
         }
     }
@@ -165,24 +165,24 @@ public class ReceptionMeny
             Console.Clear();
             List<QR.CheckedInRoom> rooms = _bookingService.GetCheckedInRooms();
             BookingDisplay.DisplayCheckedInRooms(rooms);
-            int selectedRoom = Helper.AskForIntInRange("Välj rum att Checka Ut[]",0,rooms.Count);
+            int selectedRoom = Helper.AskForIntInRange("Välj rum att Checka Ut[]", 0, rooms.Count);
             if (selectedRoom == 0)
                 return null;
             else
             {
-                BookingDisplay.DisplayCheckOutSummary(rooms[selectedRoom-1]);
+                BookingDisplay.DisplayCheckOutSummary(rooms[selectedRoom - 1]);
                 bool correctRoom = Helper.AskForYesOrNo("Korrekt rum ?");
-                if( correctRoom == true)
+                if (correctRoom == true)
                 {
-                    bool checkOutDate = Helper.AskForYesOrNo($"Datum för CheckOut: {rooms[selectedRoom-1].BookedCheckout:yyyy-MM-dd}");
+                    bool checkOutDate = Helper.AskForYesOrNo($"Datum för CheckOut: {rooms[selectedRoom - 1].BookedCheckout:yyyy-MM-dd}");
                     if (checkOutDate == true)
                     {
-                        return rooms[selectedRoom-1];
+                        return rooms[selectedRoom - 1];
                     }
                 }
-            }                
+            }
         }
     }
 
-    
+
 }

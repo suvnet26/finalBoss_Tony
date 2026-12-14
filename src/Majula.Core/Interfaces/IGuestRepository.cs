@@ -1,6 +1,6 @@
 using Majula.Core.Models;
 
-namespace Majula.Core.Interfaces; 
+namespace Majula.Core.Interfaces;
 
 public interface IGuestRepository
 {
@@ -16,7 +16,7 @@ public interface IGuestRepository
     /// Returnerar en List med samtliga gäster.
     /// </summary>
     List<Guest> GetAllGuests();
-    
+
 
     /// <summary>
     /// Hämtar ut all Info om en enskild gäst, på dess ID nummer.

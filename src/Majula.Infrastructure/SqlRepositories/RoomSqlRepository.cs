@@ -11,10 +11,10 @@ public class RoomSqlRepository : IRoomRepository
     private DbConnectionCentral db = new();
 
     public List<QR.AllRooms> GetAllRooms()
-	{
-		using IDbConnection connection = db.CreateConnection();
-	
-		List<QR.AllRooms> allRooms = connection.Query<QR.AllRooms>(
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        List<QR.AllRooms> allRooms = connection.Query<QR.AllRooms>(
         """
         SELECT  Room.Number, 
         RoomType.Name, 
@@ -34,7 +34,7 @@ public class RoomSqlRepository : IRoomRepository
         ).ToList();
 
         return allRooms;
-	}
+    }
 
     public List<QR.BookedRooms> GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut)
     {
@@ -59,13 +59,13 @@ public class RoomSqlRepository : IRoomRepository
             JOIN Guest ON Booking.GuestId = Guest.Id
             WHERE RoomToBooking.BookedCheckIn < @checkOut AND RoomToBooking.BookedCheckout > @checkIn
             """,
-            new {checkIn,checkOut}
+            new { checkIn, checkOut }
         ).ToList();
 
         return bookedRooms;
     }
 
-    public List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate)
+    public List<QR.FreeRooms> GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate)
 
     {
         using IDbConnection connection = db.CreateConnection();
@@ -90,9 +90,9 @@ public class RoomSqlRepository : IRoomRepository
                                             WHERE StartDate <= @orderDate
                                             AND RoomTypeId = RoomType.Id)    
         Order BY Room.Number ASC;
-        """, new{checkIn,checkOut,orderDate}
+        """, new { checkIn, checkOut, orderDate }
         ).ToList();
-      
+
         return freeRooms;
     }
 
@@ -100,12 +100,12 @@ public class RoomSqlRepository : IRoomRepository
 
     {
         using IDbConnection connection = db.CreateConnection();
-        
+
         int newPrice = connection.Execute(
         """
         INSERT INTO RoomPrice (RoomTypeId,Price,StartDate)
         VALUES (@roomTypeId,@price,@startDate);
-        """,new {roomTypeId,price,startDate}
+        """, new { roomTypeId, price, startDate }
         );
 
         if (newPrice == 1)
@@ -118,7 +118,7 @@ public class RoomSqlRepository : IRoomRepository
 
     {
         using IDbConnection connection = db.CreateConnection();
-        
+
         List<QR.RoomTypesWithPrice> allTypes = connection.Query<QR.RoomTypesWithPrice>(
         """
         SELECT  RoomType.Id AS roomTypeId,
@@ -151,7 +151,7 @@ public class RoomSqlRepository : IRoomRepository
         SELECT 1
         FROM Room
         WHERE Number = @roomNumber );
-        """, new {roomTypeId, roomNumber}
+        """, new { roomTypeId, roomNumber }
         );
 
         return insertComplete;
@@ -165,7 +165,7 @@ public class RoomSqlRepository : IRoomRepository
         UPDATE RoomType
         SET Description = @newDescription
         WHERE RoomType.Id = @roomTypeId;
-        """,new {roomTypeId,newDescription}
+        """, new { roomTypeId, newDescription }
         );
 
         return updateRows;

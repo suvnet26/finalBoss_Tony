@@ -15,7 +15,7 @@ public interface IRoomRepository
    /// under ett angivet sökintervall.
    /// Returnerar en list med funna rum.
    /// </summary>
-   List<QR.BookedRooms>GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut);
+   List<QR.BookedRooms> GetBookedRoomsForPeriod(DateTime checkIn, DateTime checkOut);
 
 
    /// <summary>
@@ -23,7 +23,7 @@ public interface IRoomRepository
    /// sökintervall, samt visar priser sorterat på orderdate.
    /// Returnerar en list med funna rum
    /// </summary>
-   List<QR.FreeRooms>GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate);
+   List<QR.FreeRooms> GetFreeRoomsForPeriod(DateTime checkIn, DateTime checkOut, DateTime orderDate);
 
 
    /// <summary>
@@ -43,7 +43,7 @@ public interface IRoomRepository
    /// Registrerar ett nytt rum och returnerar antalet påverkade rader.
    /// </summary>
    int InsertNewRoom(int roomTypeId, int roomNumber);
-   
+
 
    /// <summary>
    /// Uppdaterar rumstypens beskrivning, vilket påverkar samtliga rum av den typen.

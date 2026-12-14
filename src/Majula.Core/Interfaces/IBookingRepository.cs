@@ -10,15 +10,15 @@ public interface IBookingRepository
     /// inget händer på Dbn och ett fel skickas tillbaka till användaren.
     /// Returnerar en Bool eller ett Exception kastas.
     /// </summary>
-    bool CreateBookingWithRoom(  int guestId,    DateTime orderDate, 
-                                        int roomId,     DateTime checkIn, 
-                                        DateTime checkOut,  decimal pricePerNight);
+    bool CreateBookingWithRoom(int guestId, DateTime orderDate,
+                                        int roomId, DateTime checkIn,
+                                        DateTime checkOut, decimal pricePerNight);
 
     /// <summary>
     /// Metod för att addera ett rum till en existerande bokning
     /// Returnerar en bool.
     /// </summary>
-    bool AddRoomToBooking(int bookingId, 
+    bool AddRoomToBooking(int bookingId,
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal PricePerNight);
 
@@ -56,7 +56,7 @@ public interface IBookingRepository
     /// sätter RTB.status som utcheckad.
     /// Returnerar en bool.
     /// </summary>
-    bool CheckoutRoom(QR.CheckedInRoom room,bool paid);
+    bool CheckoutRoom(QR.CheckedInRoom room, bool paid);
 
 
     /// <summary>

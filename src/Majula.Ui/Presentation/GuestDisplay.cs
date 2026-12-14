@@ -7,29 +7,29 @@ public class GuestDisplay
 {
     internal static void DisplayCustomers(List<Guest> guests)
     {
-         Console.Clear();
-            Console.WriteLine("==============================================================");
-            Console.WriteLine("                  HOTEL MAJULA - GÄSTREGISTER");
-            Console.WriteLine("==============================================================");
-            Console.WriteLine();
+        Console.Clear();
+        Console.WriteLine("==============================================================");
+        Console.WriteLine("                  HOTEL MAJULA - GÄSTREGISTER");
+        Console.WriteLine("==============================================================");
+        Console.WriteLine();
 
-            Console.WriteLine($"{"ID",-5} {"Förnamn",-15} {"Efternamn",-20} {"Hemort",-15} {"Medlem",-8}");
-            Console.WriteLine(new string('-', 67));
+        Console.WriteLine($"{"ID",-5} {"Förnamn",-15} {"Efternamn",-20} {"Hemort",-15} {"Medlem",-8}");
+        Console.WriteLine(new string('-', 67));
 
-            foreach (var guest in guests)
-            {
-                Console.WriteLine(
-                    $"{guest.Id,-5} " +
-                    $"{guest.FName,-15} " +
-                    $"{guest.LName,-20} " +
-                    $"{guest.Home,-15} " +
-                    $"{(guest.Member ? "Ja" : "Nej"),-8}");
-            }
+        foreach (var guest in guests)
+        {
+            Console.WriteLine(
+                $"{guest.Id,-5} " +
+                $"{guest.FName,-15} " +
+                $"{guest.LName,-20} " +
+                $"{guest.Home,-15} " +
+                $"{(guest.Member ? "Ja" : "Nej"),-8}");
+        }
 
-            Console.WriteLine(new string('-', 67));
-            Console.WriteLine($"Totalt antal registrerade kunder: {guests.Count}");
-            Console.WriteLine();
-            Helper.PauseToRead();
+        Console.WriteLine(new string('-', 67));
+        Console.WriteLine($"Totalt antal registrerade kunder: {guests.Count}");
+        Console.WriteLine();
+        Helper.PauseToRead();
     }
 
 

@@ -11,9 +11,9 @@ public class BookingSqlRepository : IBookingRepository
     private DbConnectionCentral db = new();
 
 
-    public bool CreateBookingWithRoom(  int guestId,        DateTime orderDate, 
-                                        int roomId,         DateTime checkIn, 
-                                        DateTime checkOut,  decimal pricePerNight)
+    public bool CreateBookingWithRoom(int guestId, DateTime orderDate,
+                                        int roomId, DateTime checkIn,
+                                        DateTime checkOut, decimal pricePerNight)
     {
         using IDbConnection connection = db.CreateConnection();
         connection.Open();
@@ -28,13 +28,13 @@ public class BookingSqlRepository : IBookingRepository
             ("""
             INSERT INTO Booking (GuestId,OrderDate,Paid)
             VALUES (@guestId,@orderDate,0);
-            """, new {guestId,orderDate },bookingProcess
+            """, new { guestId, orderDate }, bookingProcess
             );
 
             if (booking == 1)
             {
-                bookingId = connection.QuerySingle<int>("SELECT LAST_INSERT_ID();",transaction: bookingProcess);
-                
+                bookingId = connection.QuerySingle<int>("SELECT LAST_INSERT_ID();", transaction: bookingProcess);
+
                 roomAdded = connection.Execute(
                 """  
                 INSERT INTO     RoomToBooking (BookingId,RoomId,
@@ -42,7 +42,7 @@ public class BookingSqlRepository : IBookingRepository
                                 BookedCheckout,
                                 price,StatusId)
                 VALUES (@bookingId,@roomId,@checkIn,@checkOut,@pricePerNight,1);
-                """,new {bookingId,roomId,checkIn,checkOut,pricePerNight},bookingProcess 
+                """, new { bookingId, roomId, checkIn, checkOut, pricePerNight }, bookingProcess
                 );
 
                 if (roomAdded == 1)
@@ -54,7 +54,7 @@ public class BookingSqlRepository : IBookingRepository
                 {
                     bookingProcess.Rollback();
                     return false;
-                }     
+                }
             }
             else
             {
@@ -70,7 +70,7 @@ public class BookingSqlRepository : IBookingRepository
     }
 
 
-    public bool AddRoomToBooking(int bookingId, 
+    public bool AddRoomToBooking(int bookingId,
     int roomId, DateTime checkIn, DateTime checkOut,
     decimal pricePerNight)
     {
@@ -82,12 +82,12 @@ public class BookingSqlRepository : IBookingRepository
                         BookedCheckout,
                         price,StatusId)
         VALUES (@bookingId,@roomId,@checkIn,@checkOut,@pricePerNight,1);
-        """,new {bookingId,roomId,checkIn,checkOut,pricePerNight}  
+        """, new { bookingId, roomId, checkIn, checkOut, pricePerNight }
         );
 
-        if(roomAdded == 1)
+        if (roomAdded == 1)
             return true;
-        else 
+        else
             return false;
     }
 
@@ -105,7 +105,7 @@ public class BookingSqlRepository : IBookingRepository
         JOIN    RoomToBooking ON RoomToBooking.BookingId = Booking.Id
         WHERE   Booking.GuestId = @guestId AND RoomToBooking.StatusId = 1
         GROUP   BY Booking.Id;
-        """, new {guestId}    
+        """, new { guestId }
         ).ToList();
 
         return bookingsForSingleGuests;
@@ -132,7 +132,7 @@ public class BookingSqlRepository : IBookingRepository
         JOIN    Room ON Room.Id = RoomToBooking.RoomId
         JOIN    RoomType ON RoomType.Id = Room.RoomTypeId
         WHERE   RoomToBooking.BookingId = @bookingId;
-        """, new {bookingId}
+        """, new { bookingId }
         ).ToList();
 
         return bookedRooms;
@@ -149,7 +149,7 @@ public class BookingSqlRepository : IBookingRepository
         SET     RoomToBooking.ActualCheckIn = @actualCheckin, 
                 RoomToBooking.StatusId = @statusId
         WHERE   RoomToBooking.Id = @rTBId;
-        """, new {rTBId, actualCheckin, statusId}
+        """, new { rTBId, actualCheckin, statusId }
         );
 
         return checkinRows;
@@ -200,7 +200,7 @@ public class BookingSqlRepository : IBookingRepository
             SET     StatusId = 3,  
                     ActualCheckOut = @ActualCheckOut, Paid = @paid
             WHERE   RoomToBooking.Id = @RTBId AND RoomToBooking.StatusId = 2;
-            """, new {RTBId, actualCheckOut,paid}
+            """, new { RTBId, actualCheckOut, paid }
         );
 
         if (checkedOut != 0)
@@ -222,14 +222,14 @@ public class BookingSqlRepository : IBookingRepository
             """
             INSERT INTO Review (BookingId,Comment,Rating,ReviewDate)
             VALUES (@bookingId, @reviewStr, @rating , @reviewDate)
-            """, new {bookingId,reviewStr,rating,reviewDate}
+            """, new { bookingId, reviewStr, rating, reviewDate }
         );
 
         if (reviewMade == 1)
             return true;
         else
             return false;
-    } 
+    }
 
 
     public List<QR.GuestBooking> GetGuestAllBookings(int guestId)
@@ -245,11 +245,11 @@ public class BookingSqlRepository : IBookingRepository
         JOIN    RoomToBooking ON RoomToBooking.BookingId = Booking.Id
         WHERE   Booking.GuestId = @guestId 
         GROUP   BY Booking.Id;
-        """, new {guestId}    
+        """, new { guestId }
         ).ToList();
 
         return bookingsForSingleGuests;
-    }  
+    }
 
 
     public decimal GetRatingScore()
@@ -266,7 +266,7 @@ public class BookingSqlRepository : IBookingRepository
             return 0;
         else
             return avgRating.Value;
-    } 
+    }
 
 
     public List<QR.Review> GetLatestReviews()
@@ -282,24 +282,24 @@ public class BookingSqlRepository : IBookingRepository
         ORDER BY  ReviewDate DESC, Review.BookingId DESC 
         LIMIT 20;
         """
-        ).ToList(); 
+        ).ToList();
 
         return reviews;
     }
 
     public QR.DashBoardInfo DashBoardInfo()
-	{
-		using IDbConnection connection = db.CreateConnection();
-		var result = connection.QueryMultiple("GetReceptionDashboard", commandType: CommandType.StoredProcedure);
-		
-		decimal averageR = result.ReadSingle<decimal>();
-		List<QR.Review> reviews = result.Read<QR.Review>().ToList();
-		int freeRooms = result.ReadSingle<int>();
-		int excpectedCheckIns = result.ReadSingle<int>();
+    {
+        using IDbConnection connection = db.CreateConnection();
+        var result = connection.QueryMultiple("GetReceptionDashboard", commandType: CommandType.StoredProcedure);
 
-		QR.DashBoardInfo dasboard = new(averageR,reviews,freeRooms,excpectedCheckIns);
+        decimal averageR = result.ReadSingle<decimal>();
+        List<QR.Review> reviews = result.Read<QR.Review>().ToList();
+        int freeRooms = result.ReadSingle<int>();
+        int excpectedCheckIns = result.ReadSingle<int>();
 
-		return dasboard;
-	}
+        QR.DashBoardInfo dasboard = new(averageR, reviews, freeRooms, excpectedCheckIns);
+
+        return dasboard;
+    }
 
 }

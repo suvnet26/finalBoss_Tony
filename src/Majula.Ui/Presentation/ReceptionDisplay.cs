@@ -10,12 +10,12 @@ public class ReceptionDisplay
         int randomNr;
         // QR.DashBoardInfo allinfo = _bookingService.DashBoardInfo();
         // List<QR.Review> reviews = allinfo.Reviews;
-        if(reviews.Count == 0)
+        if (reviews.Count == 0)
             Console.WriteLine("Inga recensioner funna :( ");
         else
         {
-            randomNr = Helper.RandomNumber(0,reviews.Count-1);
-             QR.Review review = reviews[randomNr];
+            randomNr = Helper.RandomNumber(0, reviews.Count - 1);
+            QR.Review review = reviews[randomNr];
 
             Console.WriteLine("=====================================");
             Console.ForegroundColor = ConsoleColor.DarkGray;
@@ -47,30 +47,30 @@ public class ReceptionDisplay
             Console.WriteLine($"   {review.ReviewDate:yyyy-MM-dd}");
             Console.ResetColor();
 
-            Console.WriteLine("=====================================");  
-        }       
+            Console.WriteLine("=====================================");
+        }
     }
 
     public static void DisplayRating(decimal avgRating, int freeRooms, int expectedCheckIns)
-{
-    Console.ForegroundColor = ConsoleColor.Yellow;
+    {
+        Console.ForegroundColor = ConsoleColor.Yellow;
 
-    if (avgRating == 0)
-        Console.WriteLine("       Inga recensioner ännu");
-    else
-        Console.WriteLine($"       ★ Gästbetyg: {avgRating:0.0} / 5");
+        if (avgRating == 0)
+            Console.WriteLine("       Inga recensioner ännu");
+        else
+            Console.WriteLine($"       ★ Gästbetyg: {avgRating:0.0} / 5");
 
-    Console.ForegroundColor = freeRooms > 0
-        ? ConsoleColor.Green
-        : ConsoleColor.Red;
+        Console.ForegroundColor = freeRooms > 0
+            ? ConsoleColor.Green
+            : ConsoleColor.Red;
 
-    Console.WriteLine($"       Lediga rum inatt: {freeRooms}");
+        Console.WriteLine($"       Lediga rum inatt: {freeRooms}");
 
-    Console.ForegroundColor = ConsoleColor.Cyan;
-    Console.WriteLine($"       Väntande incheckningar: {expectedCheckIns}");
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine($"       Väntande incheckningar: {expectedCheckIns}");
 
-    Console.ResetColor();
-}
+        Console.ResetColor();
+    }
 
 
 

@@ -7,25 +7,25 @@ public class Helper
     //Fråga om en string, om inget värde fråga igen. Trimma sen bort ev mellanslag i början och slut..
     public static string AskForNonEmptyString(string questionHere)
     {
-        while(true)
+        while (true)
         {
             Console.WriteLine(questionHere);
             string answer = Console.ReadLine();
             if (string.IsNullOrWhiteSpace(answer))
             {
                 Console.WriteLine("Please answer !");
-            } 
+            }
             else
             {
                 string trimmed = answer.Trim();
                 return trimmed;
-            }  
+            }
         }
     }
 
     public static string AskForEmail(string questionHere)
     {
-        while(true)
+        while (true)
         {
             Console.WriteLine(questionHere);
             string? answer = Console.ReadLine();
@@ -34,45 +34,45 @@ public class Helper
                 Console.WriteLine("Something went wrong");
                 Console.WriteLine($"Your answer: {answer}");
                 Console.WriteLine("Should be in format: name@name.com");
-            } 
+            }
             else
             {
                 string trimmed = answer.Trim();
                 return trimmed;
-            }  
+            }
         }
     }
 
     //Fråga om ett värde inom ett visst span.
-    public static int AskForIntInRange(string questionHere,int minValue, int maxValue)
+    public static int AskForIntInRange(string questionHere, int minValue, int maxValue)
     {
-        while(true)
+        while (true)
         {
             Console.WriteLine(questionHere);
             string inputStr = Console.ReadLine();
-            if(int.TryParse(inputStr, out int valueInt) && valueInt <= maxValue && valueInt >= minValue)
+            if (int.TryParse(inputStr, out int valueInt) && valueInt <= maxValue && valueInt >= minValue)
                 return valueInt;
             else
             {
                 Console.WriteLine($"Options are {minValue} - {maxValue}");
-            }       
-        } 
+            }
+        }
     }
 
     //Bara byta ut värdetypen mot decimal eller vad man behöver för stunden..
     public static int AskForInt(string questionHere)
     {
-        while(true)
+        while (true)
         {
             Console.WriteLine(questionHere);
             string inputStr = Console.ReadLine();
-            if(int.TryParse(inputStr, out int valueInt))
+            if (int.TryParse(inputStr, out int valueInt))
                 return valueInt;
             else
             {
                 Console.WriteLine("Enter a number");
-            }       
-        } 
+            }
+        }
     }
 
 
@@ -83,7 +83,7 @@ public class Helper
             Console.WriteLine(question);
             Console.WriteLine("Ange Datum: År-Månad-Dag");
             string dateStr = Console.ReadLine();
-            if(DateTime.TryParse(dateStr, out DateTime date))
+            if (DateTime.TryParse(dateStr, out DateTime date))
                 return date;
             else
                 Console.WriteLine($"Ange datum formatet: År-Månad-Dag");
@@ -113,11 +113,11 @@ public class Helper
         while (true)
         {
             ConsoleKeyInfo keyInfo = Console.ReadKey(true);
-            if (keyInfo.KeyChar == 'y' ||keyInfo.KeyChar == 'Y' )
+            if (keyInfo.KeyChar == 'y' || keyInfo.KeyChar == 'Y')
             {
                 return true;
             }
-            else if (keyInfo.KeyChar == 'n' ||keyInfo.KeyChar == 'N')
+            else if (keyInfo.KeyChar == 'n' || keyInfo.KeyChar == 'N')
             {
                 return false;
             }
@@ -126,7 +126,7 @@ public class Helper
 
     public static int RandomNumber(int minvalue, int maxValue)
     {
-        int randomNr = Random.Shared.Next(minvalue,maxValue+1);
+        int randomNr = Random.Shared.Next(minvalue, maxValue + 1);
         return randomNr;
     }
 
@@ -138,18 +138,18 @@ public class Helper
 
     public static decimal AskForDecimal(string questionHere)
     {
-        while(true)
+        while (true)
         {
             Console.WriteLine(questionHere);
             string inputStr = Console.ReadLine();
-            if(decimal.TryParse(inputStr, out decimal valueDecimal))
+            if (decimal.TryParse(inputStr, out decimal valueDecimal))
                 return valueDecimal;
             else
             {
                 Console.WriteLine("Enter a value");
-            }       
-        } 
+            }
+        }
     }
 
-       
+
 }
