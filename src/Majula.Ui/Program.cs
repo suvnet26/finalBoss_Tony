@@ -1,16 +1,16 @@
 ﻿
 using HelperLib;
 using Majula.Ui.Menus;
-using Majula.Infrastructure.Repositories;
+using Majula.Infrastructure.SqlRepositories;
 using Majula.Core.Services;
 using Majula.Core.Interfaces;
 
 //Kontraktet Interfacet  = Val av implementation 
 
 // Steg 1: Välj Repo
-IGuestRepository guestRepository = new GuestRepository();
-IBookingRepository bookingRepository = new BookingRepository();
-IRoomRepository roomRepository = new RoomRepository();
+IGuestRepository guestRepository = new GuestSqlRepository();
+IBookingRepository bookingRepository = new BookingSqlRepository();
+IRoomRepository roomRepository = new RoomSqlRepository();
 
 // Steg 2: Injecta valt repo till rätt service.
 RoomService roomService = new(roomRepository);

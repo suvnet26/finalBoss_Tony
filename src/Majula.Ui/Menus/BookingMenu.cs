@@ -283,6 +283,7 @@ public class BookingMenu
     {
         Console.Clear();
         int rTBId = selectedRoom.RTBId;
+
         BookingStatus currentStatus = (BookingStatus)selectedRoom.StatusId;
         BookingStatus checkIn = BookingStatus.CheckedIn;
         bool checkedIn = _bookingService.CanChangeStatus(currentStatus,checkIn);

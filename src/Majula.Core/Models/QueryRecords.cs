@@ -15,7 +15,8 @@ public class QueryRecords
     string StatusName, decimal PricePerNight);
 
     public record FreeRooms(
-        int RoomId,int RoomNumber, 
+        int RoomId,
+        int RoomNumber, 
         string RoomType,
         string Description,
         decimal ListPrice);

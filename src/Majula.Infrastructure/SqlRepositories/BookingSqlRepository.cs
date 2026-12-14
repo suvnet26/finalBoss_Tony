@@ -4,16 +4,16 @@ using Dapper;
 using Majula.Infrastructure.DbConnection;
 using Majula.Core.Interfaces;
 using QR = Majula.Core.Models.QueryRecords;
-namespace Majula.Infrastructure.Repositories;
+namespace Majula.Infrastructure.SqlRepositories;
 
-public class BookingRepository : IBookingRepository
+public class BookingSqlRepository : IBookingRepository
 {
     private DbConnectionCentral db = new();
 
 
-    public bool CreateBookingWithRoom( int guestId,    DateTime orderDate, 
-                                            int roomId,     DateTime checkIn, 
-                                            DateTime checkOut,  decimal pricePerNight)
+    public bool CreateBookingWithRoom(  int guestId,        DateTime orderDate, 
+                                        int roomId,         DateTime checkIn, 
+                                        DateTime checkOut,  decimal pricePerNight)
     {
         using IDbConnection connection = db.CreateConnection();
         connection.Open();

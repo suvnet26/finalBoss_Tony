@@ -5,9 +5,9 @@ using Majula.Infrastructure.DbConnection;
 using Majula.Core.Interfaces;
 using QR = Majula.Core.Models.QueryRecords;
 using System.IO.Pipelines;
-namespace Majula.Infrastructure.Repositories;
+namespace Majula.Infrastructure.SqlRepositories;
 
-public class GuestRepository : IGuestRepository
+public class GuestSqlRepository : IGuestRepository
 {
 	private DbConnectionCentral db = new();
 

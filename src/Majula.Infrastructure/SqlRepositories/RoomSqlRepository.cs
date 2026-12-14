@@ -4,9 +4,9 @@ using Dapper;
 using Majula.Infrastructure.DbConnection;
 using Majula.Core.Interfaces;
 using QR = Majula.Core.Models.QueryRecords;
-namespace Majula.Infrastructure.Repositories;
+namespace Majula.Infrastructure.SqlRepositories;
 
-public class RoomRepository : IRoomRepository
+public class RoomSqlRepository : IRoomRepository
 {
     private DbConnectionCentral db = new();
 

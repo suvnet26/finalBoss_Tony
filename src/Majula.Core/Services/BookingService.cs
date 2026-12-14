@@ -91,6 +91,10 @@ public class BookingService
     }
 
     //Metoder Affärsregler
+
+    /// <summary>
+    /// Validerar att CheckIn ligger minst en dag efter CheckOut
+    /// </summary>
     public bool ValidDateCheck(DateTime checkIn, DateTime checkOut)
     {
         if(checkIn < checkOut)
@@ -126,7 +130,10 @@ public class BookingService
             return false;
     }
 
-
+    /// <summary>
+    /// Kollar om villkoret är giltigt för att byta tillstånd
+    /// enligt gällande affärsregler.
+    /// </summary>
     public bool CanChangeStatus(BookingStatus currentStatus, BookingStatus newStatus)
     {
         //Ny status här..
@@ -143,7 +150,7 @@ public class BookingService
             return false;
     }
 
-
+    
     public bool IsDateTodayOrLater(DateTime inputTime)
     {
         DateTime today = DateTime.Today;
@@ -154,8 +161,4 @@ public class BookingService
             return false;
     }
 
-
-    
-
-    
 }
