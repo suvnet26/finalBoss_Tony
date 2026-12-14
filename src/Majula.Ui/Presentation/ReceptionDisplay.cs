@@ -5,7 +5,7 @@ namespace Majula.Ui;
 
 public class ReceptionDisplay
 {
-    public static void DisplayRandomReview(List<QR.Review> reviews)
+    public static void RandomReview(List<QR.Review> reviews)
     {
         int randomNr;
         // QR.DashBoardInfo allinfo = _bookingService.DashBoardInfo();
@@ -51,7 +51,7 @@ public class ReceptionDisplay
         }
     }
 
-    public static void DisplayRating(decimal avgRating, int freeRooms, int expectedCheckIns)
+    public static void Rating(decimal avgRating, int freeRooms, int expectedCheckIns)
     {
         Console.ForegroundColor = ConsoleColor.Yellow;
 

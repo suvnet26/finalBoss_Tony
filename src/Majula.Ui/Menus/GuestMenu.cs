@@ -43,14 +43,14 @@ public class GuestMenu
 
                 case '2':
                     List<Guest> allGuests = _guestService.GetAllGuests();
-                    GuestDisplay.DisplayCustomers(allGuests);
+                    GuestDisplay.Customers(allGuests);
                     break;
 
                 case '3':
                     Guest? selectedGuest = SelectGuest();
                     if (selectedGuest != null)
                     {
-                        GuestDisplay.DisplayGuest(selectedGuest);
+                        GuestDisplay.Guest(selectedGuest);
                         Helper.PauseToRead();
                     }
                     break;
@@ -81,7 +81,7 @@ public class GuestMenu
             }
             else
             {
-                GuestDisplay.DisplayFoundGuests(foundGuests);
+                GuestDisplay.FoundGuests(foundGuests);
                 int selctedGuest = Helper.AskForIntInRange("Välj Gäst", 0, foundGuestCount);
                 selctedGuest--;
                 if (selctedGuest == -1)

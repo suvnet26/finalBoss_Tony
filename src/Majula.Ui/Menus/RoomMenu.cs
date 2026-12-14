@@ -32,8 +32,7 @@ public class RoomMenu
             Console.WriteLine("4. Lägg till nytt rum");
             Console.WriteLine("5. Ändra beskrivning i rumstyp");
             Console.WriteLine("6. Ta rum ur drift/Återaktivera rum");
-            Console.WriteLine("7. Hantera rumstyper");
-            Console.WriteLine("8. Ändra rumspriser");
+            Console.WriteLine("7. Ändra rumspriser");
             Console.WriteLine();
             Console.WriteLine("0. Tillbaka");
             Console.WriteLine("================================");
@@ -46,18 +45,18 @@ public class RoomMenu
             {
                 case '1':
                     List<QR.AllRooms> allRooms = _roomService.GetAllRooms();
-                    RoomDisplay.DisplayAllRooms(allRooms);
+                    RoomDisplay.AllRooms(allRooms);
                     break;
 
                 case '2':
                     var freeRooms = SelectPeriod();
-                    RoomDisplay.DisplayFreeRooms(freeRooms.rooms, freeRooms.checkIn, freeRooms.checkOut, freeRooms.checkIn);
+                    RoomDisplay.FreeRooms(freeRooms.rooms, freeRooms.checkIn, freeRooms.checkOut, freeRooms.checkIn);
                     break;
 
                 case '3':
                     var rooms = SelectPeriod();
                     List<QR.BookedRooms> bookedRoomsForPeriod = _roomService.GetBookedRoomsForPeriod(rooms.checkIn, rooms.checkOut);
-                    RoomDisplay.DisplayBookedRooms(bookedRoomsForPeriod);
+                    RoomDisplay.BookedRooms(bookedRoomsForPeriod);
                     break;
 
                 case '4':
@@ -72,7 +71,7 @@ public class RoomMenu
                     ManageRoomOperationalStatus();
                     break;
 
-                case '8':
+                case '7':
                     bool? updatePrice = ChangeRoomPrice();
                     if (updatePrice == true)
                         Console.WriteLine("Pris Uppdaterat");
@@ -136,7 +135,7 @@ public class RoomMenu
         Console.Clear();
         int roomTypeId;
         List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
-        RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+        RoomDisplay.RoomTypesWithPrice(rooms);
         int selectedRoom = Helper.AskForIntInRange("Välj Rum:", 0, rooms.Count);
         if (selectedRoom == 0)
             return null;
@@ -177,7 +176,7 @@ public class RoomMenu
         {
             Console.Clear();
             List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
-            RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+            RoomDisplay.RoomTypesWithPrice(rooms);
             int roomType = Helper.AskForIntInRange("Välj typ av rum", 0, rooms.Count);
             if (roomType == 0)
                 break;
@@ -204,7 +203,7 @@ public class RoomMenu
         {
             Console.Clear();
             List<QR.RoomTypesWithPrice> rooms = _roomService.GetAllRoomTypesWithPrice();
-            RoomDisplay.DisplayRoomTypesWithPrice(rooms);
+            RoomDisplay.RoomTypesWithPrice(rooms);
             int roomType = Helper.AskForIntInRange("Välj typ av rum", 0, rooms.Count);
             if (roomType == 0)
                 break;
@@ -226,7 +225,7 @@ public class RoomMenu
     private void ManageRoomOperationalStatus()
     {
         List<QR.AllRooms> r = _roomService.GetAllRooms();
-        RoomDisplay.DisplayAllRooms(r);
+        RoomDisplay.AllRooms(r);
         int sRoom = Helper.AskForIntInRange("Välj Rum:", 0, r.Count);
         _roomService.ChangeRoomOperationalStatus(r[sRoom - 1].Number, r[sRoom - 1].IsOperational);
         List<QR.AllRooms> room = _roomService.GetAllRooms();

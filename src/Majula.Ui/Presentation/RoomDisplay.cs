@@ -5,7 +5,7 @@ namespace Majula.Ui;
 
 public class RoomDisplay
 {
-    internal static void DisplayFreeRooms(List<QR.FreeRooms> freeRooms, DateTime checkIn, DateTime checkOut, DateTime orderDate)
+    internal static void FreeRooms(List<QR.FreeRooms> freeRooms, DateTime checkIn, DateTime checkOut, DateTime orderDate)
     {
         Console.Clear();
         Console.WriteLine("================================================================================");
@@ -48,7 +48,7 @@ public class RoomDisplay
         Helper.PauseToRead();
     }
 
-    internal static void DisplayAllRooms(List<QR.AllRooms> allRooms)
+    internal static void AllRooms(List<QR.AllRooms> allRooms)
     {
         Console.Clear();
         Console.WriteLine("============================================================");
@@ -84,7 +84,7 @@ public class RoomDisplay
         Helper.PauseToRead();
     }
 
-    internal static void DisplayBookedRooms(List<QR.BookedRooms> bookedRooms)
+    internal static void BookedRooms(List<QR.BookedRooms> bookedRooms)
     {
         Console.Clear();
         Console.WriteLine("==============================================================================================================");
@@ -133,7 +133,7 @@ public class RoomDisplay
         Helper.PauseToRead();
     }
 
-    internal static void DisplayRoomTypesWithPrice(List<QR.RoomTypesWithPrice> roomTypes)
+    internal static void RoomTypesWithPrice(List<QR.RoomTypesWithPrice> roomTypes)
     {
         Console.Clear();
         Console.WriteLine("================================================");

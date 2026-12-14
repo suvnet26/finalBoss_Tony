@@ -5,7 +5,7 @@ namespace Majula.Ui;
 
 public class GuestDisplay
 {
-    internal static void DisplayCustomers(List<Guest> guests)
+    internal static void Customers(List<Guest> guests)
     {
         Console.Clear();
         Console.WriteLine("==============================================================");
@@ -33,7 +33,7 @@ public class GuestDisplay
     }
 
 
-    internal static void DisplayGuest(Guest guest)
+    internal static void Guest(Guest guest)
     {
         Console.Clear();
         Console.WriteLine("============================================================");
@@ -66,7 +66,7 @@ public class GuestDisplay
     }
 
 
-    internal static void DisplayFoundGuests(List<Guest> foundGuests)
+    internal static void FoundGuests(List<Guest> foundGuests)
 
     {
         Console.WriteLine("\n====== SÖKRESULTAT ======");

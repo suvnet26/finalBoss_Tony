@@ -5,7 +5,7 @@ namespace Majula.Ui.Presentation;
 
 public class BookingDisplay
 {
-    internal static void DisplayBookingSummary(
+    internal static void BookingSummary(
     Guest guest,
     QR.FreeRooms selectedRoom,
     DateTime checkIn,
@@ -62,7 +62,7 @@ public class BookingDisplay
     }
 
 
-    internal static void DisplayFoundBookings(List<QR.GuestBooking> bookings, Guest guest)
+    internal static void FoundBookings(List<QR.GuestBooking> bookings, Guest guest)
 
     {
         Console.Clear();
@@ -84,7 +84,7 @@ public class BookingDisplay
         Console.WriteLine("==============================");
     }
 
-    internal static void DisplayBookedRooms(
+    internal static void BookedRooms(
     List<QR.BookedRoom> rooms)
     {
         Console.WriteLine("\n====== BOKADE RUM ======");
@@ -108,7 +108,7 @@ public class BookingDisplay
     }
 
 
-    internal static void DisplayCheckInSummary(
+    internal static void CheckInSummary(
     Guest guest, QR.BookedRoom room)
     {
         Console.Clear();
@@ -128,7 +128,7 @@ public class BookingDisplay
         Console.WriteLine("================================");
     }
 
-    internal static void DisplayCheckedInRooms(List<QR.CheckedInRoom> rooms)
+    internal static void CheckedInRooms(List<QR.CheckedInRoom> rooms)
 
     {
         Console.WriteLine("\n====== INCHECKADE RUM ======");
@@ -151,7 +151,7 @@ public class BookingDisplay
         Console.WriteLine("============================");
     }
 
-    internal static void DisplayCheckOutSummary(QR.CheckedInRoom room)
+    internal static void CheckOutSummary(QR.CheckedInRoom room)
 
     {
         Console.Clear();
@@ -172,7 +172,7 @@ public class BookingDisplay
         Console.WriteLine("================================");
     }
 
-    internal static void DisplayReceipt(QR.CheckedInRoom room, int nights, decimal totalPrice, bool paid)
+    internal static void Receipt(QR.CheckedInRoom room, int nights, decimal totalPrice, bool paid)
     {
         Console.Clear();
         Console.WriteLine("\n========================================");

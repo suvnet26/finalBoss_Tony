@@ -40,10 +40,10 @@ public class ReceptionMeny
             decimal avgRating = freshInfo.AverageRating;
             int freeR = freshInfo.FreeRooms;
             int excpectedCheckIns = freshInfo.ExcpectedCheckIns;
-            ReceptionDisplay.DisplayRating(avgRating, freeR, excpectedCheckIns);
+            ReceptionDisplay.Rating(avgRating, freeR, excpectedCheckIns);
 
             List<QR.Review> reviews = freshInfo.Reviews;
-            ReceptionDisplay.DisplayRandomReview(reviews);
+            ReceptionDisplay.RandomReview(reviews);
 
             Console.WriteLine("=====================================");
             Console.WriteLine();
@@ -83,7 +83,7 @@ public class ReceptionMeny
 
                 case '5':
                     var freeRooms = _roomMeny.SelectPeriod();
-                    RoomDisplay.DisplayFreeRooms(freeRooms.rooms, freeRooms.checkIn, freeRooms.checkOut, freeRooms.checkIn);
+                    RoomDisplay.FreeRooms(freeRooms.rooms, freeRooms.checkIn, freeRooms.checkOut, freeRooms.checkIn);
                     Helper.PauseToRead();
                     break;
 
@@ -164,13 +164,13 @@ public class ReceptionMeny
         {
             Console.Clear();
             List<QR.CheckedInRoom> rooms = _bookingService.GetCheckedInRooms();
-            BookingDisplay.DisplayCheckedInRooms(rooms);
+            BookingDisplay.CheckedInRooms(rooms);
             int selectedRoom = Helper.AskForIntInRange("Välj rum att Checka Ut[]", 0, rooms.Count);
             if (selectedRoom == 0)
                 return null;
             else
             {
-                BookingDisplay.DisplayCheckOutSummary(rooms[selectedRoom - 1]);
+                BookingDisplay.CheckOutSummary(rooms[selectedRoom - 1]);
                 bool correctRoom = Helper.AskForYesOrNo("Korrekt rum ?");
                 if (correctRoom == true)
                 {
