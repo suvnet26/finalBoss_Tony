@@ -40,7 +40,8 @@ public class QueryRecords
         DateTime BookedCheckIn, DateTime BookedCheckout,
         DateTime ActualCheckIn,
         decimal PricePerNight,
-        int StatusId );
+        int StatusId,
+        bool Member);
 
     public record RoomTypesWithPrice(
         int roomTypeId,

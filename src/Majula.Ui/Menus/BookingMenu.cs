@@ -221,7 +221,7 @@ public class BookingMenu
 
             //Steg 5: Sätt pris antigen genom acceptera ListPris eller sätt individuellt
             decimal roomPrice = SelectRoomPrice(selectedRoom);
-            decimal totalCost = _bookingService.CalculateTotalCost(numberOfNights, roomPrice);
+            decimal totalCost = _bookingService.CalculateTotalCost(numberOfNights, roomPrice,guest.Member);
 
             //Steg 6: Lista all Info Bekräfta om det är korrekt 
             BookingDisplay.BookingSummary(guest, selectedRoom, checkIn, checkOut, orderDate, numberOfNights, roomPrice, totalCost);
@@ -361,7 +361,7 @@ public class BookingMenu
     {
         Console.Clear();
         int nights = _bookingService.NumberOfNights(room.BookedCheckIn, room.BookedCheckout);
-        decimal totalCost = _bookingService.CalculateTotalCost(nights, room.PricePerNight);
+        decimal totalCost = _bookingService.CalculateTotalCost(nights, room.PricePerNight,room.Member);
         BookingDisplay.Receipt(room, nights, totalCost, paid);
         bool reviewBool = Helper.AskForYesOrNo("Vill du lämna en Recension för din vistelse");
         return reviewBool;

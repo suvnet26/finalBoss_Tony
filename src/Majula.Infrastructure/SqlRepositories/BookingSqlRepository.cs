@@ -172,7 +172,8 @@ public class BookingSqlRepository : IBookingRepository
                     RoomToBooking.BookedCheckout, 
                     RoomToBooking.ActualCheckIn, 
                     RoomToBooking.Price AS PricePerNight,
-                    RoomToBooking.StatusId
+                    RoomToBooking.StatusId,
+                    Guest.Member
             FROM    RoomToBooking
             JOIN    Booking On Booking.Id = RoomToBooking.BookingId
             JOIN    Guest ON Guest.Id = Booking.GuestId

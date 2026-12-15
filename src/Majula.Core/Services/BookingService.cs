@@ -112,10 +112,19 @@ public class BookingService
     }
 
 
-    public decimal CalculateTotalCost(int nights, decimal bookedPrice)
-    {
-        decimal totalCost = nights * bookedPrice;
-        return totalCost;
+    /// <summary>
+    /// Räknar ut Totalpriset beroende på antal nätter 
+    /// överenskommet rumspris, samt ev Medlemsrabatt.
+    /// </summary>
+    public decimal CalculateTotalCost(int nights, decimal bookedPrice,bool member)
+    {   
+        decimal totalCost;
+        if(member == true)
+            totalCost = nights * bookedPrice * 0.9m;
+        else
+            totalCost = nights * bookedPrice;
+        
+        return totalCost; 
     }
 
     /// <summary>
