@@ -227,10 +227,13 @@ public class RoomMenu
         List<QR.AllRooms> r = _roomService.GetAllRooms();
         RoomDisplay.AllRooms(r);
         int sRoom = Helper.AskForIntInRange("Välj Rum:", 0, r.Count);
+        if (sRoom == 0)
+           return;
+        
         _roomService.ChangeRoomOperationalStatus(r[sRoom - 1].Number, r[sRoom - 1].IsOperational);
         List<QR.AllRooms> room = _roomService.GetAllRooms();
         Console.WriteLine($"\nRum {r[sRoom - 1].Number} | Ny status: {(room[sRoom - 1].IsOperational ? "I drift" : "Ur drift")}");
-        Helper.PauseToRead();
+        Helper.PauseToRead();   
     }
 
 }
