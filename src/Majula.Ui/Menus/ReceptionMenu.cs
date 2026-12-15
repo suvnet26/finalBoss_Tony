@@ -127,7 +127,7 @@ public class ReceptionMeny
 
         bool checkIn = _bookingMenu.CheckInRoom(selectedGuest, selectedRoom);
         if (checkIn == true)
-            Console.WriteLine($"Välkommen {selectedGuest.FName}\n");
+            ReceptionDisplay.CheckInConfirmation(selectedGuest.FName, selectedRoom.BookedCheckout);
     }
 
     private void CheckOutFlow()

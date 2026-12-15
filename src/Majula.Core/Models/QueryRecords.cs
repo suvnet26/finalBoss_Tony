@@ -6,7 +6,7 @@ public class QueryRecords
 {
     public record AllRooms(
     int Number, string Name,string Description, 
-    decimal Price, bool IsOperational, int RoomId);
+    decimal Price, bool IsOperational, int RoomId, int BookingStatus);
 
     public record BookedRooms(
     int RoomNumber, string RoomType, int BookingId, 

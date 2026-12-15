@@ -21,8 +21,17 @@ public class RoomSqlRepository : IRoomRepository
         RoomType.Description,
         RoomPrice.Price, 
         Room.IsOperational,
-        Room.Id AS RoomId
+        Room.Id AS RoomId,
+        COALESCE(RoomToBooking.StatusId, 0) AS BookingStatus
         FROM Room
+        LEFT JOIN RoomToBooking ON RoomToBooking.RoomId = Room.Id
+        AND (RoomToBooking.StatusId = 2
+        OR (
+            RoomToBooking.StatusId = 1
+            AND RoomToBooking.BookedCheckIn <= CURDATE()
+            AND RoomToBooking.BookedCheckout > CURDATE()
+            )
+        )
         JOIN RoomType ON Room.RoomTypeId = RoomType.Id
         JOIN RoomPrice ON RoomPrice.RoomTypeId = RoomType.Id
         WHERE RoomPrice.StartDate = (   SELECT MAX(StartDate)
