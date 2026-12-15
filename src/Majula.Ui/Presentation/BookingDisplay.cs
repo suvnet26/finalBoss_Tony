@@ -54,11 +54,16 @@ public class BookingDisplay
         Console.WriteLine($"Ordinarie pris:   {selectedRoom.ListPrice:N2} kr/natt");
         Console.WriteLine($"Avtalat pris:     {roomPrice:N2} kr/natt");
 
+        if (guest.Member)
+        {       
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Medlemsrabatt:    Tillämpad");
+            Console.ResetColor();
+        }
+
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"TOTALPRIS:        {totalCost:N2} kr");
         Console.ResetColor();
-
-        Console.WriteLine(new string('=', 55));
     }
 
 
@@ -188,6 +193,10 @@ public class BookingDisplay
         Console.WriteLine($"Utcheckning:     {room.BookedCheckout:yyyy-MM-dd}");
         Console.WriteLine($"Antal nätter:    {nights}");
         Console.WriteLine($"Pris per natt:   {room.PricePerNight:F2} kr");
+
+        if (room.Member)
+            Console.WriteLine("Medlemsrabatt:   Tillämpad");
+
         Console.WriteLine("----------------------------------------");
         Console.WriteLine($"TOTALT:          {totalPrice:F2} kr");
         Console.WriteLine($"Betalstatus:     {(paid ? "Betald" : "Obetald")}");
