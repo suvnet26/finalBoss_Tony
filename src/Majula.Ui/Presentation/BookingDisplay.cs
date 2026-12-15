@@ -3,7 +3,7 @@ using Majula.Core.Models;
 using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Ui.Presentation;
 
-public class BookingDisplay
+internal class BookingDisplay
 {
     internal static void BookingSummary(
     Guest guest,

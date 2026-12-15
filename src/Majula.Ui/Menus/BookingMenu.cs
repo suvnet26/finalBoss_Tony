@@ -8,7 +8,7 @@ using QR = Majula.Core.Models.QueryRecords;
 using Majula.Ui.Presentation;
 namespace Majula.Ui.Menus;
 
-public class BookingMenu
+internal class BookingMenu
 {
     private readonly BookingService _bookingService;
     private readonly GuestService _guestService;
@@ -29,7 +29,7 @@ public class BookingMenu
     }
 
 
-    public void ShowBookingMenu()
+    internal void ShowBookingMenu()
     {
         while (true)
         {
@@ -105,6 +105,7 @@ public class BookingMenu
         }
     }
 
+    //Tuple som Output
     private (DateTime checkIn, DateTime checkOut) SelectBookingDates()
     {
         while (true)
@@ -190,7 +191,7 @@ public class BookingMenu
     }
 
 
-    public void BookingFlow()
+    internal void BookingFlow()
     {
         while (true)
         {
@@ -258,7 +259,7 @@ public class BookingMenu
         }
     }
 
-    public int? SelectBooking(Guest guest)
+    internal int? SelectBooking(Guest guest)
     {
         Console.Clear();
         List<QR.GuestBooking> bookings = _bookingService.GetGuestBookings(guest.Id);
@@ -279,7 +280,7 @@ public class BookingMenu
     }
 
 
-    public bool CheckInRoom(Guest guest, QR.BookedRoom selectedRoom)
+    internal bool CheckInRoom(Guest guest, QR.BookedRoom selectedRoom)
     {
         Console.Clear();
         int rTBId = selectedRoom.RTBId;
@@ -315,7 +316,7 @@ public class BookingMenu
     }
 
 
-    public QR.BookedRoom? SelectBookedRoom(int bookingId)
+    internal QR.BookedRoom? SelectBookedRoom(int bookingId)
     {
         Console.Clear();
         List<QR.BookedRoom> rooms = _bookingService.GetBookedRooms(bookingId);

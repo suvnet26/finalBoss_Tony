@@ -4,7 +4,7 @@ using Majula.Core.Services;
 using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Ui.Menus;
 
-public class RoomMenu
+internal class RoomMenu
 {
     private readonly RoomService _roomService;
 
@@ -17,7 +17,7 @@ public class RoomMenu
     }
 
 
-    public void ShowRoomMenu()
+    internal void ShowRoomMenu()
     {
         while (true)
         {
@@ -170,7 +170,7 @@ public class RoomMenu
 
     }
 
-    public void AddNewRoomFlow()
+    private void AddNewRoomFlow()
     {
         while (true)
         {
@@ -197,7 +197,7 @@ public class RoomMenu
         }
     }
 
-    public void UpdateRoomDescriptionFlow()
+    private void UpdateRoomDescriptionFlow()
     {
         while (true)
         {
@@ -220,7 +220,6 @@ public class RoomMenu
             break;
         }
     }
-
 
     private void ManageRoomOperationalStatus()
     {

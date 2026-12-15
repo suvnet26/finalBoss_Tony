@@ -3,7 +3,7 @@ using HelperLib;
 using Majula.Core.Models;
 namespace Majula.Ui;
 
-public class GuestDisplay
+internal class GuestDisplay
 {
     internal static void Customers(List<Guest> guests)
     {

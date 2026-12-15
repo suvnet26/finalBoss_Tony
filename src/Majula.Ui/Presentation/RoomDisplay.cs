@@ -4,7 +4,7 @@ using QR = Majula.Core.Models.QueryRecords;
 using Majula.Core.Enums;
 namespace Majula.Ui;
 
-public class RoomDisplay
+internal class RoomDisplay
 {
     internal static void FreeRooms(List<QR.FreeRooms> freeRooms, DateTime checkIn, DateTime checkOut, DateTime orderDate)
     {

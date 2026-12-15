@@ -3,11 +3,11 @@ using MySqlConnector;
 
 namespace Majula.Infrastructure.DbConnection;
 
-public class DbConnectionCentral
+internal class DbConnectionCentral
 {
     private static string connectionString = File.ReadLines("../../connectionstring.txt").First();
 
-    public IDbConnection CreateConnection()
+    internal IDbConnection CreateConnection()
     {
         IDbConnection connection = new MySqlConnection(connectionString);
         return connection;

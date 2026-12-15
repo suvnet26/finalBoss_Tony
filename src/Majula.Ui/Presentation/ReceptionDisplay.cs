@@ -3,9 +3,9 @@ using HelperLib;
 using QR = Majula.Core.Models.QueryRecords;
 namespace Majula.Ui;
 
-public class ReceptionDisplay
+internal class ReceptionDisplay
 {
-    public static void RandomReview(List<QR.Review> reviews)
+    internal static void RandomReview(List<QR.Review> reviews)
     {
         int randomNr;
         // QR.DashBoardInfo allinfo = _bookingService.DashBoardInfo();
@@ -51,7 +51,7 @@ public class ReceptionDisplay
         }
     }
 
-    public static void Rating(decimal avgRating, int freeRooms, int expectedCheckIns)
+    internal static void Rating(decimal avgRating, int freeRooms, int expectedCheckIns)
     {
         Console.ForegroundColor = ConsoleColor.Yellow;
 
@@ -72,7 +72,7 @@ public class ReceptionDisplay
         Console.ResetColor();
     }
 
-    public static void CheckInConfirmation(string firstName, DateTime bookedCheckout)
+    internal static void CheckInConfirmation(string firstName, DateTime bookedCheckout)
     {
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("\nINCHECKNING BEKRÄFTAD");

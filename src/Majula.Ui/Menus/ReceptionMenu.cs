@@ -7,14 +7,14 @@ using Majula.Ui.Presentation;
 namespace Majula.Ui.Menus;
 
 
-public class ReceptionMeny
+internal class ReceptionMeny
 {
     private readonly BookingMenu _bookingMenu;
     private readonly GuestMenu _guestMenu;
     private readonly RoomMenu _roomMeny;
     private readonly BookingService _bookingService;
 
-    public ReceptionMeny(
+    internal ReceptionMeny(
         BookingMenu incomingBookingMenu,
         GuestMenu incomingGuestMenu,
         RoomMenu incomingRoomMenu,
@@ -27,7 +27,7 @@ public class ReceptionMeny
         _bookingService = incomingBookingService;
     }
 
-    public void ShowReceptionMeny()
+    internal void ShowReceptionMeny()
     {
         while (true)
         {

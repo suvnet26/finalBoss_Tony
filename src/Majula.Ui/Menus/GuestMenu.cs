@@ -3,7 +3,7 @@ using Majula.Core.Models;
 using Majula.Core.Services;
 namespace Majula.Ui.Menus;
 
-public class GuestMenu
+internal class GuestMenu
 {
     private readonly GuestService _guestService;
 
@@ -12,7 +12,7 @@ public class GuestMenu
         _guestService = incomingGuestService;
     }
 
-    public void ShowGuestMenu()
+    internal void ShowGuestMenu()
     {
         while (true)
         {
