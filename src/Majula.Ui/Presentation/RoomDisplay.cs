@@ -1,6 +1,7 @@
 using System;
 using HelperLib;
 using QR = Majula.Core.Models.QueryRecords;
+using Majula.Core.Enums;
 namespace Majula.Ui;
 
 public class RoomDisplay
@@ -49,37 +50,69 @@ public class RoomDisplay
     }
 
     internal static void AllRooms(List<QR.AllRooms> allRooms)
+{
+    Console.Clear();
+    Console.WriteLine(new string('=', 80));
+    Console.WriteLine("                  HOTEL MAJULA - RUMSÖVERSIKT");
+    Console.WriteLine(new string('=', 80));
+
+    Console.WriteLine($"{"Val",-6} {"Rum",-8} {"Typ",-15} {"Pris/natt",-15} {"Driftstatus",-12} {"Bokningsstatus"}");
+    Console.WriteLine(new string('-', 80));
+
+    int index = 1;
+
+    foreach (var room in allRooms)
     {
-        Console.Clear();
-        Console.WriteLine("============================================================");
-        Console.WriteLine("                  HOTEL MAJULA - RUMSÖVERSIKT");
-        Console.WriteLine("============================================================");
+        Console.Write($"{$"[{index}]",-6} {room.Number,-8} {room.Name,-15} {room.Price,-12:0} kr ");
 
-        Console.WriteLine($"{"Val",-6} {"Rum",-8} {"Typ",-15} {"Pris/natt",-15} {"Status"}");
-        Console.WriteLine("------------------------------------------------------------");
-
-        int index = 1;
-
-        foreach (var room in allRooms)
+        // Driftstatus
+        if (room.IsOperational)
         {
-            Console.Write($"{$"[{index}]",-6} {room.Number,-8} {room.Name,-15} {room.Price,-12:0} kr ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write($"{"I drift",-12}");
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.Write($"{"Ur drift",-12}");
+        }
 
-            if (room.IsOperational)
-            {
+            Console.ResetColor();
+
+                // Bokningsstatus
+                switch ((BookingStatus)room.BookingStatus)
+        {
+                case BookingStatus.Reserved:
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("Reserverat");
+                break;
+
+                case BookingStatus.CheckedIn:
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.WriteLine("Incheckad");
+                break;
+
+                case BookingStatus.CheckedOut:
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("I drift");
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Ur drift");
+                Console.WriteLine("Utcheckad");
+                break;
+
+                case BookingStatus.Cancelled:
+                Console.ForegroundColor = ConsoleColor.DarkGray;
+                Console.WriteLine("Avbokad");
+                break;
+
+                default:
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("Ledigt");
+                break;
             }
 
             Console.ResetColor();
             index++;
         }
 
-        Console.WriteLine("------------------------------------------------------------");
+        Console.WriteLine(new string('-', 80));
         Console.WriteLine($"Totalt antal rum: {allRooms.Count}");
         Helper.PauseToRead();
     }
