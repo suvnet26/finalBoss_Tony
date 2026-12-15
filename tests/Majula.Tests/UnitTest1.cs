@@ -12,8 +12,6 @@ namespace Majula.Tests;
 
 public class HotelMajulaTests
 {
-    private DbConnectionCentral db = new();
-
     [Theory]
     [InlineData(0.01, true)]
     [InlineData(10000, true)]
