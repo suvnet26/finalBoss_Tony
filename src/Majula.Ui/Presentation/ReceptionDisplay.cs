@@ -72,6 +72,18 @@ public class ReceptionDisplay
         Console.ResetColor();
     }
 
+    public static void CheckInConfirmation(string firstName, DateTime bookedCheckout)
+    {
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("\nINCHECKNING BEKRÄFTAD");
+        Console.ResetColor();
+
+        Console.WriteLine(new string('=', 45));
+        Console.WriteLine($"Välkommen {firstName}!");
+        Console.WriteLine($"Planerad utcheckning: {bookedCheckout:yyyy-MM-dd}");
+        Console.WriteLine(new string('=', 45));
+    }
+
 
 
 }
