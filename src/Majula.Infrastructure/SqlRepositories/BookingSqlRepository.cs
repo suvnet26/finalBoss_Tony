@@ -4,6 +4,7 @@ using Dapper;
 using Majula.Infrastructure.DbConnection;
 using Majula.Core.Interfaces;
 using QR = Majula.Core.Models.QueryRecords;
+using System.ComponentModel;
 namespace Majula.Infrastructure.SqlRepositories;
 
 public class BookingSqlRepository : IBookingRepository
@@ -303,4 +304,22 @@ public class BookingSqlRepository : IBookingRepository
         return dasboard;
     }
 
+    public bool IsNotOccupied(int roomNumber)
+    {
+        using IDbConnection connection = db.CreateConnection();
+
+        int isOccupied = connection.QuerySingle<int>(
+        """
+        SELECT Count(*)
+        FROM RoomToBooking
+        JOIN Room ON Room.Id = RoomToBooking.RoomId
+        WHERE StatusId = 2 AND Number = @roomNumber;
+        """, new {roomNumber}  
+        );
+
+        if(isOccupied == 0)
+            return true;
+        else
+            return false;
+    }
 }

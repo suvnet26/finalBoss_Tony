@@ -40,8 +40,8 @@ internal class BookingMenu
             Console.WriteLine();
             Console.WriteLine("1. Skapa bokning");
             Console.WriteLine("2. Visa en Gästs bokningar");
-            Console.WriteLine("3. Ändra bokning");
-            Console.WriteLine("4. Avboka bokning");
+            // Console.WriteLine("3. Ändra bokning");
+            // Console.WriteLine("4. Avboka bokning");
             Console.WriteLine();
             Console.WriteLine("0. Tillbaka");
             Console.WriteLine("================================");
@@ -196,7 +196,7 @@ internal class BookingMenu
         while (true)
         {
             Console.Clear();
-           
+
             //Steg 1: Välj Datum för vistelse.
             (DateTime checkIn, DateTime checkOut) = SelectBookingDates();
 
@@ -224,7 +224,7 @@ internal class BookingMenu
             decimal roomPrice = SelectRoomPrice(selectedRoom);
             decimal totalCost = _bookingService.CalculateTotalCost(numberOfNights, roomPrice, guest.Member);
 
-            
+
             //Steg 6: Lista all Info Bekräfta om det är korrekt 
             BookingDisplay.BookingSummary(guest, selectedRoom, checkIn, checkOut, orderDate, numberOfNights, roomPrice, totalCost);
             bool confirmBooking = Helper.AskForYesOrNo("Bekräfta bokningen?");
@@ -286,34 +286,51 @@ internal class BookingMenu
         Console.Clear();
         int rTBId = selectedRoom.RTBId;
 
-        BookingStatus currentStatus = (BookingStatus)selectedRoom.StatusId;
-        BookingStatus checkIn = BookingStatus.CheckedIn;
-        bool checkedIn = _bookingService.CanChangeStatus(currentStatus, checkIn);
-        if (checkedIn == true)
+        bool isRoomUnoccupied = _bookingService.IsNotOccupied(selectedRoom.RoomNumber);
+
+        if (isRoomUnoccupied == true)
         {
-            //Kontroll för att checkin på rätt dag !!
-            bool checkInDate = Helper.AskForYesOrNo($"Checkin Datum Bokat: {selectedRoom.BookedCheckIn:yyyy-MM-dd}");
-            if (checkInDate == true)
+            //Kolla om rummet status
+            BookingStatus currentStatus = (BookingStatus)selectedRoom.StatusId;
+            BookingStatus checkIn = BookingStatus.CheckedIn;
+            bool checkedIn = _bookingService.CanChangeStatus(currentStatus, checkIn);
+            if (checkedIn == true)
             {
-                BookingDisplay.CheckInSummary(guest, selectedRoom);
-                int check = _bookingService.CheckInRoom(rTBId, selectedRoom.BookedCheckIn, (int)checkIn);
-                if (check == 1)
-                    return true;
-                else
+                //Kontroll för att checkin på rätt dag !!
+                bool checkInDate = Helper.AskForYesOrNo($"Checkin Datum Bokat: {selectedRoom.BookedCheckIn:yyyy-MM-dd}");
+                if (checkInDate == true)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("\nIncheckning nekad!");
-                    Console.WriteLine("Kontrollera rummets aktuella bokningsstatus.");
-                    Console.ResetColor();
-                    Helper.PauseToRead();
-                    return false;
+                    BookingDisplay.CheckInSummary(guest, selectedRoom);
+                    int check = _bookingService.CheckInRoom(rTBId, selectedRoom.BookedCheckIn, (int)checkIn);
+                    if (check == 1)
+                        return true;
+                    else
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\nIncheckning nekad!");
+                        Console.WriteLine("Kontrollera rummets aktuella bokningsstatus.");
+                        Console.ResetColor();
+                        Helper.PauseToRead();
+                        return false;
+                    }
                 }
+                else
+                    return false;
             }
             else
-                return false;       
+                return false;
         }
         else
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("\nINCHECKNING NEKAD");
+            Console.WriteLine(new string('-', 45));
+            Console.WriteLine($"Rum {selectedRoom.RoomNumber} har redan en incheckad gäst.");
+            Console.WriteLine("Checka ut föregående gäst innan du fortsätter.");
+            Console.ResetColor();
+            Helper.PauseToRead();
             return false;
+        }
     }
 
 

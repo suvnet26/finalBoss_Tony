@@ -105,4 +105,9 @@ public interface IBookingRepository
     /// som sedan returneras.
     /// </summary>
     QR.DashBoardInfo DashBoardInfo();
+
+    /// <summary>
+    /// Kontrollerar så att rummet är korrekt utcheckat.
+    /// </summary>
+    public bool IsNotOccupied(int roomNumber);
 }

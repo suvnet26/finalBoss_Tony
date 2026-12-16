@@ -90,6 +90,12 @@ public class BookingService
         return _bookingRepo.DashBoardInfo();
     }
 
+    /// <inheritdoc cref="IBookingRepository.IsNotOccupied(int)"/>
+    public bool IsNotOccupied(int roomNumber)
+    {
+        return _bookingRepo.IsNotOccupied(roomNumber);
+    }
+
     //Metoder Affärsregler
 
     /// <summary>
