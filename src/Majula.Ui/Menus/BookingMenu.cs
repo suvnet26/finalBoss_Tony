@@ -196,17 +196,14 @@ internal class BookingMenu
         while (true)
         {
             Console.Clear();
-            //Steg 1: Välj Gäst eller skapa en ny Gäst.
-            int guestId = SelectGuestForBooking();
-            Guest guest = _guestService.GetSingleGuest(guestId);
-
-            //Steg 2: Välj Datum för vistelse.
+           
+            //Steg 1: Välj Datum för vistelse.
             (DateTime checkIn, DateTime checkOut) = SelectBookingDates();
 
-            //Steg 3: Sätt Bokingsdatum.
+            //Steg 2: Sätt Bokingsdatum.
             DateTime orderDate = DateTime.Today;
 
-            //Steg 4: Välj ett ledigt rum för vistelsen.
+            //Steg 3: Välj ett ledigt rum för vistelsen.
             QR.FreeRooms? selectedRoom = SelectRoom(checkIn, checkOut, orderDate);
             if (selectedRoom == null)
             {
@@ -218,12 +215,16 @@ internal class BookingMenu
                     break;
             }
 
-            int numberOfNights = _bookingService.NumberOfNights(checkIn, checkOut);
+            //Steg 4: Välj Gäst eller skapa en ny Gäst.
+            int guestId = SelectGuestForBooking();
+            Guest guest = _guestService.GetSingleGuest(guestId);
 
             //Steg 5: Sätt pris antigen genom acceptera ListPris eller sätt individuellt
+            int numberOfNights = _bookingService.NumberOfNights(checkIn, checkOut);
             decimal roomPrice = SelectRoomPrice(selectedRoom);
             decimal totalCost = _bookingService.CalculateTotalCost(numberOfNights, roomPrice, guest.Member);
 
+            
             //Steg 6: Lista all Info Bekräfta om det är korrekt 
             BookingDisplay.BookingSummary(guest, selectedRoom, checkIn, checkOut, orderDate, numberOfNights, roomPrice, totalCost);
             bool confirmBooking = Helper.AskForYesOrNo("Bekräfta bokningen?");
